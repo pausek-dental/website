@@ -159,7 +159,6 @@
 
   .menu-btn,.mnav{display:none}
   /* mobilna traka za naručivanje */
-  .mbar{display:none}
 
   @media (max-width:960px){
     .nav,.hdr .btn{display:none}
@@ -176,7 +175,6 @@
     .hdr .mnav-foot .btn{display:flex;justify-content:center;height:52px}
     .mnav-foot a:not(.btn){font-weight:600;color:var(--ink)}
     html.menu-open{overflow:hidden}
-    html.menu-open .mbar{display:none}
     .hero .wrap{grid-template-columns:1fr}
     .mosaic{order:-1;aspect-ratio:2/1}
     .mosaic .t.m-hide{display:none}
@@ -230,12 +228,7 @@
     .contact .big{font-size:36px;margin-top:18px}
     .info dl{grid-template-columns:1fr;gap:2px;font-size:16px}
     .info dd{margin-bottom:12px}
-    .mbar{display:grid;grid-template-columns:1.7fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(244,239,228,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-    .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:4px;font-weight:600;font-size:15.5px}
-    .mbar .call{background:var(--cobalt);color:#fff}
-    .mbar .book{box-shadow:inset 0 0 0 1.5px var(--ink)}
     footer .wrap{flex-direction:column;gap:4px}
-    footer{padding-bottom:76px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}

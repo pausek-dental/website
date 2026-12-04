@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-04 — Uklonjena donja traka na mobitelu
+- Maknuta fiksna traka „Nazovite / E-mail" na dnu ekrana na mobitelu (telefon ostaje u zaglavlju izbornika, naslovnici i kontaktu).
+
 ## 2026-12-04 — Popravak: footer uvijek na dnu
 - Na kratkim stranicama (npr. pojedinačna novost) footer se dizao i ispod njega ostajao prazan prostor; sada je stranica najmanje visine ekrana.
 
