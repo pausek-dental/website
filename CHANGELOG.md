@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-04 — Popravak: footer uvijek na dnu
+- Na kratkim stranicama (npr. pojedinačna novost) footer se dizao i ispod njega ostajao prazan prostor; sada je stranica najmanje visine ekrana.
+
 ## 2026-12-04 — Popravak: donja traka skrivena dok je izbornik otvoren
 - Gumb „Nazovite" pojavljivao se dvaput (u izborniku i u donjoj traci) kad je mobilni izbornik otvoren.
 
