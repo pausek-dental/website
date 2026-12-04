@@ -1,0 +1,138 @@
+# Tehnička dokumentacija — Paušek Dental
+
+Za osobu koja preuzima održavanje stranice. Pretpostavlja poznavanje Gita, Node.js-a i osnova web-razvoja; ne pretpostavlja nikakvo znanje o ovom projektu.
+
+**Stanje na dan:** 4. prosinca 2026.
+
+Povezano: [`infrastruktura.pdf`](infrastruktura.pdf) (pregled za vlasnicu), [`upute-za-uredjivanje.pdf`](upute-za-uredjivanje.pdf) (urednici), [`../HANDOVER.md`](../HANDOVER.md) (vlasništvo, računi, incidenti), [`../CHANGELOG.md`](../CHANGELOG.md) (povijest promjena).
+
+## 1. Sažetak
+
+- Statična stranica: **Astro 7** + **@astrojs/markdoc**. Nema baze, nema poslužiteljskog koda, nema kolačića, nema obrasca.
+- Sadržaj je u repozitoriju (`.mdoc` i `.json`); urednici ga mijenjaju kroz **Pages CMS**, koji sprema commit izravno na `main`.
+- Svaki commit na `main` gradi i objavljuje stranicu na **GitHub Pages** (GitHub Actions).
+- Stranica ne ovisi ni o jednom vanjskom servisu u radu: fontovi, slike i karta su lokalni.
+
+## 2. Gdje je što
+
+| Što | Gdje |
+|---|---|
+| Repozitorij | GitHub `pausek-dental/website`, grana `main` = produkcija |
+| Hosting | GitHub Pages, zasad probna adresa `https://pausek-dental.github.io/website/` (podmapa `/website`) |
+| CMS | Pages CMS, `app.pagescms.org`; prečica `/admin` (`src/pages/admin.astro`); GitHub aplikacija `pages-cms` instalirana na organizaciju (samo ovaj repo) |
+| Domena | `pausekdental.hr`, registar .hr domena |
+| DNS zona | `dns1.cdn.hr`, `dns2.cdn.hr` (sadašnji hosting); `pausekdental.hr` A → `185.58.73.211`, `www` CNAME → apex |
+| E-pošta `@pausekdental.hr` | MX → `pausekdental.hr` (isti poslužitelj kao stara stranica) — nije dio stranice |
+| Kopija izvan GitHuba | `mirror.yml` čeka pristupne podatke |
+| Vanjski nadzor | nije postavljen |
+
+**Pri prelasku domene na novu stranicu:** MX trenutačno pokazuje na sam apex (`pausekdental.hr`), koji je ujedno i adresa web poslužitelja. Promjena A zapisa apexa na GitHub Pages / Cloudflare **prekinula bi poštu**. Prije prelaska: dodati zaseban zapis (npr. `mail.pausekdental.hr` A → `185.58.73.211`), MX prebaciti na njega, pričekati TTL, provjeriti primanje pošte — tek onda mijenjati apex. Zapise za poštu ne mijenjati bez dogovora s ordinacijom.
+
+## 3. Lokalni rad
+
+Potrebno: Node.js 24.
+
+```bash
+git pull --rebase            # urednici commitaju izravno na main
+npm ci
+npm run dev                  # http://127.0.0.1:4321
+npm run build                # astro build + scripts/prefix-base-path.mjs → dist/
+```
+
+`scripts/prefix-base-path.mjs` nakon izgradnje dodaje prefiks putanjama kad je postavljena varijabla `BASE_PATH` (objava u podmapi, npr. `website`). Na vlastitoj domeni `BASE_PATH` je prazan ili `/`, pa skripta ne mijenja ništa.
+
+Pregled bez poslužitelja: `BASE_PATH="<apsolutna putanja do dist>" npm run build`, zatim otvoriti `dist/index.html` u pregledniku. Nakon toga ponovno običan `npm run build`.
+
+## 4. Struktura koda
+
+| Putanja | Sadržaj |
+|---|---|
+| `src/layouts/Base.astro` | Zajednički okvir: `<head>` (CSP, Open Graph, schema.org `Dentist` s radnim vremenom), zaglavlje, mobilni izbornik, podnožje |
+| `src/pages/` | `index`, `novosti/index`, `novosti/[slug]`, `404`, `admin` (preusmjeravanje u CMS), `sitemap.xml.js` |
+| `src/components/Sprite.astro` | SVG simboli: zubi (`t-*`) i ikone usluga (`i-*`, dvobojne preko CSS varijabli `--ib`/`--id`). Ključevi ikona = vrijednosti u CMS-u |
+| `src/components/karta.svg` | Karta okolice ordinacije, generirana iz OpenStreetMap podataka (Overpass) u vlastitom stilu; uvozi se kao `?raw` |
+| `src/content/novosti/*.mdoc` | Novosti (Markdoc); shema u `src/content.config.ts` |
+| `src/data/*.json` | Podaci iz CMS-a: `naslovnica`, `usluge`, `tim`, `o-ordinaciji`, `kontakt` |
+| `src/lib/` | `novosti.js` (redoslijed), `date.ts`, `tel.js`, `richtext.js` (samo `**podebljano**` i odlomci; sigurne poveznice) |
+| `public/` | Poslužuje se nepromijenjeno: `style.css`, `site.js` (mozaik zubi, grafikon zubi, današnji dan u radnom vremenu, izbornik, animacije), `frame-guard.js`, `fonts/`, `images/`, `robots.txt`, `.well-known/security.txt`, `_headers` |
+| `.pages.yml` | Definicija CMS-a: koje zbirke i polja urednik vidi |
+| `.github/` | `workflows/deploy-pages.yml`, `monitor.yml`, `mirror.yml`; `dependabot.yml` |
+| `upute/` | Dokumentacija; nije dio objavljene stranice |
+
+## 5. Sadržajni model (CMS)
+
+| U CMS-u | Datoteka | Koristi se na |
+|---|---|---|
+| Novosti | `src/content/novosti/*.mdoc` (`title`, `date`, `kategorija`, `summary`, `istaknuto`, `ikona`, `coverImage`) | `/novosti`, tamna traka na naslovnici (najnovija `istaknuto`) |
+| Naslovnica (naslov) | `src/data/naslovnica.json` | vrh naslovnice |
+| Usluge | `src/data/usluge.json` (`kategorije[].stavke[]` s `ikona` i `novo`) | naslovnica, `#usluge` |
+| Tim | `src/data/tim.json` | naslovnica, `#tim` |
+| O ordinaciji | `src/data/o-ordinaciji.json` | naslovnica, `#o-ordinaciji` |
+| Kontakt i radno vrijeme | `src/data/kontakt.json` | zaglavlje, izbornik, `#kontakt`, podnožje, schema.org |
+
+Slike iz CMS-a spremaju se u `public/images/` (`novosti/`, `tim/`) i poslužuju s `/images/`. Dopušteni formati: jpg, jpeg, png, webp (SVG se ne može učitati).
+
+Popisi u CMS-u (`kategorije`, `stavke`, `clanovi`, `radnoVrijeme`) su sklopljeni i prikazuju sažetak (`list.collapsible.summary`), npr. „Ponedjeljak: 13:00 – 20:30 h".
+
+**Novo polje u CMS-u:** dodati ga u `.pages.yml`, zatim (za novosti) u shemu u `src/content.config.ts`, pa ga ispisati u odgovarajućoj stranici. Polje koje postoji u `.pages.yml`, a nema ga u shemi, Astro tiho odbacuje. Obrnuto, ključ u JSON-u koji nije u `.pages.yml` CMS može izbrisati pri spremanju.
+
+**Nova ikona usluge:** dodati simbol `i-<ključ>` u `Sprite.astro` i ključ u obje liste `values` u `.pages.yml` (novosti → `ikona`, usluge → `stavke` → `ikona`).
+
+`radnoVrijeme[].dan` mora biti puni naziv dana (Ponedjeljak…Nedjelja) — po njemu `site.js` ističe današnji dan, a `Base.astro` gradi `openingHours` za schema.org (vrijeme se čita regexom `HH:MM … HH:MM`, dodatak „h" ne smeta).
+
+Adresa novosti nastaje iz imena datoteke. Preimenovanje datoteke mijenja adresu i ruši stare poveznice.
+
+## 6. Objava
+
+`deploy-pages.yml` se pokreće na svaki push na `main`: `withastro/action` (Node 24) gradi stranicu, `actions/deploy-pages` je objavljuje. Ako izgradnja padne, živa stranica ostaje na prethodnoj verziji.
+
+Repozitorijske varijable (Settings → Secrets and variables → Actions → Variables):
+
+| Varijabla | Sada (probna adresa) | Na domeni |
+|---|---|---|
+| `ENABLE_GITHUB_PAGES` | `true` | `true` (ili `false` ako hosting prelazi na Cloudflare Pages) |
+| `PAGES_SITE_URL` | `https://pausek-dental.github.io` | `https://pausekdental.hr` |
+| `PAGES_BASE_PATH` | `website` | prazno ili `/` |
+| `MONITOR_URL` | (nije postavljena; zadano probna adresa) | `https://pausekdental.hr` |
+| `MONITOR_WWW` | — | `https://www.pausekdental.hr` |
+
+Provjera nakon objave: `gh run list -R pausek-dental/website` → zadnji „Deploy to GitHub Pages" je zelen i odnosi se na vaš commit; stranica vraća 200 i prikazuje izmjenu.
+
+## 7. Sigurnost
+
+- **CSP** se šalje kao `<meta>` u `Base.astro` (konstanta `csp`), jer GitHub Pages ne može slati vlastita HTTP zaglavlja: `script-src 'self'` (nema inline skripti — JSON-LD je podatak, ne skripta), `connect-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`. `style-src` ima `'unsafe-inline'` zbog `style` atributa. Novi vanjski izvor neće raditi dok se ne doda u CSP — i u `public/_headers`.
+- Zaštita od prikaza u tuđem okviru: `public/frame-guard.js` (vanjska datoteka jer CSP ne dopušta inline skripte). Prava zaglavlja (`X-Frame-Options`, HSTS…) pripremljena su u `public/_headers` i stupaju na snagu tek na Cloudflare Pages.
+- Fontovi su lokalni (`public/fonts/`); stranica ne učitava ništa s tuđih poslužitelja.
+- Grana `main`: zabranjeno brisanje i prepisivanje povijesti, pravilo vrijedi i za administratore. Pull request nije obavezan — CMS mora moći spremati izravno.
+- GitHub Actions: dopuštene samo GitHubove akcije i `withastro/action` (+ alati koje ona interno koristi), sve vezane na SHA commita; zadana prava workflowa `read`. Nova akcija traži i dopunu popisa dopuštenih (Settings → Actions → General).
+- Repozitorij: secret scanning s blokadom pri pushu, Dependabot upozorenja i sigurnosna ažuriranja, privatno prijavljivanje ranjivosti; Issues, Projects i Wiki isključeni.
+- Okruženje `github-pages`: objava samo s grane `main`.
+- Dependabot: tjedni prijedlozi za npm i GitHub Actions (`.github/dependabot.yml`). Prije spajanja mora proći `npm ci && npm run build`.
+- `npm audit`: 0 ranjivosti (4.12.2026.).
+
+## 8. Nadzor i rezervna kopija
+
+- `monitor.yml`: provjerava naslovnicu (HTTP 200 i očekivani tekst), `/novosti/`, CSS, JS, font, sitemap i certifikat. Pokreće se nakon svake objave (`workflow_run`) i po rasporedu (`7,37 * * * *`). Na AUDIO projektu GitHub zakazana pokretanja nije izvršavao, pa za stalni nadzor treba vanjski servis (npr. UptimeRobot) kad stranica prijeđe na domenu.
+- `mirror.yml`: gura cijeli repozitorij na drugu Git platformu nakon svakog pusha i tjedno. Preskače se dok nisu postavljeni secret `MIRROR_TOKEN` te varijable `MIRROR_USER` i `MIRROR_URL` (adresa bez `https://`).
+- Vraćanje od nule: klonirati → `npm ci` → `npm run build` → objaviti `dist/` na bilo kojem hostingu za statične stranice.
+
+## 9. Pravila rada
+
+- Svaka promjena koda upisuje se u `CHANGELOG.md`, najnovije na vrhu.
+- Prije rada uvijek `git pull --rebase` (CMS commita izravno na `main`).
+- Sadržaj se ne izmišlja: tekstovi, usluge, radno vrijeme i imena dolaze od ordinacije.
+- Nakon svake objave provjeriti živu stranicu, i na mobitelu.
+
+## 10. Otvoreno (stanje 4.12.2026.)
+
+| Što | Ovisi o |
+|---|---|
+| Vlasnica ordinacije kao *Owner* organizacije; kontaktna adresa organizacije | ordinacija |
+| Obavezna dvostruka provjera (2FA) u organizaciji; članovima zabraniti brisanje repozitorija i promjenu vidljivosti | vlasnik organizacije (ručno u postavkama; API to ne prima) |
+| Fotografije tima | ordinacija |
+| Točan položaj kućnog broja 7 na karti (OpenStreetMap nema kućne brojeve za Božidarevićevu; oznaka je približna) | potvrda ordinacije |
+| Pravila privatnosti | tekst prilagođen stvarnom stanju |
+| Prelazak domene (vidi odjeljak 2 — pošta!), Cloudflare, repozitorij privatan | ordinacija; Cloudflare račun |
+| Kopija izvan GitHuba, vanjski nadzor | računi ordinacije |
+
+Ovaj odjeljak se pri završetku projekta zamjenjuje konačnim stanjem.

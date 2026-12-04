@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Paušek Dental — Upute za uređivanje sadržaja</title>
+<style>
+  @font-face{font-family:'Tekst';src:url('../public/fonts/schibsted-latin-400.woff2') format('woff2');font-weight:400}
+  @font-face{font-family:'Tekst';src:url('../public/fonts/schibsted-latin-ext-400.woff2') format('woff2');font-weight:400;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Tekst';src:url('../public/fonts/schibsted-latin-600.woff2') format('woff2');font-weight:600 700}
+  @font-face{font-family:'Tekst';src:url('../public/fonts/schibsted-latin-ext-600.woff2') format('woff2');font-weight:600 700;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Naslov';src:url('../public/fonts/playfair-latin-700.woff2') format('woff2');font-weight:700}
+  @font-face{font-family:'Naslov';src:url('../public/fonts/playfair-latin-ext-700.woff2') format('woff2');font-weight:700;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+  :root{--deep:#18337F;--mid:#2347B0;--accent:#2347B0;--mark:#F4CD4C;--coral:#EE7A58;--ink:#161D33;--muted:#787C88;--bg:#F4EFE4;--line:#D9D1BF;--soft:#EAE3D3;--note:#FFF6D6;--paper:#FFFDF8}
+  *{box-sizing:border-box}
+  @page{size:A4;margin:14mm 13mm}
+  body{margin:0;font:15.5px/1.62 'Tekst',system-ui,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--mid);color:#fff;padding:38px 24px 34px;border-bottom:5px solid var(--mark)}
+  header>div,main{max-width:860px;margin:auto}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .brand svg{width:40px;height:40px;display:block}
+  .brand span{font-weight:700;font-size:1rem}
+  .kicker{color:var(--mark);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.68rem;margin:0 0 6px}
+  h1{font-family:'Naslov',Georgia,serif;font-weight:700;font-size:2.15rem;line-height:1.12;margin:0 0 12px;letter-spacing:-.015em}
+  header p.lead{color:rgba(255,255,255,.88);max-width:62ch;margin:0}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;font-size:.72rem}
+  .meta span{border:1px solid rgba(255,255,255,.35);color:rgba(255,255,255,.94);padding:3px 11px;border-radius:999px}
+  main{padding:26px 24px 56px}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:16px}
+  h2{font-family:'Naslov',Georgia,serif;font-weight:700;color:var(--deep);font-size:1.32rem;line-height:1.22;margin:0 0 6px}
+  h3{color:var(--mid);font-size:1rem;margin:18px 0 2px}
+  .step{color:var(--coral);font-weight:700;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+  p{margin:8px 0}
+  ol,ul{margin:8px 0 0;padding-left:21px}li{margin:6px 0}
+  code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.88em;font-family:Consolas,'Courier New',monospace}
+  kbd{background:#fff;border:1px solid #c9c1ae;border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.84em;font-family:inherit}
+  .note{border-left:4px solid var(--mark);background:var(--note);padding:11px 15px;border-radius:0 8px 8px 0;margin-top:13px}
+  .tip{border-left:4px solid var(--accent);background:#EEF1FA;padding:11px 15px;border-radius:0 8px 8px 0;margin-top:13px}
+  a{color:var(--accent)}
+  figure{margin:15px 0 4px}
+  figure img{width:100%;border:1px solid var(--line);border-radius:9px;display:block}
+  figure.small img{max-width:520px;margin:0 auto}
+  figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;text-align:center}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.9rem}
+  th{text-align:left;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line);padding:6px 10px 6px 0}
+  td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:600;color:var(--deep);white-space:nowrap}
+  .toc{columns:2;column-gap:28px;font-size:.92rem;padding-left:19px}.toc a{text-decoration:none}.toc li{margin:3px 0;break-inside:avoid}
+  footer{margin-top:26px;border-top:2px solid var(--line);padding-top:14px;color:var(--muted);font-size:.78rem}
+  footer b{color:var(--deep);display:block;font-size:.9rem}
+  @media print{
+    *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+    body{background:#fff;font-size:13.6px}
+    header{padding:26px 22px;border-radius:10px}
+    main{padding:14px 0 0}
+    section{padding:15px 20px;margin-bottom:11px}
+    figure,table,.note,.tip,li,tr{break-inside:avoid;page-break-inside:avoid}
+    figure img{max-width:88%;margin:0 auto}
+    .step,h2,h3{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<header><div>
+  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M18 22Q18 8 32 9Q40 10 44 14Q50 18 56 14Q60 10 68 9Q82 8 82 22L80 48Q78 58 72 62L68 90Q64 97 59 90L54 66Q50 61 46 66L41 90Q36 97 32 90L28 62Q22 58 20 48Z"/></svg><span>Paušek Dental</span></div>
+  <p class="kicker">Priručnik za uređivanje web-stranice</p>
+  <h1>Uređivanje sadržaja stranice Paušek Dental</h1>
+  <p class="lead">Kratke, praktične upute. Novosti, usluge, tim, tekst o ordinaciji, kontakt i radno vrijeme mijenjate sami, kroz obrasce, bez programiranja. Izmjena je na stranici za oko minutu.</p>
+  <div class="meta"><span>Verzija 1.0</span><span>Stanje: 4.12.2026.</span><span>Za ordinaciju</span></div>
+</div></header>
+<main>
+
+  <section>
+    <h2>Sadržaj</h2>
+    <ol class="toc">
+      <li><a href="#prijava">Prijava</a></li>
+      <li><a href="#gdje">Što se gdje uređuje</a></li>
+      <li><a href="#nova">Nova novost</a></li>
+      <li><a href="#slika">Slika u tekstu</a></li>
+      <li><a href="#uredi">Uređivanje i brisanje novosti</a></li>
+      <li><a href="#kontakt">Kontakt i radno vrijeme</a></li>
+      <li><a href="#usluge">Usluge</a></li>
+      <li><a href="#tim">Tim i fotografije</a></li>
+      <li><a href="#ostalo">Naslovnica i O ordinaciji</a></li>
+      <li><a href="#objava">Kako izmjena dođe na stranicu</a></li>
+      <li><a href="#nemoze">Što se ovdje ne može mijenjati</a></li>
+      <li><a href="#praksa">Dobra praksa</a></li>
+    </ol>
+  </section>
+
+  <section id="prijava">
+    <span class="step">Korak 1</span>
+    <h2>Prijava</h2>
+    <ol>
+      <li>U preglednik upišite adresu stranice i na kraj dodajte <code>/admin</code> (npr. <code>pausekdental.hr/admin</code>; dok je stranica u pripremi: <code>pausek-dental.github.io/website/admin</code>).</li>
+      <li>Prijavite se svojim <strong>GitHub računom</strong> (isti račun kojim ste član organizacije ordinacije).</li>
+      <li>Otvara se popis <strong>Novosti</strong>. Lijevo je izbornik sa svim dijelovima stranice koje možete uređivati.</li>
+    </ol>
+    <figure><img src="slike/novosti-popis.jpg" alt="Popis novosti u sustavu za uređivanje, s izbornikom lijevo i gumbom New entry gore desno"><figcaption>Početni zaslon: lijevo izbornik, gore desno <strong>New entry</strong> za novu objavu.</figcaption></figure>
+    <div class="tip"><strong>Prvi put</strong> GitHub pita smije li aplikacija <em>Pages CMS</em> pristupiti repozitoriju. Kliknite <strong>Authorize</strong>. To se traži samo jednom.</div>
+    <div class="note">GitHub pri prijavi traži i drugi korak provjere (kod iz aplikacije na mobitelu). Spremite kodove za oporavak koje GitHub ponudi kad ga uključujete.</div>
+  </section>
+
+  <section id="gdje">
+    <span class="step">Korak 2</span>
+    <h2>Što se gdje uređuje</h2>
+    <table>
+      <tr><th>U izborniku</th><th>Što mijenja na stranici</th></tr>
+      <tr><td>Novosti</td><td>Objave na stranici <code>/novosti</code>; najnovija <em>istaknuta</em> novost prikazuje se i u tamnoj traci na naslovnici.</td></tr>
+      <tr><td>Naslovnica (naslov)</td><td>Veliki naslov i tekst ispod njega na vrhu naslovnice.</td></tr>
+      <tr><td>Usluge</td><td>Uvodni tekst i četiri obojena bloka usluga s popisom stavki.</td></tr>
+      <tr><td>Tim</td><td>Uvodni tekst i članovi tima: ime, uloga, fotografija.</td></tr>
+      <tr><td>O ordinaciji</td><td>Tekst o ordinaciji te okviri „Pokriva HZZO" i „Vanstandardne usluge".</td></tr>
+      <tr><td>Kontakt i radno vrijeme</td><td>Naziv, adresa, telefon, e-mail i radno vrijeme, svugdje na stranici odjednom.</td></tr>
+      <tr><td>Media</td><td>Sve učitane slike (mape <code>novosti</code> i <code>tim</code>).</td></tr>
+    </table>
+    <div class="note">Stavke pod <strong>Admin</strong> (Configuration, Collaborators, Roles…) nisu za svakodnevni rad. Ne mijenjajte ih.</div>
+  </section>
+
+  <section id="nova">
+    <span class="step">Korak 3</span>
+    <h2>Nova novost</h2>
+    <ol>
+      <li>U izborniku odaberite <strong>Novosti</strong>, pa gore desno <strong>New entry</strong>.</li>
+      <li>Ispunite polja:
+        <ul>
+          <li><strong>Naslov</strong>: obavezno.</li>
+          <li><strong>Datum objave</strong>: obavezno; ponuđen je današnji. Novosti su na stranici poredane od najnovije.</li>
+          <li><strong>Kategorija</strong>: po želji, npr. „Obavijest" ili naziv područja („Protetika").</li>
+          <li><strong>Kratki sažetak</strong>: jedna do dvije rečenice (najviše 300 znakova); vidi se na popisu novosti.</li>
+          <li><strong>Istakni na naslovnici</strong>: uključite ako novost treba biti u tamnoj traci na naslovnici. Prikazuje se samo najnovija istaknuta.</li>
+          <li><strong>Ikona</strong>: sličica uz novost ako nema slike; odaberite s popisa onu koja odgovara temi.</li>
+          <li><strong>Slika</strong>: po želji; <strong>Upload</strong> za novu ili <strong>Select</strong> za već učitanu.</li>
+          <li><strong>Sadržaj</strong>: obavezno; glavni tekst.</li>
+        </ul>
+      </li>
+      <li>Gore desno kliknite <strong>Create entry</strong>.</li>
+    </ol>
+    <figure><img src="slike/nova-novost.jpg" alt="Obrazac za novu novost s poljima Naslov, Datum objave, Kategorija i Kratki sažetak"><figcaption>Obrazac za novu novost. <strong>Cancel</strong> zatvara obrazac bez spremanja.</figcaption></figure>
+  </section>
+
+  <section id="slika">
+    <span class="step">Korak 4</span>
+    <h2>Slika u tekstu</h2>
+    <p>U polju <strong>Sadržaj</strong> upišite kosu crtu <kbd>/</kbd> i s popisa odaberite <strong>Image</strong>. Isti popis nudi i naslove, popise i tablicu. Sliku možete i povući mišem u tekst ili zalijepiti s <kbd>Ctrl</kbd>+<kbd>V</kbd>.</p>
+    <figure><img src="slike/slika-izbornik.jpg" alt="Popis naredbi koji se otvara nakon upisa kose crte u polje Sadržaj, s opcijom Image"><figcaption>Nakon <kbd>/</kbd> otvara se popis. <strong>Image</strong> ubacuje sliku u tekst.</figcaption></figure>
+  </section>
+
+  <section id="uredi">
+    <span class="step">Korak 5</span>
+    <h2>Uređivanje i brisanje novosti</h2>
+    <ol>
+      <li><strong>Uređivanje:</strong> na popisu kliknite <strong>Edit</strong> uz objavu, promijenite što treba i kliknite <strong>Save</strong>.</li>
+      <li><strong>Brisanje:</strong> kliknite tri točkice <strong>⋮</strong> uz objavu, zatim <strong>Delete</strong> i potvrdite.</li>
+    </ol>
+    <figure class="small"><img src="slike/brisanje.jpg" alt="Izbornik s tri točkice uz objavu, s opcijama View on GitHub, Duplicate, Rename i Delete"><figcaption>Izbornik <strong>⋮</strong>: <strong>Duplicate</strong> kopira objavu, <strong>Delete</strong> je briše.</figcaption></figure>
+    <div class="note"><strong>Naslov već objavljene novosti radije ne mijenjajte.</strong> Adresa objave nastaje iz naslova, pa bi stare poveznice (npr. podijeljene na društvenim mrežama) prestale raditi. Opciju <strong>Rename</strong> zato ne koristite.</div>
+    <div class="tip">Obrisana objava nije izgubljena: povijest svih izmjena se čuva i objavu se može vratiti. Javite se osobi koja održava stranicu.</div>
+  </section>
+
+  <section id="kontakt">
+    <span class="step">Korak 6</span>
+    <h2>Kontakt i radno vrijeme</h2>
+    <p>Jedno mjesto za sve kontaktne podatke. Što ovdje promijenite, mijenja se svugdje na stranici: u zaglavlju, izborniku, odjeljku Kontakt, podnožju i u podacima za tražilice.</p>
+    <ul>
+      <li><strong>Puni naziv ordinacije</strong>, <strong>Adresa</strong>, <strong>Telefon</strong>, <strong>E-mail</strong>.</li>
+      <li><strong>Radno vrijeme</strong>: svaki redak je jedan dan i u popisu se vidi kao npr. „Ponedjeljak: 13:00 – 20:30 h". Strelica <strong>›</strong> otvara redak za izmjenu. Novi redak dodaje se gumbom <strong>Add item</strong>, briše ikonom koša, a redoslijed se mijenja povlačenjem za točkice lijevo.</li>
+      <li>Dan pišite punim nazivom (<em>Ponedjeljak</em>, <em>Utorak</em>…), tada stranica sama istakne današnji dan. Vrijeme pišite kao <code>13:00 – 20:30 h</code>.</li>
+    </ul>
+    <figure><img src="slike/kontakt.jpg" alt="Obrazac Kontakt i radno vrijeme s poljima Telefon i E-mail te popisom dana s radnim vremenom"><figcaption>Kontakt i radno vrijeme: svaki dan je jedan redak.</figcaption></figure>
+    <div class="note">Prije spremanja <strong>dvaput provjerite telefon i radno vrijeme</strong>: pacijenti se na njih oslanjaju, a izmjena je na stranici za oko minutu.</div>
+  </section>
+
+  <section id="usluge">
+    <span class="step">Korak 7</span>
+    <h2>Usluge</h2>
+    <p>Usluge su složene u <strong>kategorije</strong> (na stranici su to četiri obojena bloka). Svaka kategorija ima naziv, veliki zub u kutu i popis usluga.</p>
+    <figure><img src="slike/usluge.jpg" alt="Obrazac Usluge s uvodnim tekstom i popisom kategorija: Restaurativna stomatologija i endodoncija, Parodontologija, Protetika, Oralna kirurgija"><figcaption>Popis kategorija. Strelica <strong>›</strong> otvara kategoriju.</figcaption></figure>
+    <ul>
+      <li><strong>Naziv kategorije</strong>: obavezno.</li>
+      <li><strong>Veliki zub u kutu</strong>: ukras bloka; odaberite s popisa.</li>
+      <li><strong>Usluge u kategoriji</strong>: svaka stavka ima <strong>Tekst</strong>, <strong>Ikonu</strong> (sličica ispred teksta, s popisa) i oznaku <strong>„Novo"</strong>.</li>
+      <li>Podebljani dio teksta piše se između dvije zvjezdice: <code>**Estetski ispuni** vrhunskim materijalima</code>. Zvjezdice se na stranici ne vide.</li>
+    </ul>
+    <figure><img src="slike/usluge-stavke.jpg" alt="Otvorena kategorija s nazivom, odabirom zuba i popisom usluga"><figcaption>Otvorena kategorija s popisom usluga.</figcaption></figure>
+  </section>
+
+  <section id="tim">
+    <span class="step">Korak 8</span>
+    <h2>Tim i fotografije</h2>
+    <p>Svaki član tima ima <strong>Ime i titulu</strong> (obavezno), <strong>Ulogu</strong> i <strong>Fotografiju</strong>. Dok fotografije nema, na stranici stoji siva oznaka „Fotografija". Redoslijed na stranici jednak je redoslijedu na popisu; retke možete povlačiti.</p>
+    <figure><img src="slike/tim.jpg" alt="Obrazac Tim s otvorenim članom: polja Ime i titula, Uloga i Fotografija s gumbima Select i Upload"><figcaption>Fotografija se dodaje gumbom <strong>Upload</strong>.</figcaption></figure>
+    <div class="tip"><strong>Fotografija:</strong> uspravna (portret), npr. 1200 × 1500 px, osoba u sredini kadra. Na stranici se gornji dio prikazuje zaobljeno, pa neka iznad glave bude malo prostora.</div>
+  </section>
+
+  <section id="ostalo">
+    <span class="step">Korak 9</span>
+    <h2>Naslovnica i O ordinaciji</h2>
+    <h3>Naslovnica (naslov)</h3>
+    <p><strong>Glavni naslov</strong> i <strong>tekst ispod naslova</strong> na vrhu naslovnice. Naslov neka bude kratak; na mobitelu se prikazuje velikim slovima u dva do tri retka.</p>
+    <h3>O ordinaciji</h3>
+    <p><strong>Tekst</strong> o ordinaciji te dva okvira: <strong>Što pokriva HZZO</strong> i <strong>Vanstandardne usluge</strong>. U tekstu vrijedi:</p>
+    <ul>
+      <li>novi odlomak = <strong>prazan red</strong> između dva odlomka;</li>
+      <li>podebljano: <code>**tekst**</code>.</li>
+    </ul>
+  </section>
+
+  <section id="objava">
+    <span class="step">Korak 10</span>
+    <h2>Kako izmjena dođe na stranicu</h2>
+    <p>Nakon <strong>Save</strong> ili <strong>Create entry</strong> izmjena se sprema, a stranica se <strong>sama ponovno izgradi i objavi za otprilike jednu do dvije minute</strong>. Ne treba ništa drugo pritisnuti. Zatim otvorite stranicu i provjerite.</p>
+    <div class="tip">Ako izmjenu ne vidite, pričekajte minutu i osvježite stranicu s <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (preglednik zna prikazati staru spremljenu verziju).</div>
+  </section>
+
+  <section id="nemoze">
+    <span class="step">Korak 11</span>
+    <h2>Što se ovdje ne može mijenjati</h2>
+    <p>Ovi dijelovi nisu u sustavu za uređivanje i mijenja ih osoba koja održava stranicu:</p>
+    <ul>
+      <li>izgled stranice (boje, raspored, zubi u zaglavlju naslovnice, izbornik),</li>
+      <li>nazivi odjeljaka (Usluge, Tim, O ordinaciji, Kontakt),</li>
+      <li>karta i oznaka ordinacije na karti,</li>
+      <li>tekst za tražilice (opis stranice u rezultatima pretraživanja).</li>
+    </ul>
+  </section>
+
+  <section id="praksa">
+    <span class="step">Korak 12</span>
+    <h2>Dobra praksa</h2>
+    <ul>
+      <li><strong>Nikad ne unosite podatke o pacijentima</strong>: imena, dijagnoze, snimke, fotografije na kojima se pacijent može prepoznati. Sve što se ovdje spremi postaje javno.</li>
+      <li>Ne unosite lozinke ni osobne podatke djelatnika koji nisu namijenjeni javnosti.</li>
+      <li>Fotografije prije učitavanja smanjite; dovoljna je širina do <strong>1600 px</strong>.</li>
+      <li>Nakon svake izmjene otvorite stranicu i provjerite kako izgleda, i na mobitelu.</li>
+      <li>Ako nešto ne radi, <strong>nemojte</strong> spremati više puta zaredom. Zapišite što ste mijenjali i poruku koja se pojavila, pa se javite osobi koja održava stranicu.</li>
+    </ul>
+  </section>
+
+  <footer><b>Paušek Dental — Ordinacija dentalne medicine</b>Interni dokument — priručnik za urednike · Verzija 1.0 · 4.12.2026.</footer>
+</main>
+</body>
+</html>

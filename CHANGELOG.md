@@ -7,6 +7,12 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-04 — Dokumentacija i postavke repozitorija (prema AUDIO/Rotary standardu)
+- `upute/`: `upute-za-uredjivanje` (HTML + PDF, sa snimkama zaslona CMS-a), `infrastruktura` (HTML + PDF), `tehnicka-dokumentacija.md`, `README.md`; `scripts/upute-pdf.bat` obnavlja PDF-ove.
+- `HANDOVER.md`: vlasništvo, dijelovi sustava, održavanje, vraćanje, incidenti, predaja.
+- GitHub (API): zaštita grane `main` (bez brisanja i prepisivanja, vrijedi i za administratore), secret scanning + blokada pri pushu, Dependabot upozorenja i sigurnosna ažuriranja, privatno prijavljivanje ranjivosti, Actions samo odobrene akcije vezane na SHA, zadana prava workflowa `read`, isključeni Issues/Projects/Wiki, članovima organizacije zabranjeno stvaranje repozitorija.
+- Ručno ostaje (API ne prima): organizacija → „Require 2FA", zabrana brisanja repozitorija i promjene vidljivosti za članove.
+
 ## 2026-12-04 — Hardening i CMS (prema AUDIO/Rotary standardu)
 - CMS: stavke popisa (kategorije, usluge, tim, radno vrijeme) prikazuju pravi naziv umjesto „Item #1" i otvaraju se sklopljene.
 - CMS + shema: datum novosti obavezan (kao AUDIO); postojećoj novosti upisan 2026-12-04 (stara stranica datum nema).
