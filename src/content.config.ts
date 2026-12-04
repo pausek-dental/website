@@ -5,8 +5,7 @@ const novosti = defineCollection({
   loader: glob({ pattern: '*.mdoc', base: './src/content/novosti' }),
   schema: z.object({
     title: z.string(),
-    // Datum je opcionalan: bez datuma novost ide na kraj popisa i datum se ne prikazuje.
-    date: z.coerce.date().nullable().optional(),
+    date: z.coerce.date(),
     kategorija: z.string().optional().default(''),
     summary: z.string().optional().default(''),
     istaknuto: z.boolean().optional().default(false),

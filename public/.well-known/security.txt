@@ -1,0 +1,5 @@
+# Prijava sigurnosnih propusta na pausekdental.hr
+Contact: mailto:info@pausekdental.hr
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: hr, en
+Canonical: https://pausekdental.hr/.well-known/security.txt

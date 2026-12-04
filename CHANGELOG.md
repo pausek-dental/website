@@ -7,6 +7,14 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-04 — Hardening i CMS (prema AUDIO/Rotary standardu)
+- CMS: stavke popisa (kategorije, usluge, tim, radno vrijeme) prikazuju pravi naziv umjesto „Item #1" i otvaraju se sklopljene.
+- CMS + shema: datum novosti obavezan (kao AUDIO); postojećoj novosti upisan 2026-12-04 (stara stranica datum nema).
+- Sigurnost: CSP preko `<meta>` (bez inline skripti; podaci se ne šalju nikamo), referrer politika, zaštita od prikaza u tuđem okviru (`public/frame-guard.js`).
+- `public/.well-known/security.txt`, `public/_headers` (zaglavlja za budući Cloudflare Pages), `.github/dependabot.yml` (tjedno npm + Actions).
+- `.github/workflows/monitor.yml`: nadzor naslovnice, podstranica i certifikata nakon svake objave i po rasporedu; adresa iz varijable `MONITOR_URL`.
+- `npm audit`: 0 ranjivosti.
+
 ## 2026-12-04 — Repo prebačen u organizaciju pausek-dental
 - `roko222211/pausek-dental` → `pausek-dental/website` (stara adresa preusmjerava).
 - Staging: https://pausek-dental.github.io/website/ (`PAGES_BASE_PATH=website`, `PAGES_SITE_URL=https://pausek-dental.github.io`).

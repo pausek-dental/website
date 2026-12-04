@@ -25,9 +25,10 @@ content:
         type: string
         required: true
       - name: date
-        label: Datum objave (opcionalno)
+        label: Datum objave
         type: date
-        description: Ako se ne unese, datum se ne prikazuje i novost ide na kraj popisa.
+        required: true
+        description: Ponuđen je današnji datum. Novosti su na stranici poredane od najnovije.
         options:
           format: yyyy-MM-dd
       - name: kategorija
@@ -95,7 +96,10 @@ content:
       - name: kategorije
         label: Kategorije usluga (prikazuju se kao obojeni blokovi)
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{naslov}'
         fields:
           - name: naslov
             label: Naziv kategorije
@@ -109,7 +113,10 @@ content:
           - name: stavke
             label: Usluge u kategoriji
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{tekst}'
             fields:
               - name: tekst
                 label: Tekst
@@ -137,7 +144,10 @@ content:
       - name: clanovi
         label: Članovi tima
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{ime}'
         fields:
           - name: ime
             label: Ime i titula
@@ -194,7 +204,10 @@ content:
       - name: radnoVrijeme
         label: Radno vrijeme
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{dan}: {vrijeme}'
         fields:
           - name: dan
             label: Dan

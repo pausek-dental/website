@@ -46,6 +46,20 @@ const nav = [
   { href: '/novosti/', label: 'Novosti', key: 'novosti' },
   { href: '/#kontakt', label: 'Kontakt' },
 ];
+// Content-Security-Policy preko <meta> (GitHub Pages ne može slati HTTP zaglavlja).
+// Stranica nema obrazac ni vanjske skripte: sve se učitava s vlastite domene, podaci se ne šalju nikamo.
+// 'unsafe-inline' samo za stilove (inline style atributi). Mora ostati usklađen s public/_headers.
+const csp = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: https:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
 const favicon =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%232347B0' d='M18 22Q18 8 32 9Q40 10 44 14Q50 18 56 14Q60 10 68 9Q82 8 82 22L80 48Q78 58 72 62L68 90Q64 97 59 90L54 66Q50 61 46 66L41 90Q36 97 32 90L28 62Q22 58 20 48Z'/%3E%3C/svg%3E";
 ---
@@ -53,6 +67,9 @@ const favicon =
 <html lang="hr">
 <head>
 <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content={csp} />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<script is:inline src="/frame-guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 {description && <meta name="description" content={description} />}
