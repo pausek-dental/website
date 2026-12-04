@@ -1,0 +1,19 @@
+{
+  "name": "pausek-dental-website",
+  "version": "1.0.0",
+  "description": "Astro web stranica Ordinacije dentalne medicine dr. med. dent. Đurđica Paušek, s Git-based CMS uređivanjem (Pages CMS).",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/prefix-base-path.mjs",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "homepage": "https://pausekdental.hr",
+  "dependencies": {
+    "@astrojs/markdoc": "^2.1.5",
+    "astro": "^7.0.7"
+  }
+}

@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import { sveNovosti } from '../../lib/novosti.js';
+import { formatDate } from '../../lib/date';
+
+const novosti = await sveNovosti();
+---
+<Base
+  title="Novosti — Paušek Dental"
+  description="Novosti Ordinacije dentalne medicine dr. med. dent. Đurđica Paušek: novi zahvati, oprema i obavijesti o radnom vremenu."
+  current="novosti"
+>
+<section class="page-h">
+  <div class="wrap">
+    <h1 class="serif">Novosti</h1>
+    <p>Novo u ordinaciji: zahvati, oprema i obavijesti o radnom vremenu.</p>
+  </div>
+</section>
+
+<section class="sec posts-wrap">
+  <div class="wrap">
+    <div class="posts">
+      {novosti.map((n) => (
+        <article class="post rv">
+          <div class="meta">
+            {n.data.istaknuto && <><span class="tag">Novo</span><br /></>}
+            {n.data.date && <time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time>}
+            {n.data.date && n.data.kategorija && <br />}
+            {n.data.kategorija}
+          </div>
+          <div class="body">
+            <h2 class="serif"><a href={`/novosti/${n.id}/`}>{n.data.title}</a></h2>
+            {n.data.summary && <p>{n.data.summary}</p>}
+            <p><a class="readmore" href={`/novosti/${n.id}/`}>Pročitajte više →</a></p>
+          </div>
+          <div class="art" aria-hidden="true">
+            {n.data.coverImage
+              ? <img src={n.data.coverImage} alt="" loading="lazy" />
+              : <svg viewBox="0 0 48 48" style="--ib:var(--paper);--id:var(--ink)"><use href={`#i-${n.data.ikona}`} /></svg>}
+          </div>
+        </article>
+      ))}
+      {novosti.length === 0 && <p class="empty">Trenutno nema novosti.</p>}
+    </div>
+  </div>
+</section>
+</Base>

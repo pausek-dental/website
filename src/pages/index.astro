@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import kartaSvg from '../components/karta.svg?raw';
+import naslovnica from '../data/naslovnica.json';
+import usluge from '../data/usluge.json';
+import tim from '../data/tim.json';
+import onama from '../data/o-ordinaciji.json';
+import kontakt from '../data/kontakt.json';
+import { telHref } from '../lib/tel.js';
+import { fmtInline, paras } from '../lib/richtext.js';
+import { sveNovosti } from '../lib/novosti.js';
+
+const tel = telHref(kontakt.telefon);
+const istaknuta = (await sveNovosti()).find((n) => n.data.istaknuto);
+
+// Veliki zub u kutu svake kategorije (vrijednost iz CMS-a -> simbol + detalj).
+const ZUB = {
+  ispun: { sym: 't-molar', extra: '<i class="fill"></i>' },
+  desni: { sym: 't-incisor', extra: '<i class="gum"></i>' },
+  krunica: { sym: 't-crown', extra: '' },
+  pretkutnjak: { sym: 't-premolar', extra: '' },
+};
+const DANI = ['Nedjelja', 'Ponedjeljak', 'Utorak', 'Srijeda', 'Četvrtak', 'Petak', 'Subota'];
+const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(kontakt.adresa)}`;
+---
+<Base
+  title="Paušek Dental — Ordinacija dentalne medicine, Zagreb"
+  description="Ordinacija dentalne medicine dr. med. dent. Đurđica Paušek, Božidarevićeva ul. 7, Zagreb. Ugovorna ordinacija HZZO-a od 1994. Restaurativna stomatologija, endodoncija, parodontologija, protetika i oralna kirurgija."
+>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="serif">{naslovnica.naslov}</h1>
+      <p class="lead">{naslovnica.podnaslov}</p>
+      <div class="acts">
+        <a class="btn" href={`tel:${tel}`}>{kontakt.telefon}</a>
+        <a class="btn btn-line" href="#usluge">Usluge</a>
+      </div>
+    </div>
+    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="sec" id="usluge">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <h2 class="serif">Usluge</h2>
+      <p>{usluge.uvod}</p>
+    </div>
+  </div>
+  <div class="svc">
+    {usluge.kategorije.map((k, i) => {
+      const z = ZUB[k.zub] ?? ZUB.ispun;
+      return (
+        <article class="s rv">
+          <div class="deco" aria-hidden="true">
+            <svg viewBox="0 0 100 100" style={`color:var(--${i === 3 ? 'coral' : 'paper'})`}><use href={`#${z.sym}`} fill="currentColor" /></svg>
+            <Fragment set:html={z.extra} />
+          </div>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{k.naslov}</h3>
+          <ul>
+            {k.stavke.map((s) => (
+              <li>
+                <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href={`#i-${s.ikona}`} /></svg>
+                <span><Fragment set:html={fmtInline(s.tekst)} />{s.novo && <span class="tag">Novo</span>}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+{istaknuta && (
+  <section class="news">
+    <div class="wrap rv">
+      <div class="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-molar" fill="currentColor" /></svg><b>Novo</b></div>
+      <div>
+        <p class="caps">Novost u ordinaciji</p>
+        <h2 class="serif">{istaknuta.data.title}</h2>
+        {istaknuta.data.summary && <p>{istaknuta.data.summary}</p>}
+        <a class="more" href="/novosti/">Sve novosti →</a>
+      </div>
+      <a class="btn" href={`tel:${tel}`}>{kontakt.telefon}</a>
+    </div>
+  </section>
+)}
+
+<section class="sec" id="tim">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <h2 class="serif">Tim</h2>
+      <p>{tim.uvod}</p>
+    </div>
+    <div class="team">
+      {tim.clanovi.map((c) => (
+        <article class="p rv">
+          <div class="ph">
+            {c.slika ? <img src={c.slika} alt={c.ime} loading="lazy" /> : <span>Fotografija</span>}
+          </div>
+          <h3>{c.ime}</h3>
+          <p>{c.uloga}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="o-ordinaciji">
+  <div class="wrap">
+    <figure class="arch rv" aria-label="Zubi gornje i donje čeljusti s brojčanim oznakama">
+      <div class="smile u" id="smile-u"></div>
+      <div class="smile l" id="smile-l"></div>
+      <figcaption>Ordinacija od 1994.</figcaption>
+    </figure>
+    <div class="txt rv">
+      <h2 class="serif">O ordinaciji</h2>
+      {paras(onama.tekst).map((p) => <p set:html={p} />)}
+      <div class="hzzo">
+        <div><h3>Pokriva HZZO</h3><p>{onama.hzzoPokriva}</p></div>
+        <div><h3>Vanstandardne usluge</h3><p>{onama.vanstandardne}</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mapsec" id="karta" aria-label={`Karta: ${kontakt.adresa}`}>
+  <a class="map" href={mapsUrl} target="_blank" rel="noopener" aria-label={`Upute do ordinacije, ${kontakt.adresa} (otvara Google Karte)`}>
+    <Fragment set:html={kartaSvg} />
+    <span class="pin" aria-hidden="true"></span>
+    <span class="lbl">Paušek Dental<small>{kontakt.adresa.replace(', Zagreb', '')}</small></span>
+    <span class="go">Upute do ordinacije ↗</span>
+  </a>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="serif">Kontakt</h2>
+      <a class="big" href={`tel:${tel}`}>{kontakt.telefon}</a>
+    </div>
+    <div class="info rv">
+      <dl>
+        <dt>Adresa</dt><dd><a href={mapsUrl} target="_blank" rel="noopener">{kontakt.adresa} ↗</a></dd>
+        <dt>E-mail</dt><dd><a href={`mailto:${kontakt.email}`}>{kontakt.email}</a></dd>
+      </dl>
+      <div class="hours" id="hours">
+        {kontakt.radnoVrijeme.map((r) => (
+          <div data-d={DANI.indexOf(r.dan)}><span>{r.dan}</span><span>{r.vrijeme}</span></div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+</Base>

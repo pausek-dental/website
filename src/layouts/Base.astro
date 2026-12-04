@@ -1,0 +1,115 @@
+---
+import Sprite from '../components/Sprite.astro';
+import kontakt from '../data/kontakt.json';
+import { telHref } from '../lib/tel.js';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  current?: 'novosti' | '';
+}
+const { title, description = '', noindex = false, current = '' } = Astro.props;
+
+const tel = telHref(kontakt.telefon);
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.pathname;
+
+const DANI = ['Nedjelja', 'Ponedjeljak', 'Utorak', 'Srijeda', 'Četvrtak', 'Petak', 'Subota'];
+const KRATICE = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  name: kontakt.nazivOrdinacije,
+  url: Astro.site?.href ?? 'https://pausekdental.hr',
+  telephone: tel,
+  email: kontakt.email,
+  foundingDate: '1994',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Božidarevićeva ulica 7',
+    addressLocality: 'Zagreb',
+    addressCountry: 'HR',
+  },
+  openingHours: kontakt.radnoVrijeme
+    .map((r) => {
+      const i = DANI.indexOf(r.dan);
+      const m = r.vrijeme.match(/(\d{1,2}:\d{2}).*?(\d{1,2}:\d{2})/);
+      return i >= 0 && m ? `${KRATICE[i]} ${m[1].padStart(5, '0')}-${m[2].padStart(5, '0')}` : null;
+    })
+    .filter(Boolean),
+};
+
+const nav = [
+  { href: '/#usluge', label: 'Usluge' },
+  { href: '/#tim', label: 'Naš tim' },
+  { href: '/#o-ordinaciji', label: 'O ordinaciji' },
+  { href: '/novosti/', label: 'Novosti', key: 'novosti' },
+  { href: '/#kontakt', label: 'Kontakt' },
+];
+const favicon =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%232347B0' d='M18 22Q18 8 32 9Q40 10 44 14Q50 18 56 14Q60 10 68 9Q82 8 82 22L80 48Q78 58 72 62L68 90Q64 97 59 90L54 66Q50 61 46 66L41 90Q36 97 32 90L28 62Q22 58 20 48Z'/%3E%3C/svg%3E";
+---
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+{noindex && <meta name="robots" content="noindex" />}
+<link rel="canonical" href={canonical} />
+<meta name="theme-color" content="#2347B0" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Paušek Dental" />
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content="hr_HR" />
+<link rel="icon" href={favicon} />
+<link rel="preload" href="/fonts/playfair-latin-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/style.css" />
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</head>
+<body>
+<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+<Sprite />
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="Paušek Dental — naslovna">
+      <svg class="mark-ico" viewBox="0 0 100 100" aria-hidden="true"><use href="#t-molar" /></svg>
+      <span><b>Paušek Dental</b></span>
+    </a>
+    <nav class="nav" aria-label="Glavna navigacija">
+      {nav.map((n) => <a href={n.href} aria-current={n.key && n.key === current ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <a class="btn" href={`tel:${tel}`}>{kontakt.telefon}</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mnav" aria-label="Otvori izbornik"><span></span><span></span></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Izbornik">
+    {nav.map((n) => <a href={n.href} aria-current={n.key && n.key === current ? 'page' : undefined}>{n.label}</a>)}
+    <div class="mnav-foot">
+      <a class="btn" href={`tel:${tel}`}>Nazovite {kontakt.telefon}</a>
+      <a href={`mailto:${kontakt.email}`}>{kontakt.email}</a>
+      <span>{kontakt.adresa}</span>
+    </div>
+  </nav>
+</header>
+
+<main id="sadrzaj"><slot /></main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="god">{new Date().getFullYear()}</span> {kontakt.nazivOrdinacije}</span>
+    <span>{kontakt.adresa} · Karta: © OpenStreetMap suradnici</span>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Brzi kontakt">
+  <a class="call" href={`tel:${tel}`}>Nazovite {kontakt.telefon}</a>
+  <a class="book" href={`mailto:${kontakt.email}?subject=Naru%C4%8Divanje`}>E-mail</a>
+</nav>
+
+<script is:inline src="/site.js"></script>
+</body>
+</html>

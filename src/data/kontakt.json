@@ -1,0 +1,14 @@
+{
+  "nazivOrdinacije": "Ordinacija dentalne medicine dr. med. dent. Đurđica Paušek",
+  "adresa": "Božidarevićeva ul. 7, Zagreb",
+  "kvart": "Maksimir, Zagreb",
+  "telefon": "01/2332-377",
+  "email": "info@pausekdental.hr",
+  "radnoVrijeme": [
+    { "dan": "Ponedjeljak", "vrijeme": "13:00 – 20:30" },
+    { "dan": "Utorak", "vrijeme": "13:00 – 20:30" },
+    { "dan": "Srijeda", "vrijeme": "07:00 – 14:30" },
+    { "dan": "Četvrtak", "vrijeme": "13:00 – 20:30" },
+    { "dan": "Petak", "vrijeme": "07:00 – 14:30" }
+  ]
+}

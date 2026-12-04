@@ -1,0 +1,17 @@
+# Changelog — pausekdental.hr
+
+Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine dr. med. dent. Đurđica Paušek**.
+**Najnovije je na vrhu.**
+
+> ⚠️ **PRAVILO: svaka nova promjena MORA se dopisati ovdje** — kratki opis riječima, pod današnjim datumom, najnovije na vrhu.
+
+---
+
+## 2026-12-04 — Prva verzija (Astro + Pages CMS)
+- Dizajn „Živo" (odobren u showcaseu, dizajn 6) prenesen u Astro: krem podloga, kobalt/koralj/maslac/menta, Playfair Display + Schibsted Grotesk, motiv zubi (mozaik s FDI oznakama, zubni status, ikona za svaku uslugu).
+- Stranice: naslovnica (usluge, istaknuta novost, tim, o ordinaciji, karta, kontakt), Novosti (popis + pojedinačna novost), 404, `/admin`, `sitemap.xml`, `robots.txt`.
+- Vlastita karta okolice (SVG iz OpenStreetMap podataka), bez ugrađenih vanjskih karata i kolačića.
+- CMS (`.pages.yml`): novosti, naslovnica, usluge (s ikonama i oznakom „Novo"), tim (s fotografijama), o ordinaciji, kontakt i radno vrijeme.
+- Mobilno: izbornik preko cijelog ekrana, donja traka za poziv, vodoravni karusel tima.
+- Sadržaj preuzet sa sadašnje stranice; ništa nije izmišljeno. Datum novosti o strojnoj endodonciji nije poznat pa nije unesen.
+- **Otvoreno:** fotografije tima, točan položaj kućnog broja 7 na karti, pravila privatnosti, domena/hosting.

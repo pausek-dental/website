@@ -1,0 +1,19 @@
+---
+// Preusmjeravanje na Pages CMS. Nakon prijenosa repozitorija na klijentovu organizaciju
+// promijeniti putanju (vlasnik/repo) ispod.
+const cmsUrl = 'https://app.pagescms.org/github/roko222211/pausek-dental/main/collection/novosti';
+---
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="refresh" content={`0; url=${cmsUrl}`} />
+  <title>Otvaranje CMS-a</title>
+</head>
+<body>
+  <p>Otvaram uređivanje sadržaja… <a href={cmsUrl}>Kliknite ovdje ako se stranica ne otvori automatski.</a></p>
+  <script is:inline define:vars={{ cmsUrl }}>window.location.replace(cmsUrl);</script>
+</body>
+</html>

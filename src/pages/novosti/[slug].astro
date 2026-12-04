@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { formatDate } from '../../lib/date';
+import kontakt from '../../data/kontakt.json';
+import { telHref } from '../../lib/tel.js';
+
+export async function getStaticPaths() {
+  const novosti = await getCollection('novosti');
+  return novosti.map((n) => ({ params: { slug: n.id }, props: { n } }));
+}
+const { n } = Astro.props;
+const { Content } = await render(n);
+const tel = telHref(kontakt.telefon);
+---
+<Base title={`${n.data.title} — Paušek Dental`} description={n.data.summary || n.data.title} current="novosti">
+<article class="article">
+  <div class="wrap">
+    <p class="crumb"><a href="/novosti/">← Sve novosti</a></p>
+    <div class="article-meta">
+      {n.data.istaknuto && <span class="tag">Novo</span>}
+      {n.data.date && <time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time>}
+      {n.data.kategorija && <span>{n.data.kategorija}</span>}
+    </div>
+    <h1 class="serif">{n.data.title}</h1>
+    {n.data.coverImage && <img class="cover" src={n.data.coverImage} alt="" />}
+    <div class="prose"><Content /></div>
+    <p class="article-cta"><a class="btn" href={`tel:${tel}`}>Nazovite {kontakt.telefon}</a></p>
+  </div>
+</article>
+</Base>

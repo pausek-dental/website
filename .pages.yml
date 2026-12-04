@@ -1,0 +1,206 @@
+media:
+  input: public/images
+  output: /images
+  categories: [image]
+  rename: safe
+
+content:
+  - name: novosti
+    label: Novosti
+    type: collection
+    path: src/content/novosti
+    format: yaml-frontmatter
+    filename: "{fields.title}.mdoc"
+    view:
+      fields: [title, date, istaknuto]
+      primary: title
+      sort: [date, title]
+      search: [title, summary, body]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Naslov
+        type: string
+        required: true
+      - name: date
+        label: Datum objave (opcionalno)
+        type: date
+        description: Ako se ne unese, datum se ne prikazuje i novost ide na kraj popisa.
+        options:
+          format: yyyy-MM-dd
+      - name: kategorija
+        label: Kategorija (opcionalno)
+        type: string
+        description: Npr. „Restaurativna stomatologija i endodoncija" ili „Obavijest".
+      - name: summary
+        label: Kratki sažetak
+        type: text
+        description: Prikazuje se na popisu novosti i u istaknutoj traci na naslovnici.
+        options:
+          maxlength: 300
+      - name: istaknuto
+        label: Istakni na naslovnici
+        type: boolean
+        description: Najnovija istaknuta novost prikazuje se u tamnoj traci na naslovnici.
+      - name: ikona
+        label: Ikona (ako nema slike)
+        type: select
+        options:
+          values: [ispun, hzzo, endodoncija, kamenac, poliranje, pjeskarenje, most, proteza, materijali, ekstrakcija, sivanje, implantat]
+      - name: coverImage
+        label: Slika (opcionalno)
+        type: image
+        options:
+          path: public/images/novosti
+          categories: [image]
+          extensions: [jpg, jpeg, png, webp]
+          rename: safe
+      - name: body
+        label: Sadržaj
+        type: rich-text
+        required: true
+        options:
+          format: markdown
+          switcher: true
+          path: public/images/novosti
+          categories: [image]
+          extensions: [jpg, jpeg, png, webp]
+          rename: safe
+
+  - name: naslovnica
+    label: Naslovnica (naslov)
+    type: file
+    path: src/data/naslovnica.json
+    format: json
+    fields:
+      - name: naslov
+        label: Glavni naslov
+        type: string
+        required: true
+      - name: podnaslov
+        label: Tekst ispod naslova
+        type: text
+
+  - name: usluge
+    label: Usluge
+    type: file
+    path: src/data/usluge.json
+    format: json
+    fields:
+      - name: uvod
+        label: Uvodni tekst
+        type: text
+      - name: kategorije
+        label: Kategorije usluga (prikazuju se kao obojeni blokovi)
+        type: object
+        list: true
+        fields:
+          - name: naslov
+            label: Naziv kategorije
+            type: string
+            required: true
+          - name: zub
+            label: Veliki zub u kutu
+            type: select
+            options:
+              values: [ispun, desni, krunica, pretkutnjak]
+          - name: stavke
+            label: Usluge u kategoriji
+            type: object
+            list: true
+            fields:
+              - name: tekst
+                label: Tekst
+                type: string
+                required: true
+                description: "Podebljano: **tekst**"
+              - name: ikona
+                label: Ikona
+                type: select
+                options:
+                  values: [ispun, hzzo, endodoncija, kamenac, poliranje, pjeskarenje, most, proteza, materijali, ekstrakcija, sivanje, implantat]
+              - name: novo
+                label: Oznaka „Novo"
+                type: boolean
+
+  - name: tim
+    label: Tim
+    type: file
+    path: src/data/tim.json
+    format: json
+    fields:
+      - name: uvod
+        label: Uvodni tekst
+        type: text
+      - name: clanovi
+        label: Članovi tima
+        type: object
+        list: true
+        fields:
+          - name: ime
+            label: Ime i titula
+            type: string
+            required: true
+          - name: uloga
+            label: Uloga
+            type: string
+          - name: slika
+            label: Fotografija (uspravna, npr. 1200×1500)
+            type: image
+            options:
+              path: public/images/tim
+              categories: [image]
+              extensions: [jpg, jpeg, png, webp]
+              rename: safe
+
+  - name: o_ordinaciji
+    label: O ordinaciji
+    type: file
+    path: src/data/o-ordinaciji.json
+    format: json
+    fields:
+      - name: tekst
+        label: Tekst
+        type: text
+        description: "Odlomci se odvajaju praznim redom. Podebljano: **tekst**."
+      - name: hzzoPokriva
+        label: Što pokriva HZZO
+        type: text
+      - name: vanstandardne
+        label: Vanstandardne usluge
+        type: text
+
+  - name: kontakt
+    label: Kontakt i radno vrijeme
+    type: file
+    path: src/data/kontakt.json
+    format: json
+    fields:
+      - name: nazivOrdinacije
+        label: Puni naziv ordinacije
+        type: string
+      - name: adresa
+        label: Adresa
+        type: string
+      - name: telefon
+        label: Telefon
+        type: string
+        description: Npr. 01/2332-377
+      - name: email
+        label: E-mail
+        type: string
+      - name: radnoVrijeme
+        label: Radno vrijeme
+        type: object
+        list: true
+        fields:
+          - name: dan
+            label: Dan
+            type: string
+            description: Puni naziv dana, npr. Ponedjeljak (tada se današnji dan ističe).
+          - name: vrijeme
+            label: Vrijeme
+            type: string
+            description: Npr. 13:00 – 20:30

@@ -1,0 +1,41 @@
+{
+  "uvod": "Dio usluga pokriva HZZO. Vanstandardne usluge naplaćuju se po posebnom cjeniku i dostupne su svim pacijentima.",
+  "kategorije": [
+    {
+      "naslov": "Restaurativna stomatologija i endodoncija",
+      "zub": "ispun",
+      "stavke": [
+        { "tekst": "**Estetski ispuni** vrhunskim materijalima", "ikona": "ispun", "novo": false },
+        { "tekst": "Ispuni u sklopu HZZO-a", "ikona": "hzzo", "novo": false },
+        { "tekst": "Ručna i **strojna endodoncija**", "ikona": "endodoncija", "novo": true }
+      ]
+    },
+    {
+      "naslov": "Parodontologija",
+      "zub": "desni",
+      "stavke": [
+        { "tekst": "Skidanje mekih i tvrdih naslaga", "ikona": "kamenac", "novo": false },
+        { "tekst": "Poliranje zuba", "ikona": "poliranje", "novo": false },
+        { "tekst": "Pjeskarenje", "ikona": "pjeskarenje", "novo": false }
+      ]
+    },
+    {
+      "naslov": "Protetika",
+      "zub": "krunica",
+      "stavke": [
+        { "tekst": "Krunice i mostovi: metal-keramika, puna keramika, cirkon-keramika", "ikona": "most", "novo": false },
+        { "tekst": "Djelomične i totalne proteze", "ikona": "proteza", "novo": false },
+        { "tekst": "Akrilat, wironit, bezmetalna thermopress", "ikona": "materijali", "novo": false }
+      ]
+    },
+    {
+      "naslov": "Oralna kirurgija",
+      "zub": "pretkutnjak",
+      "stavke": [
+        { "tekst": "Ekstrakcije i vađenje zaostalih korijenova", "ikona": "ekstrakcija", "novo": false },
+        { "tekst": "Šivanje rana i manji kirurški zahvati", "ikona": "sivanje", "novo": false },
+        { "tekst": "Konzultacije za implantate i implanto-protetika", "ikona": "implantat", "novo": false }
+      ]
+    }
+  ]
+}

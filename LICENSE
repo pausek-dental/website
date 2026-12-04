@@ -1,0 +1,17 @@
+Copyright (c) 2026 Ordinacija dentalne medicine dr. med. dent. Đurđica Paušek, Zagreb.
+Sva prava pridržana. / All rights reserved.
+
+Izvorni kod, dizajn, tekstovi i fotografije ove web stranice (https://pausekdental.hr)
+vlasništvo su Ordinacije dentalne medicine dr. med. dent. Đurđica Paušek. Ako je
+repozitorij javno vidljiv, to je isključivo zbog načina objave stranice; javna
+vidljivost ne daje nikakvo pravo korištenja, umnožavanja, izmjene ni daljnje
+distribucije sadržaja bez pisanog dopuštenja vlasnice.
+
+Ordinacija može kod slobodno koristiti, mijenjati i povjeriti na održavanje
+bilo kojoj trećoj strani po vlastitom izboru.
+
+Iznimka — dijelovi trećih strana, koji ostaju pod vlastitim licencama:
+  - programske biblioteke navedene u package.json (njihove licence nalaze se
+    u pripadajućim paketima),
+  - fontovi Playfair Display i Schibsted Grotesk (SIL Open Font License 1.1),
+  - kartografski podaci (c) OpenStreetMap suradnici (ODbL).
