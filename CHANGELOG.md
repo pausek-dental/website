@@ -7,6 +7,11 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-04 — Repo prebačen u organizaciju pausek-dental
+- `roko222211/pausek-dental` → `pausek-dental/website` (stara adresa preusmjerava).
+- Staging: https://pausek-dental.github.io/website/ (`PAGES_BASE_PATH=website`, `PAGES_SITE_URL=https://pausek-dental.github.io`).
+- `/admin` vodi na Pages CMS za `pausek-dental/website`.
+
 ## 2026-12-04 — Radno vrijeme s oznakom „h"
 - Uz sate radnog vremena dodano „h" (npr. 13:00 – 20:30 h).
 

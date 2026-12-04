@@ -46,6 +46,6 @@ npm run build     # izlaz u dist/
 
 ## Objava
 
-`.github/workflows/deploy-pages.yml` gradi i objavljuje svaki commit na `main` (Settings → Pages → Source: GitHub Actions), uz repo varijable `ENABLE_GITHUB_PAGES=true`, `PAGES_BASE_PATH` (npr. `pausek-dental` za staging, prazno za vlastitu domenu) i `PAGES_SITE_URL`.
+`.github/workflows/deploy-pages.yml` gradi i objavljuje svaki commit na `main` (Settings → Pages → Source: GitHub Actions), uz repo varijable `ENABLE_GITHUB_PAGES=true`, `PAGES_BASE_PATH` (npr. `website` za staging na pausek-dental.github.io/website, prazno za vlastitu domenu) i `PAGES_SITE_URL`.
 
 Nakon prijenosa repozitorija na organizaciju ordinacije promijeniti putanju u `src/pages/admin.astro`.
