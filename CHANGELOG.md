@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-04 — Smireniji hover u navigaciji
+- Zub iznad linka manji (11 px umjesto 18 px), samo se lagano pojavi; bez odskoka i klimanja.
+
 ## 2026-12-04 — Dokumentacija i postavke repozitorija (prema AUDIO/Rotary standardu)
 - `upute/`: `upute-za-uredjivanje` (HTML + PDF, sa snimkama zaslona CMS-a), `infrastruktura` (HTML + PDF), `tehnicka-dokumentacija.md`, `README.md`; `scripts/upute-pdf.bat` obnavlja PDF-ove.
 - `HANDOVER.md`: vlasništvo, dijelovi sustava, održavanje, vraćanje, incidenti, predaja.
