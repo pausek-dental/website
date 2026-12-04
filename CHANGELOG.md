@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-04 — Radno vrijeme s oznakom „h"
+- Uz sate radnog vremena dodano „h" (npr. 13:00 – 20:30 h).
+
 ## 2026-12-04 — Uklonjena donja traka na mobitelu
 - Maknuta fiksna traka „Nazovite / E-mail" na dnu ekrana na mobitelu (telefon ostaje u zaglavlju izbornika, naslovnici i kontaktu).
 

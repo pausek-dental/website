@@ -5,10 +5,10 @@
   "telefon": "01/2332-377",
   "email": "info@pausekdental.hr",
   "radnoVrijeme": [
-    { "dan": "Ponedjeljak", "vrijeme": "13:00 – 20:30" },
-    { "dan": "Utorak", "vrijeme": "13:00 – 20:30" },
-    { "dan": "Srijeda", "vrijeme": "07:00 – 14:30" },
-    { "dan": "Četvrtak", "vrijeme": "13:00 – 20:30" },
-    { "dan": "Petak", "vrijeme": "07:00 – 14:30" }
+    { "dan": "Ponedjeljak", "vrijeme": "13:00 – 20:30 h" },
+    { "dan": "Utorak", "vrijeme": "13:00 – 20:30 h" },
+    { "dan": "Srijeda", "vrijeme": "07:00 – 14:30 h" },
+    { "dan": "Četvrtak", "vrijeme": "13:00 – 20:30 h" },
+    { "dan": "Petak", "vrijeme": "07:00 – 14:30 h" }
   ]
 }
