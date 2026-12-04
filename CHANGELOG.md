@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-04 — Novi hover u navigaciji: marker
+- Umjesto zuba iznad linka: žuta traka (butter) se iza donjeg dijela riječi povuče slijeva nadesno, kao marker. Trenutna stranica ima stalnu traku u metvica-zelenoj (mint). Isto i pri fokusu tipkovnicom.
+
 ## 2026-12-04 — Smireniji hover u navigaciji
 - Zub iznad linka manji (11 px umjesto 18 px), samo se lagano pojavi; bez odskoka i klimanja.
 
