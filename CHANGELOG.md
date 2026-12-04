@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-04 — Popravak: donja traka skrivena dok je izbornik otvoren
+- Gumb „Nazovite" pojavljivao se dvaput (u izborniku i u donjoj traci) kad je mobilni izbornik otvoren.
+
 ## 2026-12-04 — Prva verzija (Astro + Pages CMS)
 - Dizajn „Živo" (odobren u showcaseu, dizajn 6) prenesen u Astro: krem podloga, kobalt/koralj/maslac/menta, Playfair Display + Schibsted Grotesk, motiv zubi (mozaik s FDI oznakama, zubni status, ikona za svaku uslugu).
 - Stranice: naslovnica (usluge, istaknuta novost, tim, o ordinaciji, karta, kontakt), Novosti (popis + pojedinačna novost), 404, `/admin`, `sitemap.xml`, `robots.txt`.
