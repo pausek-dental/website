@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-15 — Mobilni izbornik bez „štucanja"
+- Klik na „Novosti" (ili drugu stranicu) u mobilnom izborniku više ne zatvara izbornik prije prelaska — prije se na trenutak vidjela naslovna. Izbornik se zatvara samo za skokove unutar iste stranice (Usluge, Tim…), a i pri povratku tipkom Natrag.
+
 ## 2026-12-15 — Tamno ispod footera (Safari), atribucija karte na karti
 - Područje ispod footera u Safariju (iOS 26 ga boji prema boji pozadine stranice) sada je tamno kao footer: pozadinska boja `body` je tamna, a krem se crta kao slika preko svega osim dna.
 - „Karta © OpenStreetMap suradnici" maknuto iz footera; mala oznaka „© OpenStreetMap" sada je u kutu same karte (licenca OSM podataka traži atribuciju uz kartu).

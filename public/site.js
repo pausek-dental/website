@@ -78,7 +78,9 @@
   addEventListener('keydown', function(e){ if (e.key === 'Escape' && hdr.classList.contains('open')){ setMenu(false); mb.focus(); } });
   matchMedia('(min-width: 961px)').addEventListener('change', function(e){ if (e.matches) setMenu(false); });
   mb.addEventListener('click', function(){ setMenu(!hdr.classList.contains('open')); });
-  mn.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  // izbornik zatvaramo samo za skok unutar iste stranice (#usluge…); za drugu stranicu ostaje otvoren dok se ona ne učita — bez „štucanja"
+  mn.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ if (a.pathname === location.pathname) setMenu(false); }); });
+  addEventListener('pageshow', function(e){ if (e.persisted) setMenu(false); });
 
   document.getElementById('god').textContent = new Date().getFullYear();
 })();
