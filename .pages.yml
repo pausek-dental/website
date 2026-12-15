@@ -25,10 +25,10 @@ content:
         type: string
         required: true
       - name: date
-        label: Datum objave
+        label: Datum objave (opcionalno)
         type: date
-        required: true
-        description: Ponuđen je današnji datum. Novosti su na stranici poredane od najnovije.
+        default: ""
+        description: Ako se ne upiše, datum se na stranici ne prikazuje i novost ide na kraj popisa. Novosti s datumom poredane su od najnovije.
         options:
           format: yyyy-MM-dd
       - name: kategorija

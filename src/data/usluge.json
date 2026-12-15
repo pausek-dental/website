@@ -34,7 +34,7 @@
       "stavke": [
         { "tekst": "Ekstrakcije i vađenje zaostalih korijenova", "ikona": "ekstrakcija", "novo": false },
         { "tekst": "Šivanje rana i manji kirurški zahvati", "ikona": "sivanje", "novo": false },
-        { "tekst": "Konzultacije za implantate i implanto-protetika", "ikona": "implantat", "novo": false }
+        { "tekst": "Konzultacije za implantate i implanto-protetika u dogovoru s vanjskim suradnicima", "ikona": "implantat", "novo": false }
       ]
     }
   ]

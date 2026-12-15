@@ -7,6 +7,11 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-15 — Ispravci sadržaja prema staroj stranici
+- Opis stranice za tražilice: „Ugovorna ordinacija HZZO-a od 1994." → „Ordinacija posluje od 1994. Ugovorna ordinacija HZZO-a." (stara stranica: posluje od 1994.; ugovor s HZZO-om bez godine). Podnaslov naslovnice mijenja se kroz CMS.
+- Usluge: „Konzultacije za implantate i implanto-protetika u dogovoru s vanjskim suradnicima" (kako piše na staroj stranici).
+- Novosti: datum opet opcionalan (CMS `default: ""` — nove i postojeće novosti ne dobivaju sam od sebe današnji datum); „Strojna endodoncija" bez datuma, kao na staroj stranici. Upute za urednike usklađene.
+
 ## 2026-12-15 — Hardening: usklađivanje s AUDIO/Rotary stanjem nakon 8.12.
 - GitHub (API): okruženje `github-pages` — administratori više ne mogu zaobići pravilo grane; grane spojenih PR-ova brišu se same; organizacija — novi repozitoriji automatski dobivaju Dependabot, graf ovisnosti i secret scanning s blokadom.
 - Sken: povijest gita, datoteke u repou, izgradnja, živa stranica (izvorne datoteke 404), slike (bez EXIF/GPS) — čisto.
