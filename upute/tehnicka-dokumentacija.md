@@ -2,7 +2,7 @@
 
 Za osobu koja preuzima održavanje stranice. Pretpostavlja poznavanje Gita, Node.js-a i osnova web-razvoja; ne pretpostavlja nikakvo znanje o ovom projektu.
 
-**Stanje na dan:** 4. prosinca 2026.
+**Stanje na dan:** 15. prosinca 2026.
 
 Povezano: [`infrastruktura.pdf`](infrastruktura.pdf) (pregled za vlasnicu), [`upute-za-uredjivanje.pdf`](upute-za-uredjivanje.pdf) (urednici), [`../HANDOVER.md`](../HANDOVER.md) (vlasništvo, računi, incidenti), [`../CHANGELOG.md`](../CHANGELOG.md) (povijest promjena).
 
@@ -21,12 +21,13 @@ Povezano: [`infrastruktura.pdf`](infrastruktura.pdf) (pregled za vlasnicu), [`up
 | Hosting | GitHub Pages, zasad probna adresa `https://pausek-dental.github.io/website/` (podmapa `/website`) |
 | CMS | Pages CMS, `app.pagescms.org`; prečica `/admin` (`src/pages/admin.astro`); GitHub aplikacija `pages-cms` instalirana na organizaciju (samo ovaj repo) |
 | Domena | `pausekdental.hr`, registar .hr domena |
-| DNS zona | `dns1.cdn.hr`, `dns2.cdn.hr` (sadašnji hosting); `pausekdental.hr` A → `185.58.73.211`, `www` CNAME → apex |
-| E-pošta `@pausekdental.hr` | MX → `pausekdental.hr` (isti poslužitelj kao stara stranica) — nije dio stranice |
+| DNS zona | `dns1.cdn.hr`, `dns2.cdn.hr` (hosting cyberfolks); `pausekdental.hr` A → `185.58.73.211`; `www` i `mail` CNAME → apex; `webmail`, `ftp`, `cpanel` A → `185.58.73.211` |
+| E-pošta `@pausekdental.hr` | MX → `pausekdental.hr` (isti poslužitelj kao stara stranica) — nije dio stranice. SPF `~all` s adresama hostinga; DKIM `default`; DMARC `p=none` bez izvještaja |
+| Stara stranica | WordPress 6.7.12 (tema „dentaris") na istom poslužitelju; javno otkriva korisničko ime administratora (`/wp-json/wp/v2/users`), prijava `/wp-login.php` otvorena |
 | Kopija izvan GitHuba | `mirror.yml` čeka pristupne podatke |
 | Vanjski nadzor | nije postavljen |
 
-**Pri prelasku domene na novu stranicu:** MX trenutačno pokazuje na sam apex (`pausekdental.hr`), koji je ujedno i adresa web poslužitelja. Promjena A zapisa apexa na GitHub Pages / Cloudflare **prekinula bi poštu**. Prije prelaska: dodati zaseban zapis (npr. `mail.pausekdental.hr` A → `185.58.73.211`), MX prebaciti na njega, pričekati TTL, provjeriti primanje pošte — tek onda mijenjati apex. Zapise za poštu ne mijenjati bez dogovora s ordinacijom.
+**Pri prelasku domene na novu stranicu:** MX i `mail` (CNAME) pokazuju na sam apex (`pausekdental.hr`), koji je ujedno i adresa web poslužitelja. Promjena A zapisa apexa na GitHub Pages / Cloudflare **prekinula bi poštu**, a programi za poštu koji koriste `mail.pausekdental.hr` ostali bi bez poslužitelja. Prije prelaska: `mail` pretvoriti iz CNAME u A → `185.58.73.211`, MX prebaciti na `mail.pausekdental.hr`, pričekati TTL, provjeriti primanje i slanje pošte — tek onda mijenjati apex. SPF sadrži `+a` (apex): nakon prelaska apex više nije poslužitelj pošte, pa SPF provjeriti s hostingom (adresa `185.58.73.211` je u njemu i izravno). Uz prelazak: TXT zapis za verifikaciju domene u GitHub organizaciji (zaštita od preuzimanja poddomena). Zapise za poštu ne mijenjati bez dogovora s ordinacijom.
 
 ## 3. Lokalni rad
 
@@ -106,15 +107,17 @@ Provjera nakon objave: `gh run list -R pausek-dental/website` → zadnji „Depl
 - Grana `main`: zabranjeno brisanje i prepisivanje povijesti, pravilo vrijedi i za administratore. Pull request nije obavezan — CMS mora moći spremati izravno.
 - GitHub Actions: dopuštene samo GitHubove akcije i `withastro/action` (+ alati koje ona interno koristi), sve vezane na SHA commita; zadana prava workflowa `read`. Nova akcija traži i dopunu popisa dopuštenih (Settings → Actions → General).
 - Repozitorij: secret scanning s blokadom pri pushu, Dependabot upozorenja i sigurnosna ažuriranja, privatno prijavljivanje ranjivosti; Issues, Projects i Wiki isključeni.
-- Okruženje `github-pages`: objava samo s grane `main`.
+- Okruženje `github-pages`: objava samo s grane `main`; ni administratori ne mogu zaobići pravilo.
+- Organizacija: novi repozitoriji automatski dobivaju Dependabot, graf ovisnosti i secret scanning s blokadom; članovi ne mogu stvarati repozitorije. Grane spojenih PR-ova brišu se same.
 - Dependabot: tjedni prijedlozi za npm i GitHub Actions (`.github/dependabot.yml`). Prije spajanja mora proći `npm ci && npm run build`.
-- `npm audit`: 0 ranjivosti (4.12.2026.).
+- `npm audit`: 0 ranjivosti (15.12.2026.). `package.json` → `overrides`: `css-what` ^8.1.0 (ranjivost u alatu za izgradnju: astro → svgo → css-select → css-what; izlaz izgradnje istovjetan). Maknuti kad Astro/svgo sami pređu na ispravljenu inačicu (`npm ls css-what`).
+- Sken 15.12.2026.: povijest gita bez tajni; u repou nema `.env`/ključeva/arhiva; izgradnja bez source mapa i oznake generatora; izvorne datoteke (`.git`, `package.json`, `src/`, `.pages.yml`) na stranici vraćaju 404; slike bez EXIF/GPS podataka.
 
 ## 8. Nadzor i rezervna kopija
 
-- `monitor.yml`: provjerava naslovnicu (HTTP 200 i očekivani tekst), `/novosti/`, CSS, JS, font, sitemap i certifikat. Pokreće se nakon svake objave (`workflow_run`) i po rasporedu (`7,37 * * * *`). Na AUDIO projektu GitHub zakazana pokretanja nije izvršavao, pa za stalni nadzor treba vanjski servis (npr. UptimeRobot) kad stranica prijeđe na domenu.
+- `monitor.yml`: provjerava naslovnicu (HTTP 200 i očekivani tekst), `/novosti/`, CSS, JS, font, sitemap i certifikat. Pokreće se nakon svake objave (`workflow_run`) i po rasporedu (`7,37 * * * *`). Zakazana pokretanja ovdje rade (24 do 15.12.2026.; na AUDIO-u nisu), ali GitHub ih zna preskočiti ili odgoditi, pa za stalni nadzor na domeni treba i vanjski servis (UptimeRobot).
 - `mirror.yml`: gura cijeli repozitorij na drugu Git platformu nakon svakog pusha i tjedno. Preskače se dok nisu postavljeni secret `MIRROR_TOKEN` te varijable `MIRROR_USER` i `MIRROR_URL` (adresa bez `https://`).
-- Vraćanje od nule: klonirati → `npm ci` → `npm run build` → objaviti `dist/` na bilo kojem hostingu za statične stranice.
+- Vraćanje od nule: klonirati → `npm ci` → `npm run build` → objaviti `dist/` na bilo kojem hostingu za statične stranice. **Provjereno 15.12.2026.:** svježi klon + izgradnja = 22/22 datoteke istovjetne živoj stranici.
 
 ## 9. Pravila rada
 
@@ -123,12 +126,15 @@ Provjera nakon objave: `gh run list -R pausek-dental/website` → zadnji „Depl
 - Sadržaj se ne izmišlja: tekstovi, usluge, radno vrijeme i imena dolaze od ordinacije.
 - Nakon svake objave provjeriti živu stranicu, i na mobitelu.
 
-## 10. Otvoreno (stanje 4.12.2026.)
+## 10. Otvoreno (stanje 15.12.2026.)
 
 | Što | Ovisi o |
 |---|---|
 | Vlasnica ordinacije kao *Owner* organizacije; kontaktna adresa organizacije | ordinacija |
 | Obavezna dvostruka provjera (2FA) u organizaciji; članovima zabraniti brisanje repozitorija i promjenu vidljivosti | vlasnik organizacije (ručno u postavkama; API to ne prima) |
+| Probna izmjena iz CMS-a (spremanje još nije isprobano) | urednik |
+| Stara WordPress stranica (6.7.12) na istom poslužitelju kao pošta; otkriva korisničko ime administratora | ordinacija / hosting: do prelaska ažurirati WordPress, jaka lozinka + 2FA za prijavu; **nakon prelaska domene** napraviti kopiju (datoteke + baza) i obrisati WordPress — isti postupak kao na AUDIO-u. Pošta se ne dira |
+| DMARC `p=none` bez izvještaja (`rua`); SPF `~all` | ordinacija / hosting — kao na AUDIO-u: prvo `rua`, nakon nekoliko tjedana `p=quarantine` |
 | Fotografije tima | ordinacija |
 | Točan položaj kućnog broja 7 na karti (OpenStreetMap nema kućne brojeve za Božidarevićevu; oznaka je približna) | potvrda ordinacije |
 | Pravila privatnosti | tekst prilagođen stvarnom stanju |

@@ -2,13 +2,13 @@
 
 Ovaj dokument služi tome da ordinacija dentalne medicine dr. med. dent. Đurđice Paušek može samostalno održavati stranicu ili je predati bilo kojem drugom izvođaču, bez ovisnosti o osobi koja ju je izradila.
 
-**Stanje na dan:** 4. prosinca 2026. Stranica je na probnoj adresi https://pausek-dental.github.io/website/; domena `pausekdental.hr` još vodi na staru stranicu.
+**Stanje na dan:** 15. prosinca 2026. Stranica je na probnoj adresi https://pausek-dental.github.io/website/; domena `pausekdental.hr` još vodi na staru stranicu.
 
 ## 1. Vlasništvo
 
 - Kod, sadržaj i povijest promjena nalaze se u GitHub organizaciji **`pausek-dental`**, repozitorij **`website`**.
 - Vlasništvo koda uređuje datoteka [`LICENSE`](LICENSE).
-- **Trenutačno:** organizaciju je otvorio izvođač i jedini je vlasnik (*Owner*). **Predviđeno:** vlasnica ordinacije (ili osoba koju ordinacija odredi) postaje *Owner*; izvođač ostaje član radi održavanja, a ordinacija ga može ukloniti u bilo kojem trenutku (organizacija → People).
+- **Trenutačno:** organizaciju je otvorio izvođač i jedini je vlasnik (*Owner*); dr. Drago Paušek je član. **Predviđeno:** vlasnica ordinacije (ili osoba koju ordinacija odredi) postaje *Owner*; izvođač ostaje član radi održavanja, a ordinacija ga može ukloniti u bilo kojem trenutku (organizacija → People).
 - Kontaktna adresa organizacije na GitHubu je zasad izvođačeva; pri predaji vlasništva promijeniti je u adresu ordinacije (organizacija → Settings → General).
 
 ## 2. Od čega se sustav sastoji
@@ -43,7 +43,7 @@ Stranica ne koristi bazu podataka, nema obrazac, ne sprema podatke o pacijentima
 
 - Cijela stranica (kod + sav sadržaj iz CMS-a + slike) je u repozitoriju; svaka promjena ostaje u povijesti i može se vratiti.
 - Dodatna kopija izvan GitHuba: workflow `mirror.yml` (aktivan kad su postavljeni `MIRROR_TOKEN`, `MIRROR_USER`, `MIRROR_URL`).
-- **Vraćanje od nule:** klonirati repozitorij (ili kopiju) → `npm ci` → `npm run build` → sadržaj mape `dist/` objaviti na bilo kojem hostingu za statične stranice.
+- **Vraćanje od nule:** klonirati repozitorij (ili kopiju) → `npm ci` → `npm run build` → sadržaj mape `dist/` objaviti na bilo kojem hostingu za statične stranice. Provjereno 15.12.2026.: svježa izgradnja daje stranicu istovjetnu živoj.
 - **Vraćanje jedne pogrešne izmjene:** na GitHubu otvoriti commit → *Revert* → stranica se sama ponovno objavi.
 
 ## 6. Kad nešto pođe po zlu

@@ -7,6 +7,14 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-15 — Hardening: usklađivanje s AUDIO/Rotary stanjem nakon 8.12.
+- GitHub (API): okruženje `github-pages` — administratori više ne mogu zaobići pravilo grane; grane spojenih PR-ova brišu se same; organizacija — novi repozitoriji automatski dobivaju Dependabot, graf ovisnosti i secret scanning s blokadom.
+- Sken: povijest gita, datoteke u repou, izgradnja, živa stranica (izvorne datoteke 404), slike (bez EXIF/GPS) — čisto.
+- Probno vraćanje: svježi klon + izgradnja = 22/22 datoteke istovjetne živoj stranici.
+- Nadzor: zakazana pokretanja `monitor.yml` rade (24).
+- Nalazi zapisani u `upute/tehnicka-dokumentacija.md` (odj. 2 i 10): stara WordPress stranica na istom poslužitelju kao pošta (otkriva korisničko ime administratora); `mail` je CNAME na apex (bitno za prelazak domene); DMARC `p=none`.
+- Dokumentacija ažurirana (tehnička dok., HANDOVER, pregled sustava + PDF).
+
 ## 2026-12-15 — Ažuriranje ovisnosti
 - Dependabot PR #1 spojen: `astro` 7.5.0, `@astrojs/markdoc` 2.1.7. Lokalno provjereno: izgradnja prolazi, izlaz istovjetan prethodnom.
 - `overrides` u `package.json`: `css-what` ^8.1.0 — zatvara 5 umjerenih ranjivosti (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff) u lancu astro → svgo → css-select → css-what. Ranjivost je samo u alatu za izgradnju, ne u objavljenoj stranici. `npm audit`: 0. Izlaz izgradnje istovjetan. Kad Astro/svgo sami pređu na css-what 8.1+, override se može maknuti.
