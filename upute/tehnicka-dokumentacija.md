@@ -51,6 +51,7 @@ Pregled bez poslužitelja: `BASE_PATH="<apsolutna putanja do dist>" npm run buil
 | `src/layouts/Base.astro` | Zajednički okvir: `<head>` (CSP, Open Graph, schema.org `Dentist` s radnim vremenom), zaglavlje, mobilni izbornik, podnožje |
 | `src/pages/` | `index`, `novosti/index`, `novosti/[slug]`, `404`, `admin` (preusmjeravanje u CMS), `sitemap.xml.js` |
 | `src/components/Sprite.astro` | SVG simboli: zubi (`t-*`) i ikone usluga (`i-*`, dvobojne preko CSS varijabli `--ib`/`--id`). Ključevi ikona = vrijednosti u CMS-u |
+| `src/components/Footer.astro` | Zajednički footer (naziv, adresa, telefon, e-mail, ©) — uključen u `Base.astro`, dakle isti na svim stranicama; podaci iz `src/data/kontakt.json` |
 | `src/components/karta.svg` | Karta okolice ordinacije, generirana iz OpenStreetMap podataka (Overpass) u vlastitom stilu; uvozi se kao `?raw` |
 | `src/content/novosti/*.mdoc` | Novosti (Markdoc); shema u `src/content.config.ts` |
 | `src/data/*.json` | Podaci iz CMS-a: `naslovnica`, `usluge`, `tim`, `o-ordinaciji`, `kontakt` |

@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-15 — Footer kao zasebna komponenta
+- Footer izdvojen u `src/components/Footer.astro` (uključuje ga `Base.astro`) — jedan izvor za sve stranice; provjereno da je identičan na naslovnoj, Novostima, članku i 404.
+
 ## 2026-12-15 — Mobilni izbornik bez „štucanja"
 - Klik na „Novosti" (ili drugu stranicu) u mobilnom izborniku više ne zatvara izbornik prije prelaska — prije se na trenutak vidjela naslovna. Izbornik se zatvara samo za skokove unutar iste stranice (Usluge, Tim…), a i pri povratku tipkom Natrag.
 
