@@ -7,6 +7,10 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-15 — Tamno ispod footera (Safari), atribucija karte na karti
+- Područje ispod footera u Safariju (iOS 26 ga boji prema boji pozadine stranice) sada je tamno kao footer: pozadinska boja `body` je tamna, a krem se crta kao slika preko svega osim dna.
+- „Karta © OpenStreetMap suradnici" maknuto iz footera; mala oznaka „© OpenStreetMap" sada je u kutu same karte (licenca OSM podataka traži atribuciju uz kartu).
+
 ## 2026-12-15 — Mobilna naslovna bez strelice; „Novo" maknut s usluge
 - Naslovna na mobitelu: maknuta traka „Usluge ↓". Mozaik sada ima svih 12 pločica (3 reda, s „Od 1994.") i raste da s naslovom ispuni cijeli prvi ekran; zubi lagano lebde, a „poskakuju" češće.
 - Usluge: maknuta oznaka „Novo" sa „Ručna i strojna endodoncija" (u CMS-u je kvačica „Novo" i dalje dostupna).

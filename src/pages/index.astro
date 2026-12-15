@@ -130,6 +130,7 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
   <a class="map" href={mapsUrl} target="_blank" rel="noopener" aria-label={`Upute do ordinacije, ${kontakt.adresa} (otvara Google Karte)`}>
     <Fragment set:html={kartaSvg} />
     <span class="pin" aria-hidden="true"></span>
+    <small class="osm">© OpenStreetMap</small>
     <span class="lbl">Paušek Dental<small>{kontakt.adresa.replace(', Zagreb', '')}</small></span>
     <span class="go">Upute do ordinacije ↗</span>
   </a>
