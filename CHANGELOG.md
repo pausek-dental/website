@@ -7,6 +7,11 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-15 — Prva izmjena kroz Pages CMS; upute
+- Podnaslov naslovnice promijenjen **kroz Pages CMS** (commit `8a4ed3e`, „via Pages CMS"): „…Ordinacija posluje od 1994. Ugovorna ordinacija HZZO-a." — prva potvrda da spremanje iz CMS-a radi i objavljuje se.
+- Provjereno u CMS-u: nova novost počinje bez datuma; postojeća „Strojna endodoncija" otvara se s praznim datumom.
+- `upute/slike/nova-novost.jpg` ponovno snimljena (datum opcionalan), `upute-za-uredjivanje.pdf` obnovljen.
+
 ## 2026-12-15 — Ispravci sadržaja prema staroj stranici
 - Opis stranice za tražilice: „Ugovorna ordinacija HZZO-a od 1994." → „Ordinacija posluje od 1994. Ugovorna ordinacija HZZO-a." (stara stranica: posluje od 1994.; ugovor s HZZO-om bez godine). Podnaslov naslovnice mijenja se kroz CMS.
 - Usluge: „Konzultacije za implantate i implanto-protetika u dogovoru s vanjskim suradnicima" (kako piše na staroj stranici).
