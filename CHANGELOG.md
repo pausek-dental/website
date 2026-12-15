@@ -7,6 +7,10 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-15 — Ažuriranje ovisnosti
+- Dependabot PR #1 spojen: `astro` 7.5.0, `@astrojs/markdoc` 2.1.7. Lokalno provjereno: izgradnja prolazi, izlaz istovjetan prethodnom.
+- `overrides` u `package.json`: `css-what` ^8.1.0 — zatvara 5 umjerenih ranjivosti (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff) u lancu astro → svgo → css-select → css-what. Ranjivost je samo u alatu za izgradnju, ne u objavljenoj stranici. `npm audit`: 0. Izlaz izgradnje istovjetan. Kad Astro/svgo sami pređu na css-what 8.1+, override se može maknuti.
+
 ## 2026-12-04 — Novi hover u navigaciji: marker
 - Umjesto zuba iznad linka: žuta traka (butter) se iza donjeg dijela riječi povuče slijeva nadesno, kao marker. Trenutna stranica ima stalnu traku u metvica-zelenoj (mint). Isto i pri fokusu tipkovnicom.
 

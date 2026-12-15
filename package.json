@@ -15,5 +15,8 @@
   "dependencies": {
     "@astrojs/markdoc": "^2.1.7",
     "astro": "^7.5.0"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }
