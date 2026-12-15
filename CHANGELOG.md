@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-15 — Organizacija: 2FA i prava članova
+- Organizacija `pausek-dental`: obavezna dvostruka provjera (2FA) — bez „Only allow secure methods" (Drago ima SMS kao rezervu); članovi više ne mogu brisati/prenositi repozitorije ni mijenjati vidljivost. Postavljeno kroz GitHub sučelje, provjereno API-jem; oba člana ostala.
+
 ## 2026-12-15 — Prva izmjena kroz Pages CMS; upute
 - Podnaslov naslovnice promijenjen **kroz Pages CMS** (commit `8a4ed3e`, „via Pages CMS"): „…Ordinacija posluje od 1994. Ugovorna ordinacija HZZO-a." — prva potvrda da spremanje iz CMS-a radi i objavljuje se.
 - Provjereno u CMS-u: nova novost počinje bez datuma; postojeća „Strojna endodoncija" otvara se s praznim datumom.

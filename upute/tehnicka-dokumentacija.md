@@ -108,7 +108,7 @@ Provjera nakon objave: `gh run list -R pausek-dental/website` → zadnji „Depl
 - GitHub Actions: dopuštene samo GitHubove akcije i `withastro/action` (+ alati koje ona interno koristi), sve vezane na SHA commita; zadana prava workflowa `read`. Nova akcija traži i dopunu popisa dopuštenih (Settings → Actions → General).
 - Repozitorij: secret scanning s blokadom pri pushu, Dependabot upozorenja i sigurnosna ažuriranja, privatno prijavljivanje ranjivosti; Issues, Projects i Wiki isključeni.
 - Okruženje `github-pages`: objava samo s grane `main`; ni administratori ne mogu zaobići pravilo.
-- Organizacija: novi repozitoriji automatski dobivaju Dependabot, graf ovisnosti i secret scanning s blokadom; članovi ne mogu stvarati repozitorije. Grane spojenih PR-ova brišu se same.
+- Organizacija: obavezna dvostruka provjera prijave (2FA; bez „samo sigurne metode" jer jedan član ima SMS kao rezervu); članovi ne mogu brisati repozitorije ni mijenjati im vidljivost; novi repozitoriji automatski dobivaju Dependabot, graf ovisnosti i secret scanning s blokadom; članovi ne mogu stvarati repozitorije. Grane spojenih PR-ova brišu se same.
 - Dependabot: tjedni prijedlozi za npm i GitHub Actions (`.github/dependabot.yml`). Prije spajanja mora proći `npm ci && npm run build`.
 - `npm audit`: 0 ranjivosti (15.12.2026.). `package.json` → `overrides`: `css-what` ^8.1.0 (ranjivost u alatu za izgradnju: astro → svgo → css-select → css-what; izlaz izgradnje istovjetan). Maknuti kad Astro/svgo sami pređu na ispravljenu inačicu (`npm ls css-what`).
 - Sken 15.12.2026.: povijest gita bez tajni; u repou nema `.env`/ključeva/arhiva; izgradnja bez source mapa i oznake generatora; izvorne datoteke (`.git`, `package.json`, `src/`, `.pages.yml`) na stranici vraćaju 404; slike bez EXIF/GPS podataka.
@@ -131,8 +131,6 @@ Provjera nakon objave: `gh run list -R pausek-dental/website` → zadnji „Depl
 | Što | Ovisi o |
 |---|---|
 | Vlasnica ordinacije kao *Owner* organizacije; kontaktna adresa organizacije | ordinacija |
-| Obavezna dvostruka provjera (2FA) u organizaciji; članovima zabraniti brisanje repozitorija i promjenu vidljivosti | vlasnik organizacije (ručno u postavkama; API to ne prima) |
-| Probna izmjena iz CMS-a (spremanje još nije isprobano) | urednik |
 | Stara WordPress stranica (6.7.12) na istom poslužitelju kao pošta; otkriva korisničko ime administratora | ordinacija / hosting: do prelaska ažurirati WordPress, jaka lozinka + 2FA za prijavu; **nakon prelaska domene** napraviti kopiju (datoteke + baza) i obrisati WordPress — isti postupak kao na AUDIO-u. Pošta se ne dira |
 | DMARC `p=none` bez izvještaja (`rua`); SPF `~all` | ordinacija / hosting — kao na AUDIO-u: prvo `rua`, nakon nekoliko tjedana `p=quarantine` |
 | Fotografije tima | ordinacija |
