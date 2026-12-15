@@ -7,6 +7,11 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-15 — Mobilna naslovna, novi footer, redizajn Novosti
+- **Naslovna na mobitelu** sada ispunjava točno prvi ekran (Safari i Chrome, `100svh`): mozaik zuba + naslov + podnaslov, a na dnu traka „Usluge ↓". Sekcija Usluge se više ne vidi dok se ne scrolla. „HZZO-a" se više ne lomi na crtici.
+- **Footer** preuređen: logo i puni naziv ordinacije, stupci Adresa i Kontakt (klikabilni telefon i e-mail), donja linija s © i atribucijom karte. Prostor ispod footera (iOS „bounce") sada je iste tamne boje, ne svijetle.
+- **Novosti** redizajnirane u stilu ostatka stranice: plavo zaglavlje s pločicama zuba, novosti kao obojeni blokovi (kao Usluge), koraljna traka „Imate pitanje?" s telefonom. Članak: žuto zaglavlje s ikonom, čitljiviji tekst.
+
 ## 2026-12-15 — Organizacija: 2FA i prava članova
 - Organizacija `pausek-dental`: obavezna dvostruka provjera (2FA) — bez „Only allow secure methods" (Drago ima SMS kao rezervu); članovi više ne mogu brisati/prenositi repozitorije ni mijenjati vidljivost. Postavljeno kroz GitHub sučelje, provjereno API-jem; oba člana ostala.
 

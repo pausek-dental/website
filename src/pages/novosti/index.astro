@@ -2,46 +2,74 @@
 import Base from '../../layouts/Base.astro';
 import { sveNovosti } from '../../lib/novosti.js';
 import { formatDate } from '../../lib/date';
+import kontakt from '../../data/kontakt.json';
+import { telHref } from '../../lib/tel.js';
 
 const novosti = await sveNovosti();
+const tel = telHref(kontakt.telefon);
+// pločice u zaglavlju — ista paleta i zubi kao mozaik na naslovnoj
+const PLOCICE = [
+  ['incisor', 'paper', 'coral', true],
+  ['molar', 'ink', 'mint', false],
+  ['canine', 'cobalt', 'butter', true],
+];
 ---
 <Base
   title="Novosti — Paušek Dental"
   description="Novosti Ordinacije dentalne medicine dr. med. dent. Đurđica Paušek: novi zahvati, oprema i obavijesti o radnom vremenu."
   current="novosti"
 >
-<section class="page-h">
+<section class="nh">
   <div class="wrap">
-    <h1 class="serif">Novosti</h1>
-    <p>Novo u ordinaciji: zahvati, oprema i obavijesti o radnom vremenu.</p>
+    <div class="nh-txt">
+      <p class="caps">Iz ordinacije</p>
+      <h1 class="serif">Novosti</h1>
+      <p class="nh-lead">Novo u ordinaciji: zahvati, oprema i obavijesti o radnom vremenu.</p>
+    </div>
+    <div class="nh-tiles" aria-hidden="true">
+      {PLOCICE.map(([z, boja, poz, flip]) => (
+        <div class={`t${flip ? ' flip' : ''}`} style={`background:var(--${poz});color:var(--${boja})`}>
+          <svg viewBox="0 0 100 100"><use href={`#t-${z}`} fill="currentColor" /></svg>
+        </div>
+      ))}
+    </div>
   </div>
 </section>
 
-<section class="sec posts-wrap">
+<section class="nl">
   <div class="wrap">
-    <div class="posts">
+    <div class="cards">
       {novosti.map((n) => (
-        <article class="post rv">
-          <div class="meta">
-            {n.data.istaknuto && <><span class="tag">Novo</span><br /></>}
-            {n.data.date && <time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time>}
-            {n.data.date && n.data.kategorija && <br />}
-            {n.data.kategorija}
-          </div>
-          <div class="body">
-            <h2 class="serif"><a href={`/novosti/${n.id}/`}>{n.data.title}</a></h2>
-            {n.data.summary && <p>{n.data.summary}</p>}
-            <p><a class="readmore" href={`/novosti/${n.id}/`}>Pročitajte više →</a></p>
-          </div>
-          <div class="art" aria-hidden="true">
-            {n.data.coverImage
-              ? <img src={n.data.coverImage} alt="" loading="lazy" />
-              : <svg viewBox="0 0 48 48" style="--ib:var(--paper);--id:var(--ink)"><use href={`#i-${n.data.ikona}`} /></svg>}
-          </div>
+        <article class="card rv">
+          <a class="card-in" href={`/novosti/${n.id}/`}>
+            <div class="card-top">
+              {n.data.istaknuto && <span class="tag">Novo</span>}
+              {n.data.date && <time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time>}
+            </div>
+            {n.data.kategorija && <p class="caps card-kat">{n.data.kategorija}</p>}
+            <h2 class="serif">{n.data.title}</h2>
+            {n.data.summary && <p class="card-sum">{n.data.summary}</p>}
+            <span class="card-more">Pročitajte više <i aria-hidden="true">→</i></span>
+            <div class="card-art" aria-hidden="true">
+              {n.data.coverImage
+                ? <img src={n.data.coverImage} alt="" loading="lazy" />
+                : <svg viewBox="0 0 48 48"><use href={`#i-${n.data.ikona}`} /></svg>}
+            </div>
+          </a>
         </article>
       ))}
       {novosti.length === 0 && <p class="empty">Trenutno nema novosti.</p>}
     </div>
+  </div>
+</section>
+
+<section class="news ncta">
+  <div class="wrap rv">
+    <div>
+      <p class="caps">Imate pitanje?</p>
+      <h2 class="serif">Za termin ili savjet nazovite ordinaciju.</h2>
+    </div>
+    <a class="btn" href={`tel:${tel}`}>{kontakt.telefon}</a>
   </div>
 </section>
 </Base>

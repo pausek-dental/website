@@ -15,17 +15,31 @@ const tel = telHref(kontakt.telefon);
 ---
 <Base title={`${n.data.title} — Paušek Dental`} description={n.data.summary || n.data.title} current="novosti">
 <article class="article">
-  <div class="wrap">
-    <p class="crumb"><a href="/novosti/">← Sve novosti</a></p>
-    <div class="article-meta">
-      {n.data.istaknuto && <span class="tag">Novo</span>}
-      {n.data.date && <time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time>}
-      {n.data.kategorija && <span>{n.data.kategorija}</span>}
+  <header class="art-h">
+    <div class="wrap">
+      <p class="crumb"><a href="/novosti/">← Sve novosti</a></p>
+      <div class="article-meta">
+        {n.data.istaknuto && <span class="tag">Novo</span>}
+        {n.data.date && <time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time>}
+        {n.data.kategorija && <span>{n.data.kategorija}</span>}
+      </div>
+      <h1 class="serif">{n.data.title}</h1>
+      <div class="art-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><use href={`#i-${n.data.ikona}`} /></svg></div>
     </div>
-    <h1 class="serif">{n.data.title}</h1>
+  </header>
+  <div class="wrap art-body">
     {n.data.coverImage && <img class="cover" src={n.data.coverImage} alt="" />}
     <div class="prose"><Content /></div>
-    <p class="article-cta"><a class="btn" href={`tel:${tel}`}>Nazovite {kontakt.telefon}</a></p>
   </div>
 </article>
+<section class="news ncta">
+  <div class="wrap">
+    <div>
+      <p class="caps">Imate pitanje?</p>
+      <h2 class="serif">Za termin ili savjet nazovite ordinaciju.</h2>
+      <a class="more" href="/novosti/">← Sve novosti</a>
+    </div>
+    <a class="btn" href={`tel:${tel}`}>{kontakt.telefon}</a>
+  </div>
+</section>
 </Base>

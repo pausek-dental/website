@@ -29,13 +29,14 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
 >
 <section class="hero">
   <div class="wrap">
-    <div>
+    <div class="hero-txt">
       <h1 class="serif">{naslovnica.naslov}</h1>
-      <p class="lead">{naslovnica.podnaslov}</p>
+      <p class="lead">{naslovnica.podnaslov.split(/(\S*-\S+)/).map((d, i) => (i % 2 ? <span class="nw">{d}</span> : d))}</p>
       <div class="acts">
         <a class="btn" href={`tel:${tel}`}>{kontakt.telefon}</a>
         <a class="btn btn-line" href="#usluge">Usluge</a>
       </div>
+      <a class="cue" href="#usluge"><span>Usluge</span><i aria-hidden="true"></i></a>
     </div>
     <div class="mosaic" id="mosaic" aria-hidden="true"></div>
   </div>

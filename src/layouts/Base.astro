@@ -116,9 +116,23 @@ const favicon =
 <main id="sadrzaj"><slot /></main>
 
 <footer>
-  <div class="wrap">
-    <span>© <span id="god">{new Date().getFullYear()}</span> {kontakt.nazivOrdinacije}</span>
-    <span>{kontakt.adresa} · Karta: © OpenStreetMap suradnici</span>
+  <div class="wrap f-top">
+    <a class="f-brand" href="/">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-molar" /></svg>
+      <span><b class="serif">Paušek Dental</b><small>{kontakt.nazivOrdinacije}</small></span>
+    </a>
+    <div class="f-col">
+      <p class="caps">Adresa</p>
+      <p>{kontakt.adresa}</p>
+    </div>
+    <div class="f-col">
+      <p class="caps">Kontakt</p>
+      <p><a href={`tel:${tel}`}>{kontakt.telefon}</a><br /><a href={`mailto:${kontakt.email}`}>{kontakt.email}</a></p>
+    </div>
+  </div>
+  <div class="wrap f-bot">
+    <span>© <span id="god">{new Date().getFullYear()}</span> Paušek Dental</span>
+    <span>Karta © OpenStreetMap suradnici</span>
   </div>
 </footer>
 
