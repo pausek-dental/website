@@ -7,6 +7,10 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-15 — Mobilna naslovna bez strelice; „Novo" maknut s usluge
+- Naslovna na mobitelu: maknuta traka „Usluge ↓". Mozaik sada ima svih 12 pločica (3 reda, s „Od 1994.") i raste da s naslovom ispuni cijeli prvi ekran; zubi lagano lebde, a „poskakuju" češće.
+- Usluge: maknuta oznaka „Novo" sa „Ručna i strojna endodoncija" (u CMS-u je kvačica „Novo" i dalje dostupna).
+
 ## 2026-12-15 — Mobilna naslovna, novi footer, redizajn Novosti
 - **Naslovna na mobitelu** sada ispunjava točno prvi ekran (Safari i Chrome, `100svh`): mozaik zuba + naslov + podnaslov, a na dnu traka „Usluge ↓". Sekcija Usluge se više ne vidi dok se ne scrolla. „HZZO-a" se više ne lomi na crtici.
 - **Footer** preuređen: logo i puni naziv ordinacije, stupci Adresa i Kontakt (klikabilni telefon i e-mail), donja linija s © i atribucijom karte. Prostor ispod footera (iOS „bounce") sada je iste tamne boje, ne svijetle.

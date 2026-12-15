@@ -7,7 +7,7 @@
       "stavke": [
         { "tekst": "**Estetski ispuni** vrhunskim materijalima", "ikona": "ispun", "novo": false },
         { "tekst": "Ispuni u sklopu HZZO-a", "ikona": "hzzo", "novo": false },
-        { "tekst": "Ručna i **strojna endodoncija**", "ikona": "endodoncija", "novo": true }
+        { "tekst": "Ručna i **strojna endodoncija**", "ikona": "endodoncija", "novo": false }
       ]
     },
     {

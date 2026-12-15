@@ -25,7 +25,7 @@
     setInterval(function(){
       var c = m.querySelectorAll('.t:not(.word)'), el = c[Math.floor(Math.random()*c.length)];
       el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 900);
-    }, 1400);
+    }, 1000);
   }
 
   // --- zubi: gornji (16–26) i donji (46–36) red, FDI ---

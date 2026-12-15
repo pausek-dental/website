@@ -191,10 +191,12 @@
     /* naslovna na mobitelu = točno prvi ekran (svh: stabilno uz Safari/Chrome trake) */
     .hero{padding:0}
     .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;min-height:calc(100vh - 62px);min-height:calc(100svh - 62px)}
-    .mosaic{flex:1 1 50vw;min-height:50vw;max-height:78vw;aspect-ratio:auto;grid-auto-rows:1fr}
-    .hero-txt{flex:1 0 auto;display:flex;flex-direction:column;padding:26px var(--pad) 0}
-    .hero .lead{margin-bottom:26px}
-    .cue{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:14px 0 18px;border-top:2px solid var(--ink);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+    .mosaic{flex:1 1 auto;min-height:72vw;aspect-ratio:auto;grid-template-rows:repeat(3,1fr)}
+    .mosaic .t.m-hide{display:grid}
+    .mosaic .t.word.m-hide{display:flex}
+    .mosaic .t.word{padding:10px}
+    .mosaic .t.word span{font-size:clamp(24px,8vw,34px)}
+    .hero-txt{flex:none;padding:26px var(--pad) 30px}
     .mosaic .t em{left:7px;top:5px;font-size:10px}
     .hero h1{font-size:clamp(44px,13.4vw,60px);line-height:.95;margin:0 0 18px}
     .hero .acts{display:none}
@@ -301,12 +303,14 @@
   .nf-code{font-size:clamp(100px,16vw,200px);color:var(--cobalt);line-height:.85;margin-bottom:18px}
   .nf-cta{display:flex;gap:12px;flex-wrap:wrap}
 
-  /* ---------- hero: strelica za scroll (samo mobitel) ---------- */
-  @media (min-width:601px){.cue{display:none}}
-  .cue i{width:34px;height:34px;border-radius:50%;background:var(--butter);display:grid;place-items:center}
-  .cue i::before{content:"";width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-2px) rotate(45deg)}
-  .cue i{animation:bob 2.2s var(--ease) infinite}
-  @keyframes bob{50%{transform:translateY(4px)}}
+  /* ---------- hero: zubi lagano lebde (translate se zbraja s transformom za bump/hover) ---------- */
+  .mosaic .t svg{animation:float 4.6s ease-in-out infinite}
+  .mosaic .t:nth-child(3n) svg{animation-duration:5.4s;animation-delay:-1.2s}
+  .mosaic .t:nth-child(3n+1) svg{animation-duration:4.1s;animation-delay:-2.6s}
+  .mosaic .t:nth-child(4n) svg{animation-delay:-3.4s}
+  .mosaic .t.flip svg{animation-name:float-f}
+  @keyframes float{50%{translate:0 -5%}}
+  @keyframes float-f{50%{translate:0 5%}}
   .nw{white-space:nowrap}
 
   /* ---------- footer ---------- */
