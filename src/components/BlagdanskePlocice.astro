@@ -1,0 +1,15 @@
+---
+// Blagdanske pločice 2×2 (jelka, kutnjak s Djedovom kapom, poklon, zvijezda) — isti jezik kao mozaik zubi
+// u zaglavlju naslovnice: obojene pločice bez razmaka, jedan veliki ravni crtež po pločici.
+// Koriste se u traci najnovije novosti, na kartici u Novostima i u zaglavlju članka (tema „blagdani").
+import { BLAGDANSKE_PLOCICE as PLOCICE } from '../lib/blagdani.js';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<div class={`bp ${cls}`} aria-hidden="true">
+  {PLOCICE.map(([sym, poz, boja, ib, id]) => (
+    <div class={`bp-t ${sym}`} style={`background:var(--${poz});color:var(--${boja});--ib:var(--${ib});--id:var(--${id})`}>
+      <svg viewBox="0 0 100 100"><use href={`#${sym}`} /></svg>
+    </div>
+  ))}
+</div>

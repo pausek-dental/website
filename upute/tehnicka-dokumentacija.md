@@ -50,15 +50,15 @@ Pregled bez poslužitelja: `BASE_PATH="<apsolutna putanja do dist>" npm run buil
 |---|---|
 | `src/layouts/Base.astro` | Zajednički okvir: `<head>` (CSP, Open Graph s `og:image`, ikone i manifest, schema.org `Dentist` s radnim vremenom, `logo` i `image`), zaglavlje, mobilni izbornik, podnožje. Apsolutni URL-ovi (`og:image`, schema) = `SITE_URL` + `BASE_PATH` |
 | `src/pages/` | `index`, `novosti/index`, `novosti/[slug]`, `404`, `admin` (preusmjeravanje u CMS), `sitemap.xml.js` |
-| `src/components/Sprite.astro` | SVG simboli: logo (`logo`, boje preko `--logo-crown` / `--logo-root1` / `--logo-root2`; na tamnoj podlozi `--logo-crown: var(--paper)`), zubi (`t-*`), ikone usluga (`i-*`, dvobojne preko `--ib`/`--id`; ključevi = vrijednosti u CMS-u) i blagdanski ukrasi (`x-pahulja`, `x-zvijezda`, `x-kuglica`) |
-| `src/components/NovostTraka.astro` | Traka s najnovijom novošću ispod naslova naslovnice (uključuje se poljem `prikaziNovost` u `naslovnica.json`) |
-| `src/components/Ukras.astro` | Blagdanski pozadinski uzorak (fiksne pozicije, CSS animacije, isključene uz `prefers-reduced-motion`). Rasporedi: `blok` (kartica), `traka` (naslovnica; na mobitelu se prikazuje `blok`), `gusto` (zaglavlje članka) |
+| `src/components/Sprite.astro` | SVG simboli: logo (`logo`, boje preko `--logo-crown` / `--logo-root1` / `--logo-root2`; na tamnoj podlozi `--logo-crown: var(--paper)`), zubi (`t-*`), ikone usluga (`i-*`, dvobojne preko `--ib`/`--id`; ključevi = vrijednosti u CMS-u) i blagdanske pločice (`b-jelka`, `b-kapa`, `b-poklon`, `b-zvijezda`; boje preko `currentColor`, `--ib`, `--id`) |
+| `src/components/NovostTraka.astro` | Traka s najnovijom novošću ispod naslova naslovnice (uključuje se poljem `prikaziNovost` u `naslovnica.json`): koraljna pločica s tekstom + pločice (2×2 blagdanske ili ikona/slika novosti); na mobitelu pločice u redu iznad teksta. Stilovi su u samoj komponenti |
+| `src/components/BlagdanskePlocice.astro` | Blagdanske pločice 2×2 (jelka, kutnjak s Djedovom kapom, poklon, zvijezda) u stilu mozaika zubi; podaci u `src/lib/blagdani.js`. Koriste se na kartici u Novostima i u zaglavlju članka (tema „blagdani"); traka na naslovnici koristi iste podatke |
 | `src/components/Footer.astro` | Zajednički footer (naziv, adresa, telefon, e-mail, ©) — uključen u `Base.astro`, dakle isti na svim stranicama; podaci iz `src/data/kontakt.json` |
 | `src/components/karta.svg` | Karta okolice ordinacije (≈ 2,4 km), generirana skriptom `scripts/karta/generiraj.py` iz OpenStreetMap podataka; natpisi ulica uz ceste, ilustracije (žirafa u Maksimiru — na mobitelu druga žirafa s natpisom „ZOO →" unutar vidljivog pojasa; kalkulator s π uz XV. gimnaziju). Upute za regeneriranje: `scripts/karta/README.md`. Uvozi se kao `?raw` |
 | `src/content/novosti/*.mdoc` | Novosti (Markdoc); shema u `src/content.config.ts` |
 | `src/data/*.json` | Podaci iz CMS-a: `naslovnica`, `usluge`, `tim`, `o-ordinaciji`, `kontakt` |
 | `src/lib/` | `novosti.js` (redoslijed), `date.ts`, `tel.js`, `richtext.js` (samo `**podebljano**` i odlomci; sigurne poveznice) |
-| `public/` | Poslužuje se nepromijenjeno: `style.css`, `site.js` (mozaik zubi, grafikon zubi, današnji dan u radnom vremenu, izbornik, animacije), `frame-guard.js`, `fonts/`, `images/`, `robots.txt`, `.well-known/security.txt`, `_headers`; logo i ikone: `logo.svg`, `logo-reversed.svg`, `favicon.svg` (zasebno crtan za 16 px), `favicon.ico` (16/32/48), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` (i maskable), `site.webmanifest`, `og-image.png` (1200×630) |
+| `public/` | Poslužuje se nepromijenjeno: `style.css`, `site.js` (mozaik zubi, grafikon zubi, današnji dan u radnom vremenu, izbornik, animacije), `frame-guard.js`, `fonts/` (Playfair Display za naslove, sans za sučelje, **Source Serif 4** za tekst članaka i sažetke — SIL OFL, licenca u `fonts/OFL-SourceSerif4.txt`; CSS varijabla `--text-serif`), `images/`, `robots.txt`, `.well-known/security.txt`, `_headers`; logo i ikone: `logo.svg`, `logo-reversed.svg`, `favicon.svg` (zasebno crtan za 16 px), `favicon.ico` (16/32/48), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` (i maskable), `site.webmanifest`, `og-image.png` (1200×630) |
 | `.pages.yml` | Definicija CMS-a: koje zbirke i polja urednik vidi |
 | `.github/` | `workflows/deploy-pages.yml`, `monitor.yml`, `mirror.yml`; `dependabot.yml` |
 | `upute/` | Dokumentacija; nije dio objavljene stranice |
@@ -67,7 +67,7 @@ Pregled bez poslužitelja: `BASE_PATH="<apsolutna putanja do dist>" npm run buil
 
 | U CMS-u | Datoteka | Koristi se na |
 |---|---|---|
-| Novosti | `src/content/novosti/*.mdoc` (`title`, `date`, `kategorija`, `summary`, `istaknuto`, `tema` = `standardna`/`blagdani`, `ikona`, `coverImage`) | `/novosti` (`istaknuto` = oznaka „Novo" na kartici; `tema: blagdani` = tamnoplava podloga + `Ukras`), najnovija i u traci na naslovnici |
+| Novosti | `src/content/novosti/*.mdoc` (`title`, `date`, `kategorija`, `summary`, `istaknuto`, `tema` = `standardna`/`blagdani`, `ikona`, `coverImage`) | `/novosti` (`istaknuto` = oznaka „Novo" na kartici; `tema: blagdani` = koraljna podloga + blagdanske pločice), najnovija i u traci na naslovnici |
 | Naslovnica (naslov) | `src/data/naslovnica.json` (`naslov`, `podnaslov`, `prikaziNovost`) | vrh naslovnice; `prikaziNovost` = traka s najnovijom novošću |
 | Usluge | `src/data/usluge.json` (`kategorije[].stavke[]` s `ikona` i `novo`) | naslovnica, `#usluge` |
 | Tim | `src/data/tim.json` (`uvod`, `okviriBezFotografije`, `clanovi[]`) | naslovnica, `#tim`; `okviriBezFotografije: true` = obojeni okvir s inicijalima i bez fotografije (zadano uključeno, kao i `prikaziNovost`) |
@@ -143,3 +143,7 @@ Provjera nakon objave: `gh run list -R pausek-dental/website` → zadnji „Depl
 | Kopija izvan GitHuba, vanjski nadzor | računi ordinacije |
 
 Ovaj odjeljak se pri završetku projekta zamjenjuje konačnim stanjem.
+
+### Izgled članka (novosti)
+
+`src/pages/novosti/[slug].astro` + odjeljak „članak" na kraju `public/style.css`. Tipografija po uzoru na tiskani tjednik: stupac ≈ 46rem (65–70 znakova u retku), tekst u `--text-serif`. Inicijal prvog odlomka (`::first-letter`, `initial-letter` uz rezervu `float` za Firefox): kratak prvi odlomak (< 170 znakova) dobiva inicijal od 2 retka (`ini-2`), inače 3 (`ini-3`); odlomak koji počinje navodnikom dobiva `ini-navod`. Sažetak se prikazuje kao podnaslov samo ako ne ponavlja prvi odlomak. Kraj teksta označava mali kvadrat. Markdoc omata tijelo u `<article>`, pa selektori ciljaju `:where(.clanak, .clanak > article) > p`.

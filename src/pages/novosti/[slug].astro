@@ -4,7 +4,7 @@ import { getCollection, render } from 'astro:content';
 import { formatDate } from '../../lib/date';
 import kontakt from '../../data/kontakt.json';
 import { telHref } from '../../lib/tel.js';
-import Ukras from '../../components/Ukras.astro';
+import BlagdanskePlocice from '../../components/BlagdanskePlocice.astro';
 
 export async function getStaticPaths() {
   const novosti = await getCollection('novosti');
@@ -14,27 +14,52 @@ const { n } = Astro.props;
 const { Content } = await render(n);
 const tel = telHref(kontakt.telefon);
 const blagdani = n.data.tema === 'blagdani';
+
+// Datum u zaglavlju članka ispisuje se riječima („16. prosinca 2026."), kao u tiskanom časopisu.
+const datumDugi = (d: Date) =>
+  new Intl.DateTimeFormat('hr-HR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
+
+// Prvi tekstualni odlomak (bez Markdoc oznaka) — za odluku o inicijalu i o podnaslovu.
+const golo = (s: string) => s.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/[*_`~]/g, '').replace(/\s+/g, ' ').trim();
+const prviOdlomak = (n.body ?? '').split(/\n\s*\n/).map((b) => b.trim())
+  .find((b) => b && !/^(#|>|[-*+] |\d+[.)] |\{%|!\[|\||<)/.test(b)) ?? '';
+const prviTekst = golo(prviOdlomak);
+// Sažetak se prikazuje kao podnaslov (standfirst) samo ako ne ponavlja prvi odlomak doslovno.
+const norm = (s: string) => golo(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const standfirst = n.data.summary && !norm(prviTekst).startsWith(norm(n.data.summary)) ? n.data.summary : '';
+// Kratak prvi odlomak dobiva inicijal od dva retka (inače tri), da ne „visi" ispod teksta.
+const inicijal = (prviTekst.length < 170 ? 'ini-2' : 'ini-3')
+  + (/^[„“”"'‘’«»([–—-]/.test(prviTekst) ? ' ini-navod' : '');
 ---
 <Base title={`${n.data.title} — Paušek Dental`} description={n.data.summary || n.data.title} current="novosti">
 <article class="article">
   <header class={`art-h${blagdani ? ' blagdani' : ''}`}>
-    {blagdani && <Ukras gusto />}
     <div class="wrap">
-      <p class="crumb"><a href="/novosti/">← Sve novosti</a></p>
-      <div class="article-meta">
-        {n.data.istaknuto && <span class="tag">Novo</span>}
-        {n.data.date && <time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time>}
-        {n.data.kategorija && <span>{n.data.kategorija}</span>}
+      <div class="art-col">
+        <p class="crumb"><a href="/novosti/">← Sve novosti</a></p>
+        {(n.data.istaknuto || n.data.kategorija) && (
+          <p class="art-rubrika">
+            {n.data.istaknuto && <span class="tag">Novo</span>}
+            {n.data.kategorija && <span>{n.data.kategorija}</span>}
+          </p>
+        )}
+        <h1 class="serif">{n.data.title}</h1>
+        {standfirst && <p class="art-sazetak">{standfirst}</p>}
+        {n.data.date && (
+          <p class="art-datum"><time datetime={n.data.date.toISOString().slice(0, 10)} title={formatDate(n.data.date)}>{datumDugi(n.data.date)}</time></p>
+        )}
       </div>
-      <h1 class="serif">{n.data.title}</h1>
-      <div class="art-ic" aria-hidden="true">{blagdani
-        ? <svg viewBox="0 0 100 100"><use href="#x-pahulja" /></svg>
-        : <svg viewBox="0 0 48 48"><use href={`#i-${n.data.ikona}`} /></svg>}</div>
+      {blagdani
+        ? <BlagdanskePlocice class="art-ic art-bp" />
+        : <div class="art-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><use href={`#i-${n.data.ikona}`} /></svg></div>}
     </div>
   </header>
   <div class="wrap art-body">
-    {n.data.coverImage && <img class="cover" src={n.data.coverImage} alt="" />}
-    <div class="prose"><Content /></div>
+    <div class="art-col">
+      {n.data.coverImage && <img class="cover" src={n.data.coverImage} alt="" />}
+      <div class={`prose clanak ${inicijal}`}><Content /></div>
+    </div>
   </div>
 </article>
 <section class="news ncta">

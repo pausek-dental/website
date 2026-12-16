@@ -7,6 +7,11 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Novosti kao članak iz časopisa; blagdanske pločice umjesto pahulja
+- **Izgled objavljene novosti** po uzoru na tipografiju tjednika The Economist (njihovi fontovi nisu slobodni pa je uzet najbliži slobodni): tekst u fontu **Source Serif 4** (SIL OFL, lokalno, s hrvatskim znakovima), naslov ostaje Playfair. Rubrika (kategorija), velik naslov, sažetak kao kurzivni podnaslov, datum riječima („16. prosinca 2026."), **veliko početno slovo** (inicijal), istaknuti citat, uredni podnaslovi, popisi, slike s potpisom i kvadratić na kraju teksta. Isti serif i u sažecima na karticama i u traci.
+- **Blagdanski izgled preuređen** (stari tamnoplavi gradijent s pahuljama izbačen): sada koraljna podloga i četiri pločice u istom stilu kao zubi u zaglavlju naslovnice — jelka, kutnjak s Djedovom kapom, poklon i zvijezda. Vrijedi za traku na naslovnici (na računalu tekst + pločice 2×2, na mobitelu pločice u redu iznad teksta), karticu u Novostima i zaglavlje članka.
+- Čestitka: hrvatski zatvarajući navodnici („…”).
+
 ## 2026-12-16 — Nova čestitka; žirafa u parku na mobilnoj karti
 - Karta na mobitelu: maknut natpis „ZOO →", žirafa premještena gore u zeleni dio parka Maksimir (malo manja, da cijela stane).
 - Blagdanska čestitka prepisana toplije i osobnije: „Trideset i dvije godine vaših osmijeha" (zahvala, blagdanske želje, savjet o četkici nakon kolača, potpis cijelog tima).
