@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Odziv na klik i dodir (logo, izbornik)
+- Uklonjen sivi/plavi „bljesak" preglednika pri dodiru na mobitelu. Umjesto njega: logo se pri kliku/dodiru lagano smanji i nagne, a naziv zaplavi; gumb izbornika na dodir dobije okruglu svijetlu podlogu i lagano se „utisne". Mišem: logo se nagne na prijelaz. Okvir fokusa ostaje samo za tipkovnicu (pristupačnost).
+
 ## 2026-12-16 — Blagdanske boje; dorađena čestitka; upute
 - Tema „blagdani" sada je u božićnim bojama: crvena podloga s bijelim tekstom (traka na naslovnici, kartica u Novostima, zaglavlje članka), pločice u crvenoj, zelenoj, bijeloj, boji medenjaka i zlatnoj; u članku crveni inicijal i zelena pločica navodnika. Boje su CSS varijable `--b-*` u `public/style.css`.
 - Čestitka: jezično dotjerane dvije rečenice („…šalama koje i nama i vama olakšaju posjet", „jednu malu, stručnu molbu").
