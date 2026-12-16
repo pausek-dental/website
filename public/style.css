@@ -482,7 +482,17 @@
 
   /* --- tijelo --- */
   .art-body{padding-top:clamp(44px,5.4vw,76px);padding-bottom:clamp(64px,8vw,112px)}
-  .art-col .cover{display:block;width:100%;height:auto;margin-bottom:clamp(28px,3vw,44px)}
+  /* naslovna slika (lead), kao u tiskanim magazinima: šira od stupca teksta, zalazi u obojeno zaglavlje, potpis ispod */
+  .article{--prekl:clamp(64px,8vw,140px)}
+  .art-h.ima-sliku .wrap{padding-bottom:calc(clamp(40px,5vw,72px) + var(--prekl))}
+  @media (min-width:1281px){
+    .art-h.ima-sliku .art-ic{bottom:calc(clamp(40px,5vw,72px) + var(--prekl))}
+    .art-h.blagdani.ima-sliku .art-ic{bottom:auto;top:calc(50% - var(--prekl) / 2)}
+  }
+  .art-lead{margin:calc(-1 * var(--prekl)) auto 0;max-width:calc(72rem + 2 * var(--pad))}
+  .art-lead img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--cream-2)}
+  .art-lead figcaption{margin-top:10px;font-size:12.5px;line-height:1.4;letter-spacing:.02em;color:var(--muted);text-align:right}
+  .art-lead + .art-body{padding-top:clamp(36px,4.4vw,64px)}
   .clanak{font-family:var(--text-serif);font-size:clamp(18px,.55vw + 13px,20.5px);line-height:1.6;color:var(--ink);font-kerning:normal;font-variant-ligatures:common-ligatures;hanging-punctuation:first allow-end;text-wrap:pretty;overflow-wrap:break-word}
   .clanak ::selection{background:var(--butter);color:var(--ink)}
   :where(.clanak,.clanak > article) > *{margin:0}
@@ -559,6 +569,11 @@
     .clanak blockquote::before{width:2.8rem;height:2.8rem}
     .art-ic{width:56px;top:24px}
     .art-h.blagdani .art-ic{width:136px;top:21px}
+    /* mobitel: slika od ruba do ruba, bez preklapanja sa zaglavljem */
+    .article{--prekl:0px}
+    .art-lead{padding:0}
+    .art-lead img{aspect-ratio:3/2}
+    .art-lead figcaption{padding:0 var(--pad);text-align:left}
   }
   @media (prefers-reduced-motion:reduce){.clanak a{transition:none}}
 

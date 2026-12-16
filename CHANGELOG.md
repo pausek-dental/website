@@ -7,6 +7,10 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Naslovna slika članka kao u novinama
+- Naslovna slika novosti sada je „lead" fotografija po uzoru na velike novine i magazine: šira od stupca teksta, u omjeru 16 : 9, donjim dijelom ulazi u obojeno zaglavlje; na mobitelu ide od ruba do ruba (3 : 2).
+- Novo polje u CMS-u **Potpis slike** (`coverPotpis`): sitni potpis ispod slike (npr. „Foto: Ingmar / Unsplash"). Upute i tehnička dokumentacija ažurirane.
+
 ## 2026-12-16 — Odziv na klik i dodir (logo, izbornik)
 - Uklonjen sivi/plavi „bljesak" preglednika pri dodiru na mobitelu. Umjesto njega: logo se pri kliku/dodiru lagano smanji i nagne, a naziv zaplavi; gumb izbornika na dodir dobije okruglu svijetlu podlogu i lagano se „utisne". Mišem: logo se nagne na prijelaz. Okvir fokusa ostaje samo za tipkovnicu (pristupačnost).
 

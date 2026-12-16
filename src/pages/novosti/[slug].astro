@@ -34,7 +34,7 @@ const inicijal = (prviTekst.length < 170 ? 'ini-2' : 'ini-3')
 ---
 <Base title={`${n.data.title} — Paušek Dental`} description={n.data.summary || n.data.title} current="novosti">
 <article class="article">
-  <header class={`art-h${blagdani ? ' blagdani' : ''}`}>
+  <header class={`art-h${blagdani ? ' blagdani' : ''}${n.data.coverImage ? ' ima-sliku' : ''}`}>
     <div class="wrap">
       <div class="art-col">
         <p class="crumb"><a href="/novosti/">← Sve novosti</a></p>
@@ -49,9 +49,14 @@ const inicijal = (prviTekst.length < 170 ? 'ini-2' : 'ini-3')
         : <div class="art-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><use href={`#i-${n.data.ikona}`} /></svg></div>}
     </div>
   </header>
+  {n.data.coverImage && (
+    <figure class="wrap art-lead">
+      <img src={n.data.coverImage} alt="" />
+      {n.data.coverPotpis && <figcaption>{n.data.coverPotpis}</figcaption>}
+    </figure>
+  )}
   <div class="wrap art-body">
     <div class="art-col">
-      {n.data.coverImage && <img class="cover" src={n.data.coverImage} alt="" />}
       <div class={`prose clanak ${inicijal}${blagdani ? ' blagdani' : ''}`}><Content /></div>
     </div>
   </div>

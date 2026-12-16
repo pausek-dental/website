@@ -65,6 +65,10 @@ content:
           categories: [image]
           extensions: [jpg, jpeg, png, webp]
           rename: safe
+      - name: coverPotpis
+        label: Potpis slike (opcionalno)
+        type: string
+        description: Kratko ispod slike, npr. „Foto: Ivan Horvat" ili „Foto: Unsplash". Ostavite prazno ako nije potrebno.
       - name: body
         label: Sadržaj
         type: rich-text

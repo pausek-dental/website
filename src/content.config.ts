@@ -13,6 +13,8 @@ const novosti = defineCollection({
     tema: z.enum(['standardna', 'blagdani']).optional().default('standardna'),
     ikona: z.string().optional().default('endodoncija'),
     coverImage: z.string().nullable().optional(),
+    // Potpis ispod naslovne slike (npr. „Foto: Ivan Horvat"); opcionalno.
+    coverPotpis: z.string().optional().default(''),
   }),
 });
 
