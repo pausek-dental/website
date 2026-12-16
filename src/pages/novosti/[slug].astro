@@ -27,41 +27,31 @@ const prviOdlomak = (n.body ?? '').split(/\n\s*\n/).map((b) => b.trim())
 const prviTekst = golo(prviOdlomak);
 // Sažetak se prikazuje kao podnaslov (standfirst) samo ako ne ponavlja prvi odlomak doslovno.
 const norm = (s: string) => golo(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-// Procjena vremena čitanja (≈ 200 riječi u minuti).
-const citanje = Math.max(1, Math.round(golo(n.body ?? '').split(' ').length / 200));
 const standfirst = n.data.summary && !norm(prviTekst).startsWith(norm(n.data.summary)) ? n.data.summary : '';
-// Kratak prvi odlomak dobiva inicijal od tri retka (inače četiri), da ne „visi" ispod teksta.
-const inicijal = (prviTekst.length < 170 ? 'ini-3' : 'ini-4')
+// Kratak prvi odlomak dobiva inicijal od dva retka (inače tri), da ne „visi" ispod teksta.
+const inicijal = (prviTekst.length < 170 ? 'ini-2' : 'ini-3')
   + (/^[„“”"'‘’«»([–—-]/.test(prviTekst) ? ' ini-navod' : '');
 ---
 <Base title={`${n.data.title} — Paušek Dental`} description={n.data.summary || n.data.title} current="novosti">
-<article class="article gr">
-  <header class={`gr-h${blagdani ? ' blagdani' : ''}`}>
+<article class="article">
+  <header class={`art-h${blagdani ? ' blagdani' : ''}`}>
     <div class="wrap">
-      <p class="crumb"><a href="/novosti/">← Sve novosti</a></p>
-      <div class="gr-col">
-        {blagdani
-          ? <BlagdanskePlocice class="gr-amblem" />
-          : <div class="gr-amblem gr-ikona" aria-hidden="true"><svg viewBox="0 0 48 48"><use href={`#i-${n.data.ikona}`} /></svg></div>}
-        {(n.data.istaknuto || n.data.kategorija) && (
-          <p class="gr-rubrika">
-            {n.data.istaknuto && <span class="tag">Novo</span>}
-            {n.data.kategorija && <span>{n.data.kategorija}</span>}
-          </p>
-        )}
+      <div class="art-col">
+        <p class="crumb"><a href="/novosti/">← Sve novosti</a></p>
         <h1 class="serif">{n.data.title}</h1>
-        {standfirst && <p class="gr-uvod">{standfirst}</p>}
-        <p class="gr-potpis">
-          <span>Ordinacija Paušek Dental</span>
-          {n.data.date && <time datetime={n.data.date.toISOString().slice(0, 10)}>{datumDugi(n.data.date)}</time>}
-          <span>{citanje} min čitanja</span>
-        </p>
+        {standfirst && <p class="art-sazetak">{standfirst}</p>}
+        {n.data.date && (
+          <p class="art-datum"><time datetime={n.data.date.toISOString().slice(0, 10)} title={formatDate(n.data.date)}>{datumDugi(n.data.date)}</time></p>
+        )}
       </div>
+      {blagdani
+        ? <BlagdanskePlocice class="art-ic art-bp" />
+        : <div class="art-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><use href={`#i-${n.data.ikona}`} /></svg></div>}
     </div>
   </header>
-  {n.data.coverImage && <figure class="gr-cover wrap"><img src={n.data.coverImage} alt="" /></figure>}
   <div class="wrap art-body">
-    <div class="gr-tekst">
+    <div class="art-col">
+      {n.data.coverImage && <img class="cover" src={n.data.coverImage} alt="" />}
       <div class={`prose clanak ${inicijal}`}><Content /></div>
     </div>
   </div>

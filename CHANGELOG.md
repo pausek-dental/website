@@ -7,6 +7,11 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Članak: vraćen prethodni izgled uz ispravke; fotografija u čestitci
+- Centrirani „dugo čitanje" izgled vraćen na prethodni (obojeno zaglavlje, tekst kao u tjedniku), uz ispravke: maknuta rubrika „Čestitka" iznad naslova; blagdanske pločice desno okomito centrirane i izvan stupca teksta (na manjim ekranima red od četiri pločice uz „← Sve novosti"); veći razmak između inicijala i teksta.
+- Čestitka dobila naslovnu fotografiju (božićno drvce, Unsplash, besplatna licenca) u `public/images/novosti/bozicno-drvce.jpg`; navodnici u tekstu “…”.
+- Traka najnovije novosti na naslovnici: maknut tekst „Pročitajte čestitku →"; cijela traka je poveznica (na prijelaz mišem naslov se podcrta).
+
 ## 2026-12-16 — Članak kao premium novinski tekst („dugo čitanje")
 - Zaglavlje članka više nije obojeni blok s tekstom uz rub: sve je centrirano na krem podlozi — amblem (blagdanske pločice / ikona usluge), rubrika, velik naslov, kurzivni uvod, potpis između linija („Ordinacija Paušek Dental · 16. prosinca 2026. · 1 min čitanja").
 - Tekst u užem stupcu, veći i prozračniji; **inicijal preko 4 retka** i prvi redak verzalom; citat velik i centriran s koraljnim navodnikom; „---" u tekstu postaje ukrasni razdjelnik u bojama logotipa.

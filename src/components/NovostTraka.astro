@@ -18,7 +18,6 @@ const PLOCICE = blagdani ? BLAGDANSKE_PLOCICE : [];
       <p class="nb-k"><span>{oznaka}</span>{n.data.date && <time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time>}</p>
       <h2>{n.data.title}</h2>
       {n.data.summary && <p class="nb-sum">{n.data.summary}</p>}
-      <span class="nb-more">{blagdani ? 'Pročitajte čestitku' : 'Pročitajte više'} <i>→</i></span>
     </div>
     <div class="nb-tiles" aria-hidden="true">
       {PLOCICE.map(([sym, poz, boja, ib, id]) => (
@@ -45,9 +44,9 @@ const PLOCICE = blagdani ? BLAGDANSKE_PLOCICE : [];
   .nb-k time{opacity:.7}
   .nb h2{font-family:var(--serif);font-weight:700;font-size:clamp(24px,2.5vw,38px);line-height:1;letter-spacing:-.02em;margin:10px 0 8px}
   .nb-sum{font-size:15px;line-height:1.45;color:var(--ink-2);max-width:44em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .nb-more{padding-top:14px;font-weight:600;font-size:15px;display:inline-flex;gap:8px}
-  .nb-more i{font-style:normal;transition:transform .35s var(--ease)}
-  .nb-in:hover .nb-more i{transform:translateX(6px)}
+  /* cijela traka je poveznica: na prijelaz mišem naslov se podcrta, pločice se pomaknu */
+  .nb h2{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:.14em;transition:text-decoration-color .25s}
+  .nb-in:hover h2,.nb-in:focus-visible h2{text-decoration-color:currentColor}
   .nb-tiles{display:grid;grid-template-columns:repeat(2,var(--ts));align-content:start}
   .nb:not(.blagdani) .nb-t{grid-column:span 2;width:calc(2 * var(--ts))}
   .nb-t{width:var(--ts);aspect-ratio:1;display:grid;place-items:center;overflow:hidden}

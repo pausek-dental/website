@@ -351,7 +351,7 @@
   .card-in>:not(.card-art){position:relative;z-index:1}
   .card-in{padding-right:calc(var(--aw) + clamp(56px,7vw,104px))}
   .card-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;font-weight:600;letter-spacing:.04em;min-height:24px}
-  .card .tag,.gr-rubrika .tag{background:var(--ink);color:var(--butter);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:3px}
+  .card .tag,.art-rubrika .tag{background:var(--ink);color:var(--butter);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:3px}
   .card-kat{margin-top:22px;opacity:.72}
   .card h2{font-size:clamp(38px,4.8vw,74px);margin:14px 0 18px;max-width:12em}
   .card-sum{max-width:36em;color:var(--ink-2)}
@@ -420,6 +420,7 @@
   /* blagdanska kartica u Novostima i zaglavlje članka: koraljna podloga (kao traka na naslovnici) + pločice */
   .card.blagdani .card-in,.card.blagdani:nth-child(n) .card-in{background:var(--coral)}
   .card.blagdani .card-art{transform:none!important}
+  .art-h.blagdani{background:var(--coral)}
 
   /* tim: obojeni okvir bez fotografije (prekidač u CMS-u) — inicijali u okviru */
   .p .ph .ini{align-self:center;font-family:var(--serif);font-weight:700;font-size:clamp(44px,5vw,72px);letter-spacing:.02em;color:rgba(22,29,51,.78)}
@@ -445,14 +446,27 @@
   :root{--text-serif:SourceSerif,Charter,'Iowan Old Style',Georgia,serif}
 
   /* stupac: zaglavlje i tijelo dijele isti lijevi rub, centrirano */
+  .art-col{max-width:46rem;margin:0 auto}
 
   /* --- zaglavlje --- */
+  .art-h{background:var(--butter)}
+  .art-h .wrap{position:relative;padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(40px,5vw,72px)}
   .crumb{font-weight:600;font-size:14px;margin-bottom:clamp(30px,4.4vw,60px)}
   .crumb a:hover{color:var(--cobalt-deep)}
+  .art-rubrika{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:12.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--cobalt-deep);margin-bottom:clamp(14px,1.6vw,20px)}
+  .art-rubrika::before{content:"";width:28px;height:3px;background:currentColor}
+  .art-h h1{font-size:clamp(42px,5.6vw,78px);line-height:1.02;letter-spacing:-.022em;text-wrap:balance;margin:0}
+  .art-sazetak{font-family:var(--text-serif);font-style:italic;font-size:clamp(20px,1.85vw,25px);line-height:1.4;color:var(--ink-2);max-width:32em;margin-top:clamp(16px,1.8vw,24px);text-wrap:pretty}
+  .art-datum{margin-top:clamp(22px,2.4vw,32px);padding-top:13px;border-top:1px solid rgba(22,29,51,.3);font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink)}
+  .art-ic{position:absolute;right:var(--pad);bottom:clamp(40px,5vw,72px);width:clamp(120px,13vw,190px);aspect-ratio:1;--ib:var(--paper);--id:var(--ink)}
+  .art-ic svg{width:100%;height:100%;display:block}
 
+  /* pločice: desno, okomito centrirane u zaglavlju, uvijek izvan stupca s tekstom */
+  .art-h.blagdani .art-ic{width:clamp(140px,11.5vw,200px);top:50%;bottom:auto;transform:translateY(-50%)}
 
   /* --- tijelo --- */
   .art-body{padding-top:clamp(44px,5.4vw,76px);padding-bottom:clamp(64px,8vw,112px)}
+  .art-col .cover{display:block;width:100%;height:auto;margin-bottom:clamp(28px,3vw,44px)}
   .clanak{font-family:var(--text-serif);font-size:clamp(18px,.55vw + 13px,20.5px);line-height:1.6;color:var(--ink);font-kerning:normal;font-variant-ligatures:common-ligatures;hanging-punctuation:first allow-end;text-wrap:pretty;overflow-wrap:break-word}
   .clanak ::selection{background:var(--butter);color:var(--ink)}
   :where(.clanak,.clanak > article) > *{margin:0}
@@ -462,11 +476,11 @@
   .clanak a:hover{color:var(--cobalt-deep);text-decoration-color:currentColor}
 
   /* inicijal: prvo slovo prvog odlomka (s eventualnim navodnikom „ ispred) */
-  :where(.clanak,.clanak > article) > p:first-of-type:not(:has(img))::first-letter{float:left;font-family:var(--serif);font-weight:700;font-style:normal;color:var(--cobalt);font-size:5.5em;line-height:.8;margin:.05em .1em 0 -.02em;padding:0}
+  :where(.clanak,.clanak > article) > p:first-of-type:not(:has(img))::first-letter{float:left;font-family:var(--serif);font-weight:700;font-style:normal;color:var(--cobalt);font-size:5.5em;line-height:.8;margin:.05em .2em 0 -.02em;padding:0}
   :where(.clanak.ini-2,.clanak.ini-2 > article) > p:first-of-type:not(:has(img))::first-letter{font-size:3.25em;margin-top:.1em}
   @supports (initial-letter:3) or (-webkit-initial-letter:3){
     :where(.clanak,.clanak > article) > p:first-of-type:not(:has(img))::first-letter,
-    :where(.clanak.ini-2,.clanak.ini-2 > article) > p:first-of-type:not(:has(img))::first-letter{float:none;font-size:1em;line-height:inherit;margin:0 .12em 0 0;-webkit-initial-letter:3;initial-letter:3}
+    :where(.clanak.ini-2,.clanak.ini-2 > article) > p:first-of-type:not(:has(img))::first-letter{float:none;font-size:1em;line-height:inherit;margin:0 .26em 0 0;-webkit-initial-letter:3;initial-letter:3}
     :where(.clanak.ini-2,.clanak.ini-2 > article) > p:first-of-type:not(:has(img))::first-letter{-webkit-initial-letter:2;initial-letter:2}
     /* početni navodnik „ visi ispod osnovne linije i Chrome bi zbog njega uvukao i četvrti redak */
     :where(.clanak.ini-navod,.clanak.ini-navod > article) > p:first-of-type:not(:has(img))::first-letter{margin-bottom:-.5em}
@@ -509,69 +523,19 @@
   .card-sum,.nb-sum{font-family:var(--text-serif)}
   .card-sum{font-size:18px;line-height:1.5}
 
-  @media (max-width:1180px){
+  @media (max-width:1280px){
+    .art-ic{width:clamp(56px,9vw,88px);top:clamp(22px,3.4vw,46px);bottom:auto}
+    /* manji ekrani: pločice u redu od četiri, u razini poveznice „← Sve novosti" */
+    .art-h.blagdani .art-ic{grid-template-columns:repeat(4,1fr);aspect-ratio:4/1;width:clamp(136px,18vw,184px);top:calc(clamp(28px,4vw,56px) - 7px);transform:none}
   }
   @media (max-width:600px){
     .crumb{margin-bottom:34px}
+    .art-rubrika::before{display:none}
+    .art-h h1{font-size:clamp(36px,9.6vw,46px);line-height:1.04}
+    .art-sazetak{font-size:19px;line-height:1.42}
     .clanak{font-size:18px;line-height:1.58}
     .clanak blockquote{font-size:21px}
+    .art-ic{width:56px;top:24px}
+    .art-h.blagdani .art-ic{width:136px;top:21px}
   }
   @media (prefers-reduced-motion:reduce){.clanak a{transition:none}}
-
-  /* ==========================================================================
-     ČLANAK — „dugo čitanje" (premium novinski članak / op-ed)
-     Centrirano zaglavlje bez obojenog bloka: amblem, rubrika, velik naslov,
-     kurzivni uvod, potpis s datumom i vremenom čitanja. Tekst u uskom stupcu,
-     velik inicijal preko 4 retka s prvim retkom u verzalu, centrirani citat.
-     ========================================================================== */
-  .gr-h{background:var(--cream)}
-  .gr-h .wrap{padding-top:clamp(22px,3vw,40px);padding-bottom:0}
-  .gr-h .crumb{margin:0;font-size:14px;font-weight:600}
-  .gr-h .crumb a:hover{color:var(--cobalt)}
-  .gr-col{max-width:58rem;margin:0 auto;text-align:center;padding:clamp(28px,4vw,64px) 0 0}
-  .gr-amblem{margin:0 auto clamp(22px,2.6vw,34px)}
-  .gr-amblem.bp{display:inline-grid;grid-template-columns:repeat(4,clamp(40px,3.6vw,52px));aspect-ratio:auto}
-  .gr-amblem.bp .bp-t{aspect-ratio:1}
-  .gr-ikona{width:clamp(48px,4.4vw,60px);aspect-ratio:1;display:grid;place-items:center;background:var(--cobalt);--ib:var(--paper);--id:var(--ink)}
-  .gr-ikona svg{width:70%;height:70%}
-  .gr-rubrika{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--coral);margin-bottom:clamp(16px,1.8vw,24px)}
-  .gr-rubrika .tag{letter-spacing:.1em}
-  .gr h1{font-size:clamp(46px,6.6vw,100px);line-height:.98;letter-spacing:-.028em;text-wrap:balance;max-width:13em;margin:0 auto}
-  .gr-uvod{font-family:var(--text-serif);font-style:italic;font-size:clamp(21px,1.9vw,27px);line-height:1.42;color:var(--ink-2);max-width:30em;margin:clamp(20px,2.2vw,30px) auto 0;text-wrap:balance}
-  .gr-potpis{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 0;margin:clamp(28px,3vw,40px) auto 0;padding:15px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);max-width:46rem;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
-  .gr-potpis > *:not(:last-child)::after{content:"·";margin:0 .9em;color:var(--coral)}
-  .gr-cover{margin-top:clamp(32px,4vw,56px)}
-  .gr-cover img{display:block;width:100%;max-height:72vh;object-fit:cover}
-  .gr .art-body{padding-top:clamp(44px,5vw,72px)}
-  .gr-tekst{max-width:38rem;margin:0 auto}
-  .gr .clanak{font-size:clamp(19px,.5vw + 14px,21px);line-height:1.68}
-  .gr .clanak p{margin:0 0 1.05em}
-
-  /* inicijal: Playfair, preko 4 retka (kratak prvi odlomak: 3); prvi redak verzalom, razmaknut */
-  .gr :where(.clanak,.clanak > article) > p:first-of-type:not(:has(img))::first-line{text-transform:uppercase;letter-spacing:.07em;font-size:.86em;font-weight:600}
-  .gr :where(.clanak,.clanak > article) > p:first-of-type:not(:has(img))::first-letter{float:left;font-family:var(--serif);font-weight:700;font-style:normal;color:var(--ink);font-size:6.9em;line-height:.76;margin:.06em .09em 0 -.03em;letter-spacing:0;text-transform:none}
-  .gr :where(.clanak.ini-3,.clanak.ini-3 > article) > p:first-of-type:not(:has(img))::first-letter{font-size:5.2em}
-  @supports (initial-letter:4) or (-webkit-initial-letter:4){
-    .gr :where(.clanak,.clanak > article) > p:first-of-type:not(:has(img))::first-letter{float:none;font-size:1.16em;line-height:inherit;margin:0 .1em 0 0;-webkit-initial-letter:4;initial-letter:4}
-    .gr :where(.clanak.ini-3,.clanak.ini-3 > article) > p:first-of-type:not(:has(img))::first-letter{-webkit-initial-letter:3;initial-letter:3}
-  }
-
-  /* citat: centriran, velik, s koraljnim navodnikom — bez okvira */
-  .gr .clanak blockquote{border:0;padding:0;margin:1.25em auto 1.3em;max-width:17em;text-align:center;font-family:var(--serif);font-weight:700;font-style:normal;font-size:clamp(28px,2.7vw,38px);line-height:1.15;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
-  .gr .clanak blockquote::before{content:"“";display:block;height:.62em;font-size:2.4em;line-height:1;color:var(--coral);overflow:hidden}
-  .gr .clanak blockquote::after{content:"";display:block;width:56px;height:3px;background:var(--coral);margin:.6em auto 0}
-
-  /* odvajanje odjeljaka (---): tri kvadratića u bojama logotipa */
-  .gr .clanak hr{width:auto;height:8px;background:none;margin:2.4em auto;display:flex;justify-content:center;gap:10px;border:0}
-  .gr .clanak hr::before{content:"";width:8px;height:8px;background:var(--cobalt);box-shadow:18px 0 0 var(--coral),36px 0 0 var(--butter);margin-right:36px}
-  .gr .clanak h2{text-align:left}
-
-  @media (max-width:600px){
-    .gr-col{padding-top:26px}
-    .gr h1{font-size:clamp(38px,10.4vw,48px);line-height:1.02}
-    .gr-uvod{font-size:19.5px}
-    .gr-potpis{font-size:11px;letter-spacing:.1em}
-    .gr .clanak{font-size:18.5px;line-height:1.64}
-    .gr .clanak blockquote{font-size:27px}
-    .gr-amblem.bp{grid-template-columns:repeat(4,40px)}
-  }
