@@ -7,6 +7,13 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Revizija, krug 1 (dva nezavisna recenzenta, svi nalazi provjereni u izvorima)
+- Pravila privatnosti: GitHub kao voditelj obrade točno prema njegovoj izjavi (GitHub, Inc. ili GitHub B.V.); Fastly s poveznicom na GitHubov popis podizvršitelja; mehanizmi prijenosa točno kako ih GitHub navodi, s izravnim poveznicama na odluke Komisije; karta opisana kao crtež ugrađen u stranicu; osnove za pacijente razdvojene (vlastite usluge / zakonske obveze), primatelji (HZZO i tijela prema propisima); profesionalna tajna i za ostale radnike (čl. 163. ZZZ); ograničenje brisanja medicinske dokumentacije (čl. 17. st. 3.); uvjeti prava na prigovor (čl. 21.), besplatnost „u pravilu“ (čl. 12. st. 5.) i obavijest o produljenju roka s razlozima (čl. 12. st. 3.); jezični ispravci.
+- Impressum: upis u Nacionalni registar pružatelja zdravstvene zaštite (čl. 42. ZZZ), profesionalni naziv i država odobrenja, adresa Ministarstva zdravstva, nadzor HZZO-a (čl. 94. ZOZO), jezični ispravci.
+- Vanjske stranice više ne dobivaju adresu stranice s koje posjetitelj dolazi (Referrer-Policy `same-origin`).
+- Kanonski URL i schema.org `url` na probnoj adresi sada uključuju `/website` (prije su vodili na nepostojeću adresu).
+- Upute za uređivanje: jezični ispravci, čl. 34. i 42. Zakona o dentalnoj medicini, verzija 1.1.
+
 ## 2026-12-16 — Treća revizija (vlastita + nezavisni recenzent)
 - Pravila privatnosti prerađena: GitHub kao samostalni voditelj obrade i CDN Fastly; za prijenos izvan EU-a navedene odluke Komisije (2023/1795 i 2021/914) i gdje su objavljene; za podatke pacijenata dodane osnove iz čl. 6. (b) i (c) uz čl. 9., profesionalna tajna (čl. 27. Zakona o dentalnoj medicini); točni nazivi iz hrvatskog teksta GDPR-a („prije sklapanja ugovora“, „zdravstvene skrbi“, „treće strane“, „pritužba“); odvojene osnove za dogovor termina i ostale upite; Google Ireland Limited i ostale vanjske poveznice; adresa /admin; besplatnost prava i rok „od zaprimanja zahtjeva“; jezični ispravci (npr. „IP-adresa“, „o pojedinostima je najbolje razgovarati“).
 - Impressum: pojam iz zakona („davatelj usluga informacijskog društva“), država odobrenja profesionalnog naziva, nadzor HZZO-a nad ugovornim obvezama, ispravljena rečenica o OpenStreetMapu.
