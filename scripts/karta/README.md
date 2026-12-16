@@ -11,6 +11,7 @@ python scripts/karta/generiraj.py
 
 Skripta čita `scripts/karta/osm.json` (nije u gitu, ~8 MB) i piše `src/components/karta.svg`.
 U skripti se podešava: središte (`LAT0`, `LON0` = Božidarevićeva 7), širina prikaza (`MPU`, ≈ 2,4 km), popis natpisa ulica (`LABELS`), ilustracije (žirafa u Maksimiru, MIOC).
+MIOC (kalkulator s π) stoji na težištu školskog zemljišta iz OSM-a (way 352996710 „XV. gimnazija Zagreb", Jordanovac 8; zato u upitu ispod mora ostati red s `amenity=school`); ako ga nema u podacima, koristi se rezervna točka 45.81952, 16.00715.
 Stil (boje cesta, parkova, natpisa) je u `public/style.css` pod „karta".
 
 ## Preuzimanje podataka (ako osm.json ne postoji ili ga treba osvježiti)

@@ -1,33 +1,5 @@
 ---
-// Pravila privatnosti. Tekst: src/content/stranice/privatnost.mdoc (Pages CMS → „Pravila privatnosti").
-// Podaci o voditelju obrade dolaze iz src/data/kontakt.json, da se uvijek podudaraju s ostatkom stranice.
-import Base from '../layouts/Base.astro';
-import { getEntry, render } from 'astro:content';
-import kontakt from '../data/kontakt.json';
-import { telHref } from '../lib/tel.js';
-
-const p = await getEntry('stranice', 'privatnost');
-if (!p) throw new Error('Nedostaje src/content/stranice/privatnost.mdoc');
-const { Content } = await render(p);
-const tel = telHref(kontakt.telefon);
-const d = p.data.azurirano;
-const datum = d && new Intl.DateTimeFormat('hr-HR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
+// Pravila privatnosti — tekst u src/content/stranice/privatnost.mdoc, predložak u PravnaStranica.astro.
+import PravnaStranica from '../components/PravnaStranica.astro';
 ---
-<Base title={`${p.data.title} — Paušek Dental`} description="Kako ordinacija Paušek Dental obrađuje osobne podatke: stranica ne koristi kolačiće ni analitiku; vaša prava i kontakt.">
-<section class="page-h pp-h">
-  <div class="wrap">
-    <h1 class="serif">{p.data.title}</h1>
-    {datum && <p class="pp-dat">Posljednja izmjena: <time datetime={d.toISOString().slice(0, 10)}>{datum}</time></p>}
-  </div>
-</section>
-<div class="wrap art-body pp-body">
-  <div class="art-col">
-    <aside class="pp-vod" aria-labelledby="pp-vod-n">
-      <p class="caps" id="pp-vod-n">Voditelj obrade</p>
-      <p class="pp-naziv">{kontakt.nazivOrdinacije}</p>
-      <p>{kontakt.adresa}<br /><a href={`tel:${tel}`}>{kontakt.telefon}</a> · <a href={`mailto:${kontakt.email}`}>{kontakt.email}</a></p>
-    </aside>
-    <div class="prose clanak pravno"><Content /></div>
-  </div>
-</div>
-</Base>
+<PravnaStranica id="privatnost" okvir="Voditelj obrade" opis="Kako ordinacija Paušek Dental obrađuje osobne podatke: stranica ne koristi kolačiće ni analitiku; vaša prava i kontakt." />

@@ -219,22 +219,35 @@ def best_window(chs, L, prefer):
 
 ILL_BOXES = []
 # ilustracije: žirafa u Maksimiru (zoološki vrt), matematika uz MIOC (XV. gimnazija)
-def find_center(filt):
+def area_centroid(pts):
+    """Težište zatvorenog poligona (po površini, ne prosjek vrhova)."""
+    a = cx = cy = 0.0
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
+        c = x1 * y2 - x2 * y1
+        a += c; cx += (x1 + x2) * c; cy += (y1 + y2) * c
+    return (cx / (3 * a), cy / (3 * a)) if abs(a) > 1e-9 else None
+
+def find_center(filt, area=False):
     for e in d['elements']:
         t = e.get('tags', {})
         if filt(t):
             if e['type'] == 'node': return P(e['lat'], e['lon'])
             if e['type'] == 'way':
-                pts = way_pts(e); return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+                pts = way_pts(e)
+                if area and len(pts) > 3 and e['nodes'][0] == e['nodes'][-1]:
+                    c = area_centroid(pts[:-1])
+                    if c: return c
+                return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
             if e['type'] == 'relation':
                 rr = [p for ring in rings_from_relation(e) for p in ring]
                 if rr: return (sum(p[0] for p in rr) / len(rr), sum(p[1] for p in rr) / len(rr))
     return None
 
 zoo = find_center(lambda t: t.get('tourism') == 'zoo') or P(45.8220, 16.0219)
-mioc = find_center(lambda t: t.get('amenity') == 'school' and t.get('name', '').startswith('XV. gimnazija')) or P(45.8196, 16.0071)
+# MIOC = OSM way 352996710 „XV. gimnazija Zagreb" (Jordanovac 8); rezervna točka = njezino središte po Nominatimu
+mioc = find_center(lambda t: t.get('amenity') == 'school' and t.get('name', '').startswith('XV. gimnazija'), area=True) or P(45.81952, 16.00715)
 GX, GY = min(zoo[0], W - 80), max(min(zoo[1] - 115, H - 140), 40)   # žirafa stoji u parku, iznad Maksimirske
-MX, MY = mioc[0] - 44, mioc[1] + 2
+MX, MY = mioc[0], mioc[1] + 10   # kalkulator (π) stoji na školi (+10 ≈ 17 m južnije, na zgradama, da ruka ne dira pin); natpis odmah ispod
 GMX, GMY, GMS = 924, 228, .85   # druga žirafa samo za mobitel: zapadni rub Maksimira (zeleno) unutar vidljivog pojasa (≈ x 412–988 na 390 px)
 ILL_BOXES += [(GX - 55, GY - 20, GX + 60, GY + 130), (MX - 50, MY - 52, MX + 50, MY + 66),
               (GMX - 50, GMY - 42, GMX + 55, GMY + 112)]

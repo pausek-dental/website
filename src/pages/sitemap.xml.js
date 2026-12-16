@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 
 const SITE = 'https://pausekdental.hr';
-const stranice = ['/', '/novosti/', '/privatnost/'];
+const stranice = ['/', '/novosti/', '/privatnost/', '/impressum/'];
 
 export async function GET() {
   const novosti = await getCollection('novosti');

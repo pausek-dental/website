@@ -625,6 +625,7 @@
   /* ---------- pravila privatnosti ---------- */
   .f-bot a{color:inherit;text-decoration:underline;text-decoration-color:rgba(244,239,228,.3);text-underline-offset:.2em;transition:color .15s}
   .f-bot a:hover{color:var(--paper)}
+  .f-pravno{display:flex;gap:6px 22px;flex-wrap:wrap}
   .pp-h h1{font-size:clamp(44px,6.4vw,96px);line-height:.98;letter-spacing:-.02em}
   .pp-h .pp-dat{margin-top:18px;font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
   .pp-body{padding-top:8px}

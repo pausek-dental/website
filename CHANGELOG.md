@@ -7,6 +7,14 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Karta: XV. gimnazija na stvarnom mjestu
+- Ilustracija kalkulatora s natpisom „XV. gimnazija" na karti stajala je oko 80 m zapadno od škole (na ulici Jordanovac); sada stoji na samoj školi (Jordanovac 8, prema OpenStreetMapu). Pin, natpisi ulica i žirafa su nepromijenjeni.
+
+## 2026-12-16 — Provjera usklađenosti; Impressum
+- Pravila privatnosti dopunjena prema čl. 12. i 13. GDPR-a: GitHub ne navodi rok čuvanja zapisa, e-pošta se čuva kod pružatelja usluge e-pošte, davanje podataka nije obveza (ali bez njih nema odgovora), rok odgovora može se produljiti za dva mjeseca, moguća potvrda identiteta.
+- Nova stranica **Impressum** (`/impressum/`) s podacima koje traži čl. 6. Zakona o elektroničkoj trgovini (pružatelj, profesionalni naziv, Hrvatska komora dentalne medicine, pravila struke); poveznica u podnožju uz Pravila privatnosti, uređuje se u Pages CMS-u. Broj upisa u registar i (ako postoji) porezni broj dodaje ordinacija.
+- Sadržaj stranice provjeren prema Kodeksu dentalne etike i Pravilniku Komore o oglašavanju: bez cijena, jamstava, zahvala i fotografija pacijenata. Detalji u tehničkoj dokumentaciji.
+
 ## 2026-12-16 — Pravila privatnosti
 - Nova stranica **Pravila privatnosti** (`/privatnost/`), s poveznicom u podnožju svake stranice i u `sitemap.xml`. Sadrži sve što članak 13. GDPR-a traži za ovu stranicu, i ništa što nije provjereno: voditelj obrade (automatski iz Kontakta), da stranica nema kolačića, analitike, praćenja ni obrazaca, da poslužitelj (GitHub Pages) bilježi IP adrese radi sigurnosti, obrada upita telefonom/e-poštom i pravne osnove, napomena o podacima pacijenata, Google Karte samo na klik, prava ispitanika (čl. 15.–21.), rok odgovora, pritužba AZOP-u.
 - Tekst se uređuje u Pages CMS-u (izbornik „Pravila privatnosti“), s poljem za datum posljednje izmjene. Upute i tehnička dokumentacija dopunjene (uključujući popis činjenica na kojima tekst počiva).
