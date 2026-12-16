@@ -7,6 +7,12 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Usluge preuređene (sa sastanka)
+- Restaurativna stomatologija i endodoncija: maknuto „Ispuni u sklopu HZZO-a".
+- Parodontologija: „Skidanje…" → „Uklanjanje mekih i tvrdih naslaga"; maknuto „Poliranje zuba".
+- Protetika: „Krunice i mostovi (metal-keramika, puna keramika, cirkon-keramika) te krunice na implantatima"; proteze i materijali spojeni u „Djelomične i totalne proteze (akrilat, wironit, bezmetalna thermopress)".
+- Oralna kirurgija: „Dentalne ekstrakcije i manji kirurški zahvati" i „Konzultacije o implantološkoj terapiji" (umjesto ekstrakcija/šivanja/konzultacija za implantate).
+
 ## 2026-12-16 — Naslovnica bez trake novosti; Usluge bez uvoda o HZZO-u (sa sastanka)
 - Maknuta tamna traka „Novost u ordinaciji" s naslovnice (novosti su i dalje na stranici Novosti).
 - Usluge: maknuta rečenica „Dio usluga pokriva HZZO. Vanstandardne usluge naplaćuju se po posebnom cjeniku…" (polje Uvodni tekst u CMS-u sada je opcionalno i prazno).
