@@ -3,6 +3,15 @@ import Sprite from '../components/Sprite.astro';
 import Footer from '../components/Footer.astro';
 import kontakt from '../data/kontakt.json';
 import { telHref } from '../lib/tel.js';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+// Oznaka verzije za style.css i site.js (sažetak sadržaja): nakon svake izmjene preglednik sigurno učita novu datoteku,
+// a ne staru iz predmemorije (inače novi HTML + stari CSS = pogrešne boje).
+const verzija = (f: string) => { try { return createHash('sha1').update(readFileSync(`public/${f}`)).digest('hex').slice(0, 10); } catch { return '1'; } };
+const vCss = verzija('style.css');
+const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(kontakt.adresa)}`;
+const vJs = verzija('site.js');
 
 interface Props {
   title: string;
@@ -97,7 +106,7 @@ const csp = [
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="preload" href="/fonts/playfair-latin-700.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href={`/style.css?v=${vCss}`} />
 <slot name="head" />
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </head>
@@ -121,8 +130,15 @@ const csp = [
     {nav.map((n) => <a href={n.href} aria-current={n.key && n.key === current ? 'page' : undefined}>{n.label}</a>)}
     <div class="mnav-foot">
       <a class="btn" href={`tel:${tel}`}>Nazovite {kontakt.telefon}</a>
-      <a href={`mailto:${kontakt.email}`}>{kontakt.email}</a>
-      <span>{kontakt.adresa}</span>
+      <a class="mk" href={`mailto:${kontakt.email}`}>
+        <span class="mk-ic" style="background:var(--mint);color:var(--paper);--ib:var(--mint)"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#k-mail" /></svg></span>
+        <span class="mk-t"><small>E-mail</small>{kontakt.email}</span>
+      </a>
+      <a class="mk" href={mapsUrl} target="_blank" rel="noopener" aria-label={`Adresa: ${kontakt.adresa} — upute do ordinacije (otvara Google Karte)`}>
+        <span class="mk-ic" style="background:var(--coral);color:var(--paper);--ib:var(--coral)"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#k-pin" /></svg></span>
+        <span class="mk-t"><small>Adresa · upute do nas</small>{kontakt.adresa}</span>
+        <i aria-hidden="true">↗</i>
+      </a>
     </div>
   </nav>
 </header>
@@ -131,6 +147,6 @@ const csp = [
 
 <Footer />
 
-<script is:inline src="/site.js"></script>
+<script is:inline src={`/site.js?v=${vJs}`}></script>
 </body>
 </html>

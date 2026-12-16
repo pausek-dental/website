@@ -7,6 +7,14 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Safari bez trzanja; kontakt u izborniku; tema Obavijest; robusnost
+- **Safari, scroll kod usluga:** pravi uzrok bile su animacije koje su radile i izvan ekrana (mozaik zubi u naslovu, „osmijeh" sa zubima koji je titrao svakih 0,22 s, zvjezdica u traci). Sada stoje čim nisu vidljive, a blokovi usluga se više ne animiraju pri ulasku.
+- **Boje nakon objave:** `style.css` i `site.js` dobivaju oznaku verzije, pa preglednik nakon izmjene uvijek učita novu datoteku. Prije se mogao dobiti novi HTML sa starim CSS-om (zato se Božić na trenutak prikazao žuto umjesto crveno).
+- **Mobilni izbornik:** e-mail i adresa više nisu goli tekst nego pločice s obojenom ikonom (omotnica, oznaka lokacije), oznakom i podatkom; adresa otvara upute u Google Kartama.
+- **Nova tema Obavijest** (radno vrijeme, zatvoreno): mint, pločice sat, kalendar, znak informacije i kutnjak s kvačicom.
+- **Robusnost novosti:** prazna ili nepoznata polja iz CMS-a više ne mogu srušiti izgradnju; duge riječi u naslovima se rastavljaju; kartice u dva stupca imaju naslov ispod sličice punom širinom (prije se tekst stiskao u uski stupac).
+- Upute (HTML + PDF) i tehnička dokumentacija ažurirane.
+
 ## 2026-12-16 — Teme i boje novosti; glatki scroll na Safariju; slika odmah
 - **Teme (predlošci) novosti u CMS-u:** uz standardnu sada Božić i Nova godina, Uskrs, Popust / akcija i Ljeto / godišnji odmor. Svaka ima svoju boju podloge, boju inicijala i navodnika te četiri pločice u stilu mozaika zubi (Uskrs: pisanica, kutnjak-zeko, tulipan, pile; Popust: posto, etiketa, blistavi kutnjak, značka; Ljeto: sunce, valovi, suncobran, sladoled).
 - **Novo polje Boja:** automatska (prema temi) ili žuta, koraljna, mint, ružičasta, lila, plava, crvena, zelena, tamnoplava; vrijedi za zaglavlje objave, karticu u Novostima i traku na naslovnici. Na tamnim bojama tekst je bijeli.

@@ -167,7 +167,8 @@
   /* otkrivanje pri scrollu: sloj se pripremi unaprijed (will-change), pomak je malen, a veliki obojeni blokovi (usluge) samo se pretope — glatko i na Safariju */
   .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s var(--ease),transform .8s var(--ease)}
   .rv:not(.in){will-change:opacity,transform}
-  .s.rv{transform:none;transition:opacity .7s ease-out}
+  /* izvan ekrana animacije stoje (site.js dodaje .van) */
+  .van,.van *{animation-play-state:paused!important}
   .rv.in{opacity:1;transform:none}
 
   .menu-btn,.mnav{display:none}
@@ -184,9 +185,16 @@
     .hdr.open .mnav{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s var(--ease),visibility 0s}
     .mnav>a{padding:18px var(--pad);font-family:var(--serif);font-weight:700;font-size:34px;letter-spacing:-.015em;line-height:1.1;border-bottom:1px solid var(--line)}
     .mnav>a[aria-current]{color:var(--cobalt)}
-    .mnav-foot{margin-top:auto;padding:28px var(--pad) 0;display:grid;gap:12px;font-size:15px;color:var(--ink-2)}
+    .mnav-foot{margin-top:auto;padding:28px var(--pad) 0;display:grid;gap:10px;font-size:15px;color:var(--ink-2)}
     .hdr .mnav-foot .btn{display:flex;justify-content:center;height:52px}
-    .mnav-foot a:not(.btn){font-weight:600;color:var(--ink)}
+    /* kontakt u izborniku: pločice kao u ostatku stranice — obojena ikona lijevo, oznaka + podatak desno */
+    .mk{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;min-height:56px;background:var(--paper);color:var(--ink);padding-right:16px;transition:background-color .2s,transform .2s var(--ease)}
+    .mk:active{background:var(--cream-2);transform:scale(.985);transition-duration:.08s}
+    .mk-ic{width:56px;height:56px;display:grid;place-items:center}
+    .mk-ic svg{width:28px;height:28px}
+    .mk-t{display:grid;gap:3px;min-width:0;font-weight:600;font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}
+    .mk-t small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    .mk i{font-style:normal;font-weight:600;color:var(--muted)}
     html.menu-open{overflow:hidden}
     .hero .wrap{grid-template-columns:1fr}
     .mosaic{order:-1;aspect-ratio:2/1}
@@ -376,6 +384,13 @@
   .card-in:hover .card-art{transform:translateY(-8px) rotate(-6deg)}
   .card-art svg,.card-art img{width:100%;height:100%;display:block;object-fit:cover}
   .card:first-child{--aw:clamp(110px,20vw,280px)}
+  /* manje kartice (dva stupca): sličica gore desno, a naslov i sažetak ispod nje punom širinom — bez uskog stupca */
+  @media (min-width:601px){
+    .card:not(:first-child) .card-in{padding-right:clamp(28px,3.6vw,52px)}
+    .card:not(:first-child) .card-top{min-height:calc(var(--aw) + 4px);padding-right:calc(var(--aw) + 24px);align-items:flex-start}
+    .card:not(:first-child) .card-kat{margin-top:18px}
+    .card:not(:first-child) h2{font-size:clamp(32px,3.3vw,54px);max-width:none}
+  }
   .ncta{background:var(--coral);color:var(--ink)}
   .ncta .wrap{grid-template-columns:1fr auto}
   .ncta .caps{color:var(--ink)}
@@ -485,6 +500,8 @@
   .crumb a:hover{color:var(--cobalt-deep)}
   .art-rubrika{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:12.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--cobalt-deep);margin-bottom:clamp(14px,1.6vw,20px)}
   .art-rubrika::before{content:"";width:28px;height:3px;background:currentColor}
+  /* dugačke riječi u naslovima: rastavljanje (hr) ili prijelom, nikad izlazak iz okvira */
+  .art-h h1,.card h2,.nb h2,.art-sazetak{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
   .art-h h1{font-size:clamp(42px,5.6vw,78px);line-height:1.02;letter-spacing:-.022em;text-wrap:balance;margin:0}
   .art-sazetak{font-family:var(--text-serif);font-style:italic;font-size:clamp(20px,1.85vw,25px);line-height:1.4;color:var(--ink-2);max-width:32em;margin-top:clamp(16px,1.8vw,24px);text-wrap:pretty}
   .art-datum{margin-top:clamp(22px,2.4vw,32px);padding-top:13px;border-top:1px solid rgba(22,29,51,.3);font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink)}

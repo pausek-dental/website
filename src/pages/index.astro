@@ -58,7 +58,7 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
     {usluge.kategorije.map((k, i) => {
       const z = ZUB[k.zub] ?? ZUB.ispun;
       return (
-        <article class="s rv">
+        <article class="s">
           <div class="deco" aria-hidden="true">
             <svg viewBox="0 0 100 100" style={`color:var(--${i === 3 ? 'coral' : 'paper'})`}><use href={`#${z.sym}`} fill="currentColor" /></svg>
             <Fragment set:html={z.extra} />

@@ -21,8 +21,11 @@
     }
     m.appendChild(el);
   });
+  // animacije rade samo dok je dio stranice vidljiv (Safari inače troši vrijeme i dok scrollate drugdje)
+  var vidljivo = function(el){ return el && !el.classList.contains('van') && !document.hidden; };
   if (m && !reduce){
     setInterval(function(){
+      if (!vidljivo(m)) return;
       var c = m.querySelectorAll('.t:not(.word)'), el = c[Math.floor(Math.random()*c.length)];
       el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 900);
     }, 1000);
@@ -44,7 +47,8 @@
   });
   if (all.length && !reduce){
     var k = 0;
-    setInterval(function(){ var el = all[k++ % all.length]; el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 450); }, 220);
+    var smile = document.getElementById('smile-u');
+    setInterval(function(){ if (!vidljivo(smile && smile.closest('section'))) return; var el = all[k++ % all.length]; el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 450); }, 220);
   }
 
   // --- radno vrijeme uživo (Europe/Zagreb) ---
@@ -61,6 +65,15 @@
     if (row) row.classList.add('today');
   }
   if (document.getElementById('hours')){ upd(); setInterval(upd, 60000); }
+
+  // --- pauza animacija izvan ekrana: klasa .van (CSS zaustavlja animacije), intervali gore preskaču ---
+  if ('IntersectionObserver' in window){
+    var vo = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('van', !e.isIntersecting); }); }, {rootMargin:'100px 0px'});
+    var su = document.getElementById('smile-u');
+    var pr = [].slice.call(document.querySelectorAll('#mosaic, .nb, .bp, .news .badge'));
+    if (su && su.closest('section')) pr.push(su.closest('section'));
+    pr.forEach(function(el){ vo.observe(el); });
+  }
 
   // --- header pri scrollu, otkrivanje sekcija ---
   var hdr = document.getElementById('hdr');

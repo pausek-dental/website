@@ -31,6 +31,15 @@ export const TEME = {
       ['p-znacka', 'coral', 'butter', 'butter', 'ink'],
     ],
   },
+  obavijest: {
+    naziv: 'Obavijest (radno vrijeme, zatvoreno)', boja: 'mint', inicijal: 'cobalt', navodnik: 'cobalt', oznaka: 'Obavijest',
+    plocice: [
+      ['o-sat', 'cobalt', 'paper', 'butter', 'ink'],
+      ['o-kalendar', 'butter', 'paper', 'coral', 'ink'],
+      ['o-info', 'coral', 'paper', 'ink', 'ink'],
+      ['o-kutnjak', 'ink', 'paper', 'butter', 'ink'],
+    ],
+  },
   ljeto: {
     naziv: 'Ljeto / godišnji odmor', boja: 'plava', inicijal: 'coral', navodnik: 'cobalt', oznaka: 'Obavijest',
     plocice: [
