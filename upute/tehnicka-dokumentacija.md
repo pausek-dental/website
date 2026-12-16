@@ -111,7 +111,9 @@ Provjera nakon objave: `gh run list -R pausek-dental/website` → zadnji „Depl
 
 - **CSP** se šalje kao `<meta>` u `Base.astro` (konstanta `csp`), jer GitHub Pages ne može slati vlastita HTTP zaglavlja: `script-src 'self'` (nema inline skripti — JSON-LD je podatak, ne skripta), `connect-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`. `style-src` ima `'unsafe-inline'` zbog `style` atributa. Novi vanjski izvor neće raditi dok se ne doda u CSP — i u `public/_headers`.
 - Zaštita od prikaza u tuđem okviru: `public/frame-guard.js` (vanjska datoteka jer CSP ne dopušta inline skripte). Prava zaglavlja (`X-Frame-Options`, HSTS…) pripremljena su u `public/_headers` i stupaju na snagu tek na Cloudflare Pages.
-- Fontovi su lokalni (`public/fonts/`); stranica ne učitava ništa s tuđih poslužitelja.
+- Fontovi su lokalni (`public/fonts/`); stranica ne učitava ništa s tuđih poslužitelja. `img-src 'self' data:` — vanjska slika iz CMS-a neće se učitati (namjerno; tvrdnja u Pravilima privatnosti).
+- **Referrer:** `<meta name="referrer" content="same-origin">` (i `Referrer-Policy: same-origin` u `_headers`) — vanjske stranice ne dobivaju adresu s koje posjetitelj dolazi; temelj tvrdnje u Pravilima privatnosti. `/admin` (`admin.astro`) ne koristi `Base.astro`: ima vlastiti referrer meta, nema CSP i ima inline preusmjeravanje.
+- Kanonski URL, `og:url`, schema.org `url` i `sitemap.xml` grade se iz `SITE_URL` + `BASE_PATH`; stranice s `noindex` (404) nemaju canonical.
 - Grana `main`: zabranjeno brisanje i prepisivanje povijesti, pravilo vrijedi i za administratore. Pull request nije obavezan — CMS mora moći spremati izravno.
 - GitHub Actions: dopuštene samo GitHubove akcije i `withastro/action` (+ alati koje ona interno koristi), sve vezane na SHA commita; zadana prava workflowa `read`. Nova akcija traži i dopunu popisa dopuštenih (Settings → Actions → General).
 - Repozitorij: secret scanning s blokadom pri pushu, Dependabot upozorenja i sigurnosna ažuriranja, privatno prijavljivanje ranjivosti; Issues, Projects i Wiki isključeni.
@@ -134,7 +136,7 @@ Provjera nakon objave: `gh run list -R pausek-dental/website` → zadnji „Depl
 - Sadržaj se ne izmišlja: tekstovi, usluge, radno vrijeme i imena dolaze od ordinacije.
 - Nakon svake objave provjeriti živu stranicu, i na mobitelu.
 
-## 10. Otvoreno (stanje 15.12.2026.)
+## 10. Otvoreno (stanje 16. 12. 2026.)
 
 | Što | Ovisi o |
 |---|---|
@@ -143,7 +145,12 @@ Provjera nakon objave: `gh run list -R pausek-dental/website` → zadnji „Depl
 | DMARC `p=none` bez izvještaja (`rua`); SPF `~all` | ordinacija / hosting — kao na AUDIO-u: prvo `rua`, nakon nekoliko tjedana `p=quarantine` |
 | Fotografije tima | ordinacija |
 | Točan položaj kućnog broja 7 na karti (OpenStreetMap nema kućne brojeve za Božidarevićevu; oznaka je približna) | potvrda ordinacije |
-| Pravila privatnosti | tekst prilagođen stvarnom stanju |
+| Impressum: broj upisa u Nacionalni registar (i/ili rješenje KLASA/URBROJ), OIB / PDV status | ordinacija (ZET čl. 6.) |
+| Poštanski broj adrese | ordinacija (OSM daje 10142 — nepotvrđeno) |
+| Službenik za zaštitu podataka: zapisana procjena (da/ne) | ordinacija (GDPR čl. 37.; tri doktorice = siva zona) |
+| Pružatelj e-pošte (tvrtka, gdje su poslužitelji), rok brisanja upita | ordinacija |
+| Nazivi kategorija usluga koji se podudaraju sa specijalizacijama; „vrhunskim materijalima“ | ordinacija (Pravilnik HKDM čl. 8., Kodeks čl. 45.) |
+| Pravne osnove za pacijente HZZO-a — potvrda pravnika | ordinacija |
 | Prelazak domene (vidi odjeljak 2 — pošta!), Cloudflare, repozitorij privatan | ordinacija; Cloudflare račun |
 | Kopija izvan GitHuba, vanjski nadzor | računi ordinacije |
 
@@ -166,9 +173,17 @@ Tekst na `/privatnost/` (16. 12. 2026.) opisuje stanje provjereno u kodu i izgra
 | Tvrdnja u tekstu | Na čemu se temelji |
 |---|---|
 | Nema kolačića ni lokalne pohrane | Nema `document.cookie`, `localStorage`, `sessionStorage` u `site.js`; poslužitelj ne postavlja kolačiće |
-| Nema analitike / vanjskih resursa | CSP `default-src 'self'`; fontovi u `public/fonts/`; karta je lokalni SVG (`karta.svg`, OSM podaci) |
+| Nema analitike / vanjskih resursa | CSP `default-src 'self'`, `img-src 'self' data:`; fontovi u `public/fonts/`; karta je SVG ugrađen u HTML (`index.astro`, `karta.svg?raw` + `set:html`, OSM podaci) |
 | Nema obrazaca | Nema `<form>` ni na jednoj stranici |
-| GitHub bilježi IP adrese | GitHub Pages dokumentacija („What is GitHub Pages?“ → „Data collection“: IP adresa se bilježi i pohranjuje radi sigurnosti, bez obzira na prijavu); rok čuvanja i uloga GitHuba tamo nisu navedeni |
+| GitHub bilježi IP-adrese | GitHub Pages dokumentacija („What is GitHub Pages?“ → „Data collection“: IP-adresa se bilježi i pohranjuje radi sigurnosti, bez obzira na prijavu); točan rok nije naveden |
+| Voditelj obrade zapisa: GitHub, Inc. ili GitHub B.V.; rok „ovisi o svrsi i zakonskim obvezama“ | GitHub General Privacy Statement (na snazi od 27. 4. 2026.) |
+| CDN Fastly | GitHub Subprocessors („Fastly — Content delivery service — United States“) + zaglavlja odgovora `Via: 1.1 varnish`, `X-Fastly-Request-ID` |
+| Preglednik ne šalje adresu stranice vanjskim stranicama | `<meta name="referrer" content="same-origin">` u `Base.astro` i `admin.astro`; `Referrer-Policy: same-origin` u `public/_headers` |
+| Rok čuvanja dentalne dokumentacije 10 godina, uvid u dokumentaciju | Zakon o dentalnoj medicini čl. 29. st. 4. i 5. |
+| Profesionalna tajna svih radnika | Zakon o dentalnoj medicini čl. 27.; Zakon o zdravstvenoj zaštiti čl. 163. |
+| Nacionalni registar pružatelja zdravstvene zaštite (HZJZ) | Zakon o zdravstvenoj zaštiti čl. 42. |
+| Nadzor: zdravstvena inspekcija Ministarstva; Komora; HZZO | ZZZ čl. 203. i 204.; ZDM čl. 57.; Zakon o obveznom zdravstvenom osiguranju čl. 94. |
+| Pravne osnove za pacijente (čl. 6. st. 1. (b) i (c) + čl. 9. st. 2. (h) i st. 3.) | Uobičajeno tumačenje; **preporuka da ga ordinacija potvrdi s pravnikom** (osobito osnovu za pacijente HZZO-a) |
 | Pružatelj e-pošte (bez imena) | MX `pausekdental.hr` → stari hosting (vidi §2); ime se ne navodi jer se hosting mijenja |
 | Google Karte samo na klik | Poveznica `google.com/maps/dir/…`, ništa se ne učitava unaprijed |
 | Nadzorno tijelo | AZOP, Ulica Metela Ožegovića 16, 10000 Zagreb, 01 4609 000, azop@azop.hr — prema azop.hr/kontakt (provjereno 16. 12. 2026.; stari podatak „Selska cesta 136“ više ne vrijedi) |

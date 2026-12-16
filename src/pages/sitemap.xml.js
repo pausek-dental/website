@@ -1,7 +1,9 @@
 // Jednostavan sitemap.xml: statične stranice + sve novosti.
 import { getCollection } from 'astro:content';
 
-const SITE = 'https://pausekdental.hr';
+// Osnovna adresa = SITE_URL (+ BASE_PATH na probnoj adresi), isto kao canonical u Base.astro.
+const basePath = (process.env.BASE_PATH ?? '').trim().replace(/^\/+|\/+$/g, '');
+const SITE = (import.meta.env.SITE ?? 'https://pausekdental.hr').replace(/\/$/, '') + (basePath ? `/${basePath}` : '');
 const stranice = ['/', '/novosti/', '/privatnost/', '/impressum/'];
 
 export async function GET() {

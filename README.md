@@ -19,6 +19,7 @@ Web stranica Ordinacije dentalne medicine dr. med. dent. Đurđica Paušek. Stat
    - **Tim** — članovi i fotografije (uspravne, npr. 1200×1500)
    - **O ordinaciji** — tekst, što pokriva HZZO, vanstandardne usluge
    - **Kontakt i radno vrijeme**
+   - **Pravila privatnosti** i **Impressum** — tekst pravnih stranica (podaci o ordinaciji dolaze iz Kontakta)
 3. Spremi. Promjena se zapisuje u repozitorij i stranica se sama objavi za otprilike jednu minutu.
 
 Što se u CMS-u može uređivati određuje datoteka `.pages.yml`.
@@ -27,7 +28,7 @@ Web stranica Ordinacije dentalne medicine dr. med. dent. Đurđica Paušek. Stat
 
 | Što | Gdje |
 |---|---|
-| Stranice | `src/pages/` (naslovnica, novosti, 404, admin, sitemap) |
+| Stranice | `src/pages/` (naslovnica, novosti, privatnost, impressum, 404, admin, sitemap) |
 | Zajednički okvir (zaglavlje, izbornik, podnožje) | `src/layouts/Base.astro` |
 | Simboli zubi i ikone usluga | `src/components/Sprite.astro` |
 | Karta (vlastita, iz OpenStreetMap podataka) | `src/components/karta.svg` |

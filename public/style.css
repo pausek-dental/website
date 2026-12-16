@@ -357,7 +357,7 @@
   .f-col p+p{color:var(--cream);line-height:1.75}
   .f-col a{border-bottom:1px solid transparent;transition:border-color .2s}
   .f-col a:hover{border-color:currentColor}
-  .f-bot{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:22px;padding-bottom:26px;font-size:13px;color:#83838F}
+  .f-bot{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:22px;padding-bottom:26px;font-size:13px;color:#878791}
   .f-bot::before{content:"";position:absolute;top:0;left:var(--pad);right:var(--pad);height:1px;background:rgba(244,239,228,.14)}
 
   /* ---------- novosti: popis ---------- */

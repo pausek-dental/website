@@ -7,6 +7,12 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Revizija, krug 2 (dva nova nezavisna recenzenta, nalazi provjereni u izvorima)
+- Pravila privatnosti: rok čuvanja dentalne dokumentacije 10 godina i pravo na uvid (čl. 29. Zakona o dentalnoj medicini); GitHubov rok čuvanja opisan njegovim kriterijima; razdvojeno što je naša pravna osnova (objava stranice) od GitHubovog bilježenja; „drugi izvršitelj obrade“ (pojam iz GDPR-a); osnove za pacijente uključuju i skrb na teret HZZO-a; klik na kartu otvara Google Karte; precizni navodi (čl. 12. st. 6., čl. 17. st. 3. t. (b) i (c), čl. 77.); jezični ispravci.
+- Impressum: „ministarstva nadležnog za zdravstvo“ (ordinacija radi od 1994.), jezični ispravci.
+- `/admin` također ne šalje adresu stranice (referrer); stranica 404 nema canonical; `sitemap.xml` koristi stvarnu adresu (na probnoj adresi s `/website`); kontrast poveznica u podnožju ≥ 4,5 : 1 (WCAG AA).
+- Dokumentacija: tablica činjenica u tehničkoj dokumentaciji dopunjena (GitHub, Fastly, referrer, rokovi, nadzor), otvorene stavke ažurirane, README i infrastruktura usklađeni.
+
 ## 2026-12-16 — Revizija, krug 1 (dva nezavisna recenzenta, svi nalazi provjereni u izvorima)
 - Pravila privatnosti: GitHub kao voditelj obrade točno prema njegovoj izjavi (GitHub, Inc. ili GitHub B.V.); Fastly s poveznicom na GitHubov popis podizvršitelja; mehanizmi prijenosa točno kako ih GitHub navodi, s izravnim poveznicama na odluke Komisije; karta opisana kao crtež ugrađen u stranicu; osnove za pacijente razdvojene (vlastite usluge / zakonske obveze), primatelji (HZZO i tijela prema propisima); profesionalna tajna i za ostale radnike (čl. 163. ZZZ); ograničenje brisanja medicinske dokumentacije (čl. 17. st. 3.); uvjeti prava na prigovor (čl. 21.), besplatnost „u pravilu“ (čl. 12. st. 5.) i obavijest o produljenju roka s razlozima (čl. 12. st. 3.); jezični ispravci.
 - Impressum: upis u Nacionalni registar pružatelja zdravstvene zaštite (čl. 42. ZZZ), profesionalni naziv i država odobrenja, adresa Ministarstva zdravstva, nadzor HZZO-a (čl. 94. ZOZO), jezični ispravci.
