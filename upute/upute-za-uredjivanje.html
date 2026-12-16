@@ -84,6 +84,7 @@
       <li><a href="#usluge">Usluge</a></li>
       <li><a href="#tim">Tim i fotografije</a></li>
       <li><a href="#ostalo">Naslovnica i O ordinaciji</a></li>
+      <li><a href="#privatnost">Pravila privatnosti</a></li>
       <li><a href="#objava">Kako izmjena dođe na stranicu</a></li>
       <li><a href="#nemoze">Što se ovdje ne može mijenjati</a></li>
       <li><a href="#praksa">Dobra praksa</a></li>
@@ -114,6 +115,7 @@
       <tr><td>Tim</td><td>Uvodni tekst, prekidač za obojene okvire i članovi tima: ime, uloga, fotografija.</td></tr>
       <tr><td>O ordinaciji</td><td>Tekst o ordinaciji (odlomci, uključujući rečenicu o HZZO-u).</td></tr>
       <tr><td>Kontakt i radno vrijeme</td><td>Naziv, adresa, telefon, e-mail i radno vrijeme, svugdje na stranici odjednom.</td></tr>
+      <tr><td>Pravila privatnosti</td><td>Tekst stranice <code>/privatnost</code> (poveznica je u podnožju svake stranice).</td></tr>
       <tr><td>Media</td><td>Sve učitane slike (mape <code>novosti</code> i <code>tim</code>).</td></tr>
     </table>
     <div class="note">Stavke pod <strong>Admin</strong> (Configuration, Collaborators, Roles…) nisu za svakodnevni rad. Ne mijenjajte ih.</div>
@@ -219,15 +221,27 @@
     </ul>
   </section>
 
-  <section id="objava">
+  <section id="privatnost">
     <span class="step">Korak 10</span>
+    <h2>Pravila privatnosti</h2>
+    <p>Stranica <strong>Pravila privatnosti</strong> (<code>/privatnost</code>) otvara se iz podnožja svake stranice. Zakon (GDPR, članak 13.) traži da posjetitelji mogu pročitati tko obrađuje njihove podatke, zašto i koja su im prava.</p>
+    <ul>
+      <li><strong>Voditelj obrade</strong> (naziv ordinacije, adresa, telefon, e-mail) upisuje se sam iz izbornika <strong>Kontakt i radno vrijeme</strong> — u tekstu ga ne treba ponavljati.</li>
+      <li>Tekst mijenjajte samo kad se stvarno promijeni način rada: npr. ako se na stranicu doda obrazac, online naručivanje, analitika, kolačići, ugrađena karta ili video, ili se promijeni poslužitelj. Tada tekst <strong>mora</strong> biti dopunjen prije ili istodobno s tom promjenom.</li>
+      <li>Nakon svake izmjene teksta upišite novi <strong>Datum posljednje izmjene</strong>.</li>
+      <li>Ne upisujte ništa što nije točno (npr. rokove čuvanja ili službenika za zaštitu podataka kojeg ordinacija nema). Ako niste sigurni, pitajte osobu koja održava stranicu.</li>
+    </ul>
+  </section>
+
+  <section id="objava">
+    <span class="step">Korak 11</span>
     <h2>Kako izmjena dođe na stranicu</h2>
     <p>Nakon <strong>Save</strong> ili <strong>Create entry</strong> izmjena se sprema, a stranica se <strong>sama ponovno izgradi i objavi za otprilike jednu do dvije minute</strong>. Ne treba ništa drugo pritisnuti. Zatim otvorite stranicu i provjerite.</p>
     <div class="tip">Ako izmjenu ne vidite, pričekajte minutu i osvježite stranicu s <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (preglednik zna prikazati staru spremljenu verziju).</div>
   </section>
 
   <section id="nemoze">
-    <span class="step">Korak 11</span>
+    <span class="step">Korak 12</span>
     <h2>Što se ovdje ne može mijenjati</h2>
     <p>Ovi dijelovi nisu u sustavu za uređivanje i mijenja ih osoba koja održava stranicu:</p>
     <ul>
@@ -239,7 +253,7 @@
   </section>
 
   <section id="praksa">
-    <span class="step">Korak 12</span>
+    <span class="step">Korak 13</span>
     <h2>Dobra praksa</h2>
     <ul>
       <li><strong>Nikad ne unosite podatke o pacijentima</strong>: imena, dijagnoze, snimke, fotografije na kojima se pacijent može prepoznati. Sve što se ovdje spremi postaje javno.</li>

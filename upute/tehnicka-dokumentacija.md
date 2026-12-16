@@ -49,7 +49,7 @@ Pregled bez poslužitelja: `BASE_PATH="<apsolutna putanja do dist>" npm run buil
 | Putanja | Sadržaj |
 |---|---|
 | `src/layouts/Base.astro` | Zajednički okvir: `<head>` (CSP, Open Graph s `og:image`, ikone i manifest, schema.org `Dentist` s radnim vremenom, `logo` i `image`), zaglavlje, mobilni izbornik (dolje: gumb za poziv + pločice E-mail i Adresa s ikonama `k-mail`/`k-pin`; adresa vodi na Google Karte), podnožje, imenovani slot `head` (npr. preload naslovne slike). `style.css` i `site.js` učitavaju se s `?v=` + sažetkom sadržaja (cache-busting): nakon svake izmjene preglednik sigurno uzme novu datoteku, a ne staru iz predmemorije. Apsolutni URL-ovi (`og:image`, schema) = `SITE_URL` + `BASE_PATH` |
-| `src/pages/` | `index`, `novosti/index`, `novosti/[slug]`, `404`, `admin` (preusmjeravanje u CMS), `sitemap.xml.js` |
+| `src/pages/` | `index`, `novosti/index`, `novosti/[slug]`, `privatnost` (Pravila privatnosti; okvir „Voditelj obrade“ iz `kontakt.json`, tekst iz `src/content/stranice/privatnost.mdoc`), `404`, `admin` (preusmjeravanje u CMS), `sitemap.xml.js` |
 | `src/components/Sprite.astro` | SVG simboli: logo (`logo`, boje preko `--logo-crown` / `--logo-root1` / `--logo-root2`; na tamnoj podlozi `--logo-crown: var(--paper)`), zubi (`t-*`), ikone usluga (`i-*`, dvobojne preko `--ib`/`--id`; ključevi = vrijednosti u CMS-u) i blagdanske pločice (`b-jelka`, `b-kapa`, `b-poklon`, `b-zvijezda`; boje preko `currentColor`, `--ib`, `--id`) |
 | `src/components/NovostTraka.astro` | Traka s najnovijom novošću ispod naslova naslovnice (uključuje se poljem `prikaziNovost` u `naslovnica.json`): pločica s tekstom (koraljna; ili boja iz polja `boja` / boje teme preko `.boja-…`) + pločice (2×2 pločice teme ili ikona/slika novosti); na mobitelu pločice u redu iznad teksta. Stilovi su u samoj komponenti |
 | `src/lib/ikone.js` | Razvija simbol iz `Sprite.astro` u obične SVG oblike pri izgradnji (`ikona(id)`, `viewBox(id)`); ugniježđeni `<use>` (ikona → zub) postaje ugniježđeni `<svg>`. Koristi se za ikone i velike zube u blokovima usluga na naslovnici: Safari sporo iscrtava ugniježđene `<use>` kad blok uđe na ekran (trzaj pri scrollu). |
@@ -58,6 +58,7 @@ Pregled bez poslužitelja: `BASE_PATH="<apsolutna putanja do dist>" npm run buil
 | `src/components/Footer.astro` | Zajednički footer (naziv, adresa, telefon, e-mail, ©) — uključen u `Base.astro`, dakle isti na svim stranicama; podaci iz `src/data/kontakt.json` |
 | `src/components/karta.svg` | Karta okolice ordinacije (≈ 2,4 km), generirana skriptom `scripts/karta/generiraj.py` iz OpenStreetMap podataka; natpisi ulica uz ceste, ilustracije (žirafa u Maksimiru — na mobitelu druga žirafa s natpisom „ZOO →" unutar vidljivog pojasa; kalkulator s π uz XV. gimnaziju). Upute za regeneriranje: `scripts/karta/README.md`. Uvozi se kao `?raw` |
 | `src/content/novosti/*.mdoc` | Novosti (Markdoc); shema u `src/content.config.ts` |
+| `src/content/stranice/*.mdoc` | Samostalne stranice (zbirka `stranice`: `title`, `azurirano`); zasad samo `privatnost.mdoc` |
 | `src/data/*.json` | Podaci iz CMS-a: `naslovnica`, `usluge`, `tim`, `o-ordinaciji`, `kontakt` |
 | `src/lib/` | `novosti.js` (redoslijed), `date.ts`, `tel.js`, `richtext.js` (samo `**podebljano**` i odlomci; sigurne poveznice) |
 | `public/` | Poslužuje se nepromijenjeno: `style.css`, `site.js` (mozaik zubi, grafikon zubi, današnji dan u radnom vremenu, izbornik, animacije; otkrivanje sekcija `.rv` preko IntersectionObserver; intervali mozaika i „osmijeha" rade samo dok su na ekranu (vidljivost se prati svojstvom `_vid` u skripti, **bez** mijenjanja klasa — promjena klase na velikom dijelu stranice usred scrolla stvarala je trzaj u Safariju); bez `backdrop-filter` na zaglavlju; ikone blokova usluga ugrađuju se bez `<use>`, a sami blokovi (`.s.rv`) imaju `will-change` + `contain:paint` da im sloj postoji prije otkrivanja; gdje je podržano (`@supports (animation-timeline: view())`) blokovi usluga se pojavljuju scroll-driven animacijom `s-ulaz` umjesto preko IntersectionObservera (iOS kasni s IO-om tijekom inercijskog scrolla → „iskakanje") — vidi `src/lib/ikone.js`). Viewport meta ima `viewport-fit=cover` (iOS 26: inače se zona ispod plutajuće trake ne računa u visinu); `.wrap` ima vodoravni razmak `max(--pad, env(safe-area-inset-*))`. Naslovnica na mobitelu: `min-height: calc(100lvh - 62px)` (puna visina i u Safariju s plutajućom trakom), donji razmak teksta `100lvh - 100svh`, `frame-guard.js`, `fonts/` (Playfair Display za naslove, sans za sučelje, **Source Serif 4** za tekst članaka i sažetke — SIL OFL, licenca u `fonts/OFL-SourceSerif4.txt`; CSS varijabla `--text-serif`), `images/`, `robots.txt`, `.well-known/security.txt`, `_headers`; logo i ikone: `logo.svg`, `logo-reversed.svg`, `favicon.svg` (zasebno crtan za 16 px), `favicon.ico` (16/32/48), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` (i maskable), `site.webmanifest`, `og-image.png` (1200×630) |
@@ -74,7 +75,8 @@ Pregled bez poslužitelja: `BASE_PATH="<apsolutna putanja do dist>" npm run buil
 | Usluge | `src/data/usluge.json` (`kategorije[].stavke[]` s `ikona` i `novo`) | naslovnica, `#usluge` |
 | Tim | `src/data/tim.json` (`uvod`, `okviriBezFotografije`, `clanovi[]`) | naslovnica, `#tim`; `okviriBezFotografije: true` = obojeni okvir s inicijalima i bez fotografije (zadano uključeno, kao i `prikaziNovost`) |
 | O ordinaciji | `src/data/o-ordinaciji.json` | naslovnica, `#o-ordinaciji` |
-| Kontakt i radno vrijeme | `src/data/kontakt.json` | zaglavlje, izbornik, `#kontakt`, podnožje, schema.org |
+| Kontakt i radno vrijeme | `src/data/kontakt.json` | zaglavlje, izbornik, `#kontakt`, podnožje, schema.org, okvir „Voditelj obrade“ na `/privatnost` |
+| Pravila privatnosti | `src/content/stranice/privatnost.mdoc` (`title`, `azurirano`, tekst) | `/privatnost/`, poveznica u podnožju (`Footer.astro`), `sitemap.xml` |
 
 Slike iz CMS-a spremaju se u `public/images/` (`novosti/`, `tim/`) i poslužuju s `/images/`. Dopušteni formati: jpg, jpeg, png, webp (SVG se ne može učitati).
 
@@ -155,3 +157,19 @@ Shema u `src/content.config.ts` prihvaća sve što Pages CMS može spremiti: pra
 ### Izgled članka (novosti)
 
 `src/pages/novosti/[slug].astro` + odjeljak „članak" u `public/style.css`. Zaglavlje: obojena podloga (žuta; inače boja iz polja `boja` ili boja teme, na tamnoj podlozi bijeli tekst), poveznica „← Sve novosti", naslov (Playfair), sažetak kao kurzivni podnaslov (samo ako ne ponavlja prvi odlomak), datum riječima. Desno ikona usluge, odnosno pločice teme 2×2 (okomito centrirane; ispod 1280 px red od četiri pločice u razini poveznice). Naslovna slika (`coverImage`) je „lead" fotografija `figure.art-lead` između zaglavlja i tijela: šira od stupca (do 72rem), 16:9, preklapa zaglavlje za `--prekl` (zaglavlje tada ima klasu `ima-sliku` i veći donji razmak; pločice/ikona se pomiču iznad preklopa samo iznad 1280 px); ispod je `figcaption` iz polja `coverPotpis`. Na mobitelu (≤600 px) `--prekl:0`, slika od ruba do ruba u 3:2. Naslovna slika ima `fetchpriority="high"` i `<link rel="preload">` u `<head>` (imenovani slot `head` u `Base.astro`) da se pojavi zajedno sa stranicom. Tekst: stupac 46rem, `--text-serif` (Source Serif 4). Inicijal prvog odlomka (`::first-letter`, `initial-letter` uz rezervu `float`): 4 retka, ili 2 za kratak prvi odlomak (`ini-2`); `ini-navod` kad odlomak počinje navodnikom. Citat (`>`) kao žuta pločica koja izlazi iz stupca, s kvadratnom pločicom-navodnikom (SVG) u kutu (plava, ili `--nav` teme; inicijal: `--ini` teme), kraj teksta označen malim kvadratom. Markdoc omata tijelo u `<article>`, pa selektori ciljaju `:where(.clanak, .clanak > article) > p`.
+
+## Pravila privatnosti — činjenice na kojima tekst počiva
+
+Tekst na `/privatnost/` (16. 12. 2026.) opisuje stanje provjereno u kodu i izgrađenoj stranici. **Ako se išta od ovoga promijeni, tekst se mora ažurirati istodobno.**
+
+| Tvrdnja u tekstu | Na čemu se temelji |
+|---|---|
+| Nema kolačića ni lokalne pohrane | Nema `document.cookie`, `localStorage`, `sessionStorage` u `site.js`; poslužitelj ne postavlja kolačiće |
+| Nema analitike / vanjskih resursa | CSP `default-src 'self'`; fontovi u `public/fonts/`; karta je lokalni SVG (`karta.svg`, OSM podaci) |
+| Nema obrazaca | Nema `<form>` ni na jednoj stranici |
+| GitHub bilježi IP adrese | GitHub Pages dokumentacija („What is GitHub Pages?“ → podaci o posjetiteljima) i GitHub General Privacy Statement |
+| Google Karte samo na klik | Poveznica `google.com/maps/dir/…`, ništa se ne učitava unaprijed |
+| Nadzorno tijelo | AZOP, Selska cesta 136, Zagreb, azop@azop.hr (azop.hr) |
+
+Pri prelasku na Cloudflare Pages: zamijeniti odlomak „Posjet stranici i poslužitelj“ (Cloudflare, Inc. kao izvršitelj obrade; zapisi o posjetima). Ako se doda Cloudflare Web Analytics, obrazac, naručivanje ili ugrađeni sadržaj — dopuniti tekst.
+

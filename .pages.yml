@@ -116,6 +116,30 @@ content:
           extensions: [jpg, jpeg, png, webp]
           rename: safe
 
+  - name: privatnost
+    label: Pravila privatnosti
+    type: file
+    path: src/content/stranice/privatnost.mdoc
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Naslov
+        type: string
+        required: true
+      - name: azurirano
+        label: Datum posljednje izmjene
+        type: date
+        description: Upišite datum kad god promijenite tekst. Podaci o ordinaciji (naziv, adresa, telefon, e-pošta) dodaju se sami iz Kontakta.
+        options:
+          format: yyyy-MM-dd
+      - name: body
+        label: Tekst
+        type: rich-text
+        required: true
+        options:
+          format: markdown
+          switcher: true
+
   - name: naslovnica
     label: Naslovnica (naslov)
     type: file

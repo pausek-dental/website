@@ -7,6 +7,10 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Pravila privatnosti
+- Nova stranica **Pravila privatnosti** (`/privatnost/`), s poveznicom u podnožju svake stranice i u `sitemap.xml`. Sadrži sve što članak 13. GDPR-a traži za ovu stranicu, i ništa što nije provjereno: voditelj obrade (automatski iz Kontakta), da stranica nema kolačića, analitike, praćenja ni obrazaca, da poslužitelj (GitHub Pages) bilježi IP adrese radi sigurnosti, obrada upita telefonom/e-poštom i pravne osnove, napomena o podacima pacijenata, Google Karte samo na klik, prava ispitanika (čl. 15.–21.), rok odgovora, pritužba AZOP-u.
+- Tekst se uređuje u Pages CMS-u (izbornik „Pravila privatnosti“), s poljem za datum posljednje izmjene. Upute i tehnička dokumentacija dopunjene (uključujući popis činjenica na kojima tekst počiva).
+
 ## 2026-12-16 — Usluge: pojavljivanje vezano uz scroll (bez skripte)
 - Na iPhoneu su se blokovi usluga (osim Protetike) pojavljivali naglo: dok stranica nakon zamaha klizi, iOS kasni s javljanjem skripti da je blok ušao na ekran, pa je blok bio proziran i onda iskočio. Sada je pojavljivanje CSS animacija vezana uz položaj scrolla (`animation-timeline: view()`, Safari iOS 26+ i Chrome): blok se pretapa i podiže točno koliko je ušao na ekran, bez čekanja na skriptu. Stariji preglednici koriste dosadašnji način.
 

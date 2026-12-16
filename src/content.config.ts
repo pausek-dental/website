@@ -20,4 +20,13 @@ const novosti = defineCollection({
   }),
 });
 
-export const collections = { novosti };
+// Samostalne stranice (npr. Pravila privatnosti) — jedan .mdoc po stranici, uređuje se u Pages CMS-u.
+const stranice = defineCollection({
+  loader: glob({ pattern: '*.mdoc', base: './src/content/stranice' }),
+  schema: z.object({
+    title: z.string(),
+    azurirano: z.preprocess((v) => (v === '' ? null : v), z.coerce.date().nullable().optional()),
+  }),
+});
+
+export const collections = { novosti, stranice };
