@@ -10,6 +10,7 @@ const novosti = defineCollection({
     kategorija: z.string().optional().default(''),
     summary: z.string().optional().default(''),
     istaknuto: z.boolean().optional().default(false),
+    tema: z.enum(['standardna', 'blagdani']).optional().default('standardna'),
     ikona: z.string().optional().default('endodoncija'),
     coverImage: z.string().nullable().optional(),
   }),

@@ -270,6 +270,8 @@
   .m-txt .lpark{font-family:var(--serif);font-style:italic;font-weight:700;font-size:17px;letter-spacing:.02em;fill:#3F7A5C;stroke:#C9E6D4}
   .m-ill .lmath{font-family:var(--serif);font-weight:700;font-size:22px;fill:#FFFDF8}
   .m-ill .lmath.s{font-size:15px}
+  .m-ill .lpi{font-family:var(--serif);font-weight:700;font-size:24px;fill:#161D33}
+  .m-ill.ill-m{display:none}
   .m-ill .lmioc{font-family:var(--sans);font-weight:800;font-size:11px;letter-spacing:.14em;fill:#161D33;paint-order:stroke;stroke:#FBF7EE;stroke-width:3px}
   .map .pin{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 6px rgba(35,71,176,.22),0 0 0 14px rgba(35,71,176,.10)}
   .map .lbl{position:absolute;left:50%;top:50%;transform:translate(26px,-50%);background:var(--ink);color:var(--cream);padding:12px 16px;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.15;white-space:nowrap}
@@ -429,3 +431,62 @@
     .team.bez-foto{display:grid;grid-template-columns:1fr;gap:22px;overflow:visible;margin:0;padding:0}
     .team.bez-foto .p{flex:none}
   }
+
+  /* ---------- najnovija novost: traka ispod naslova (naslovnica) ---------- */
+  .nt{position:relative;overflow:hidden;background:var(--cobalt);color:var(--paper)}
+  .nt.blagdani{background:linear-gradient(160deg,#1C3A94 0%,#14275F 70%,#101E4A 100%)}
+  .nt-in{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,3vw,44px);align-items:center;padding-top:clamp(26px,3vw,40px);padding-bottom:clamp(26px,3vw,40px)}
+  .nt-art{width:clamp(72px,8vw,112px);aspect-ratio:1;border-radius:50%;background:var(--butter);display:grid;place-items:center;overflow:hidden;color:var(--ink);transition:transform .9s var(--ease)}
+  .nt-art svg{width:66%;height:66%}
+  .nt-art img{width:100%;height:100%;object-fit:cover}
+  .nt.blagdani .nt-art{background:var(--paper);color:var(--cobalt);fill:var(--cobalt)}
+  .nt-in:hover .nt-art{transform:rotate(-14deg) scale(1.04)}
+  .nt-k{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--butter)}
+  .nt-k time{color:rgba(255,253,248,.7)}
+  .nt h2{font-size:clamp(26px,3vw,44px);margin:8px 0 6px;max-width:22em;line-height:1.05}
+  .nt-sum{color:rgba(255,253,248,.82);max-width:46em;font-size:clamp(15px,1.15vw,17px)}
+  .nt-more{display:none;margin-top:14px;font-weight:600;color:var(--butter)}
+  .nt-go{width:clamp(56px,5vw,72px);aspect-ratio:1;border-radius:50%;background:var(--butter);color:var(--ink);display:grid;place-items:center;font-size:24px;font-weight:600;transition:transform .35s var(--ease),background .2s}
+  .nt-in:hover .nt-go{transform:translateX(6px);background:var(--paper)}
+  @media (max-width:600px){
+    .nt-in{grid-template-columns:auto 1fr;gap:18px;align-items:start}
+    .nt-art{width:64px}
+    .nt h2{font-size:26px}
+    .nt-go{display:none}
+    .nt-more{display:inline-block}
+  }
+
+  /* ---------- blagdanski uzorak (Ukras.astro) ---------- */
+  .ukras{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.7;--kap:var(--butter);z-index:0}
+  .ukras .u{transform-box:fill-box;transform-origin:center}
+  .ukras .vrti{animation:u-vrti 26s linear infinite}
+  .ukras .vrti.s{animation-duration:38s;animation-direction:reverse}
+  .ukras .trepti{animation:u-trepti 3.2s ease-in-out infinite}
+  .ukras .d1{animation-delay:-1.1s} .ukras .d2{animation-delay:-2.2s}
+  .ukras .njisi{transform-origin:50% 0;animation:u-njisi 4.6s ease-in-out infinite}
+  @keyframes u-vrti{to{transform:rotate(360deg)}}
+  @keyframes u-trepti{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+  @keyframes u-njisi{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+  @media (prefers-reduced-motion:reduce){.ukras .u{animation:none}}
+  .ukras.uk-blok{display:none}
+  @media (max-width:600px){.ukras.uk-traka{display:none}.ukras.uk-blok{display:block}.nt .ukras{opacity:.45}}
+
+  /* blagdanska kartica u Novostima i zaglavlje članka */
+  .card.blagdani .card-in,.card.blagdani:nth-child(n) .card-in{background:linear-gradient(160deg,#1C3A94 0%,#14275F 75%);color:var(--paper)}
+  .card.blagdani .card-sum,.card.blagdani .card-kat{color:rgba(255,253,248,.82);opacity:1}
+  .card.blagdani .tag{background:var(--butter);color:var(--ink)}
+  .card.blagdani .card-art{color:var(--paper);fill:var(--paper)}
+  .card.blagdani .card-more{color:var(--butter)}
+  .art-h.blagdani{position:relative;overflow:hidden;background:linear-gradient(160deg,#1C3A94 0%,#14275F 75%);color:var(--paper)}
+  .art-h.blagdani .wrap{z-index:1}
+  .art-h.blagdani .crumb,.art-h.blagdani .crumb a,.art-h.blagdani .article-meta{color:rgba(255,253,248,.85)}
+  .art-h.blagdani .crumb a:hover{color:var(--butter)}
+  .art-h.blagdani .article-meta .tag{background:var(--butter);color:var(--ink)}
+  .art-h.blagdani .art-ic{color:var(--paper);fill:var(--paper)}
+
+  /* tim: obojeni okvir bez fotografije (prekidač u CMS-u) — inicijali u okviru */
+  .p .ph .ini{align-self:center;font-family:var(--serif);font-weight:700;font-size:clamp(44px,5vw,72px);letter-spacing:.02em;color:rgba(22,29,51,.78)}
+  .p:nth-child(5n) .ph .ini{color:var(--paper)}
+
+  /* karta: na mobitelu bez gumba „Upute do ordinacije" */
+  @media (max-width:600px){.map .go{display:none}.m-ill.ill-m{display:inline}.m-ill.ill-d{display:none}}

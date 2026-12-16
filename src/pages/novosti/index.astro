@@ -4,6 +4,7 @@ import { sveNovosti } from '../../lib/novosti.js';
 import { formatDate } from '../../lib/date';
 import kontakt from '../../data/kontakt.json';
 import { telHref } from '../../lib/tel.js';
+import Ukras from '../../components/Ukras.astro';
 
 const novosti = await sveNovosti();
 const tel = telHref(kontakt.telefon);
@@ -40,8 +41,9 @@ const PLOCICE = [
   <div class="wrap">
     <div class="cards">
       {novosti.map((n) => (
-        <article class="card rv">
+        <article class={`card rv${n.data.tema === 'blagdani' ? ' blagdani' : ''}`}>
           <a class="card-in" href={`/novosti/${n.id}/`}>
+            {n.data.tema === 'blagdani' && <Ukras />}
             <div class="card-top">
               {n.data.istaknuto && <span class="tag">Novo</span>}
               {n.data.date && <time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time>}
@@ -53,7 +55,9 @@ const PLOCICE = [
             <div class="card-art" aria-hidden="true">
               {n.data.coverImage
                 ? <img src={n.data.coverImage} alt="" loading="lazy" />
-                : <svg viewBox="0 0 48 48"><use href={`#i-${n.data.ikona}`} /></svg>}
+                : n.data.tema === 'blagdani'
+                  ? <svg viewBox="0 0 100 100"><use href="#x-pahulja" /></svg>
+                  : <svg viewBox="0 0 48 48"><use href={`#i-${n.data.ikona}`} /></svg>}
             </div>
           </a>
         </article>

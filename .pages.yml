@@ -45,6 +45,13 @@ content:
         label: Oznaka „Novo"
         type: boolean
         description: Uz novost na stranici Novosti prikazuje se oznaka „Novo".
+      - name: tema
+        label: Tema
+        type: select
+        default: standardna
+        description: „blagdani" = blagdanski uzorak (pahulje, zvjezdice, kuglice) u traci na naslovnici, na kartici i u zaglavlju novosti.
+        options:
+          values: [standardna, blagdani]
       - name: ikona
         label: Ikona (ako nema slike)
         type: select
@@ -83,6 +90,10 @@ content:
       - name: podnaslov
         label: Tekst ispod naslova
         type: text
+      - name: prikaziNovost
+        label: Prikaži najnoviju novost ispod naslova
+        type: boolean
+        description: Ako je uključeno, najnovija novost (po datumu) prikazuje se u traci odmah ispod naslova naslovnice.
 
   - name: usluge
     label: Usluge
@@ -142,6 +153,10 @@ content:
       - name: uvod
         label: Uvodni tekst
         type: text
+      - name: okviriBezFotografije
+        label: Obojeni okviri i bez fotografije
+        type: boolean
+        description: Uključeno = svaki član ima obojeni okvir (bez fotografije s inicijalima). Isključeno = okvir se pojavi tek kad se doda fotografija.
       - name: clanovi
         label: Članovi tima
         type: object

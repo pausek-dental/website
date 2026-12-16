@@ -1,0 +1,29 @@
+---
+// Najnovija novost odmah ispod naslova naslovnice (uključuje se u CMS-u: Naslovnica → „Prikaži najnoviju novost").
+import Ukras from './Ukras.astro';
+import { formatDate } from '../lib/date';
+
+interface Props { n: any }
+const { n } = Astro.props;
+const blagdani = n.data.tema === 'blagdani';
+const oznaka = n.data.kategorija || (blagdani ? 'Čestitka' : 'Novo iz ordinacije');
+---
+<section class={`nt${blagdani ? ' blagdani' : ''}`} id="najnovije" aria-label="Najnovija novost">
+  {blagdani && <Ukras oblik="traka" />}
+  <a class="wrap nt-in" href={`/novosti/${n.id}/`}>
+    <div class="nt-art" aria-hidden="true">
+      {n.data.coverImage
+        ? <img src={n.data.coverImage} alt="" loading="lazy" />
+        : blagdani
+          ? <svg viewBox="0 0 100 100"><use href="#x-pahulja" /></svg>
+          : <svg viewBox="0 0 48 48" style="--ib:var(--paper);--id:var(--ink)"><use href={`#i-${n.data.ikona}`} /></svg>}
+    </div>
+    <div class="nt-txt">
+      <p class="caps nt-k"><span>{oznaka}</span>{n.data.date && <time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time>}</p>
+      <h2 class="serif">{n.data.title}</h2>
+      {n.data.summary && <p class="nt-sum">{n.data.summary}</p>}
+      <span class="nt-more">{blagdani ? 'Pročitajte čestitku' : 'Pročitajte više'} →</span>
+    </div>
+    <span class="nt-go" aria-hidden="true">→</span>
+  </a>
+</section>

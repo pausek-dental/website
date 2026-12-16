@@ -1,0 +1,68 @@
+---
+// Blagdanski uzorak (pozadinski sloj): pahulje od zubi, zvjezdice i kuglice-kutnjaci.
+// Koristi se kad novost ima temu „blagdani" (traka na naslovnici, kartica u Novostima, zaglavlje članka).
+// Pozicije su fiksne (ne nasumične), da uzorak uvijek izgleda isto i uredno.
+// oblik="traka": niska široka traka na naslovnici — crta se raspored za traku (široki ekran)
+//   i raspored „blok" (mobitel, gdje je traka viša nego šira); CSS prikazuje jedan od njih.
+interface Props { gusto?: boolean; // gusto = raspored za zaglavlje članka
+  oblik?: 'blok' | 'traka' }
+const { gusto = false, oblik = 'blok' } = Astro.props;
+
+type U = [sym: 'pahulja' | 'zvijezda' | 'kuglica', x: number, y: number, s: number, boja: string, anim?: string];
+const osnovni: U[] = [
+  ['pahulja', 70, 70, 74, 'paper', 'vrti'],
+  ['zvijezda', 190, 300, 26, 'butter', 'trepti'],
+  ['kuglica', 300, 40, 64, 'coral', 'njisi'],
+  ['pahulja', 420, 330, 46, 'blush', 'vrti s'],
+  ['zvijezda', 520, 120, 18, 'paper', 'trepti d1'],
+  ['pahulja', 640, 60, 34, 'paper', 'vrti'],
+  ['kuglica', 760, 250, 56, 'butter', 'njisi d1'],
+  ['zvijezda', 860, 90, 30, 'butter', 'trepti d2'],
+  ['pahulja', 980, 330, 82, 'paper', 'vrti s'],
+  ['zvijezda', 1090, 180, 20, 'blush', 'trepti'],
+  ['kuglica', 1150, 40, 58, 'mint', 'njisi d2'],
+  ['zvijezda', 40, 380, 16, 'paper', 'trepti d1'],
+];
+// zaglavlje članka (gusto): lijevo je tekst (putanja, naslov), desno dolje velika ikona — ukrasi idu oko njih
+const zaglavlje: U[] = [
+  ['zvijezda', 40, 30, 14, 'butter', 'trepti'],
+  ['zvijezda', 30, 400, 14, 'paper', 'trepti d1'],
+  ['zvijezda', 650, 330, 16, 'paper', 'trepti'],
+  ['kuglica', 700, 62, 56, 'coral', 'njisi'],
+  ['pahulja', 800, 250, 44, 'paper', 'vrti s'],
+  ['zvijezda', 860, 110, 24, 'butter', 'trepti d1'],
+  ['pahulja', 960, 56, 30, 'blush', 'vrti'],
+  ['kuglica', 790, 388, 36, 'butter', 'njisi d1'],
+  ['kuglica', 1150, 50, 54, 'mint', 'njisi d2'],
+  ['zvijezda', 1170, 390, 16, 'blush', 'trepti d2'],
+];
+// traka 1600×240: ukrasi uz rubove i u razmaku između teksta i strelice, ne preko naslova
+const traka: U[] = [
+  ['kuglica', 36, 52, 44, 'coral', 'njisi'],
+  ['zvijezda', 30, 196, 18, 'butter', 'trepti d1'],
+  ['zvijezda', 1150, 70, 18, 'paper', 'trepti d2'],
+  ['zvijezda', 560, 222, 14, 'paper', 'trepti'],
+  ['zvijezda', 980, 22, 16, 'butter', 'trepti d2'],
+  ['pahulja', 1250, 196, 46, 'paper', 'vrti s'],
+  ['kuglica', 1330, 40, 48, 'butter', 'njisi d1'],
+  ['zvijezda', 1410, 150, 22, 'blush', 'trepti'],
+  ['pahulja', 1530, 70, 70, 'paper', 'vrti'],
+  ['kuglica', 1575, 178, 40, 'mint', 'njisi d2'],
+  ['zvijezda', 1480, 226, 14, 'paper', 'trepti d1'],
+];
+const visina = (sym: string, s: number) => (sym === 'kuglica' ? s * 1.1 : s);
+const crtaj = (lista: U[]) => lista.map(([sym, x, y, s, boja, anim]) => ({ sym, x: x - s / 2, y: y - visina(sym, s) / 2, w: s, h: visina(sym, s), boja, anim: anim ?? '' }));
+const blok = crtaj(gusto ? zaglavlje : osnovni);
+---
+{oblik === 'traka' && (
+  <svg class="ukras uk-traka" viewBox="0 0 1600 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    {crtaj(traka).map((u) => (
+      <g class={`u ${u.anim}`} style={`color:var(--${u.boja});fill:var(--${u.boja})`}><use href={`#x-${u.sym}`} x={u.x} y={u.y} width={u.w} height={u.h} /></g>
+    ))}
+  </svg>
+)}
+<svg class={`ukras${oblik === 'traka' ? ' uk-blok' : ''}`} viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  {blok.map((u) => (
+    <g class={`u ${u.anim}`} style={`color:var(--${u.boja});fill:var(--${u.boja})`}><use href={`#x-${u.sym}`} x={u.x} y={u.y} width={u.w} height={u.h} /></g>
+  ))}
+</svg>

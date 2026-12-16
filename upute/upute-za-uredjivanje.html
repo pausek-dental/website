@@ -64,7 +64,7 @@
 </head>
 <body>
 <header><div>
-  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M18 22Q18 8 32 9Q40 10 44 14Q50 18 56 14Q60 10 68 9Q82 8 82 22L80 48Q78 58 72 62L68 90Q64 97 59 90L54 66Q50 61 46 66L41 90Q36 97 32 90L28 62Q22 58 20 48Z"/></svg><span>Paušek Dental</span></div>
+  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#FFFDF8" d="M50 12C45 9.2 38 8 32 8C19 8 13 19 13 31C13 38 15.5 45 17 50Q50 68 83 50C84.5 45 87 38 87 31C87 19 81 8 68 8C62 8 55 9.2 50 12Z"/><path fill="#EE7A58" d="M17.8 55.5Q31.9 63.38 46 64.36C44.75 71.75 39.75 81.61 33.5 89C30.97 93.99 23.21 94.56 22.5 89C21.1 78 16.6 67.5 17.8 55.5Z"/><path fill="#F4CD4C" d="M82.2 55.5Q68.1 63.38 54 64.36C55.25 71.75 60.25 81.61 66.5 89C69.03 93.99 76.79 94.56 77.5 89C78.9 78 83.4 67.5 82.2 55.5Z"/></svg><span>Paušek Dental</span></div>
   <p class="kicker">Priručnik za uređivanje web-stranice</p>
   <h1>Uređivanje sadržaja stranice Paušek Dental</h1>
   <p class="lead">Kratke, praktične upute. Novosti, usluge, tim, tekst o ordinaciji, kontakt i radno vrijeme mijenjate sami, kroz obrasce, bez programiranja. Izmjena je na stranici za oko minutu.</p>
@@ -109,9 +109,9 @@
     <table>
       <tr><th>U izborniku</th><th>Što mijenja na stranici</th></tr>
       <tr><td>Novosti</td><td>Objave na stranici <code>/novosti</code>.</td></tr>
-      <tr><td>Naslovnica (naslov)</td><td>Veliki naslov i tekst ispod njega na vrhu naslovnice.</td></tr>
+      <tr><td>Naslovnica (naslov)</td><td>Veliki naslov i tekst ispod njega na vrhu naslovnice; prekidač za traku s najnovijom novošću.</td></tr>
       <tr><td>Usluge</td><td>Uvodni tekst i četiri obojena bloka usluga s popisom stavki.</td></tr>
-      <tr><td>Tim</td><td>Uvodni tekst i članovi tima: ime, uloga, fotografija.</td></tr>
+      <tr><td>Tim</td><td>Uvodni tekst, prekidač za obojene okvire i članovi tima: ime, uloga, fotografija.</td></tr>
       <tr><td>O ordinaciji</td><td>Tekst o ordinaciji (odlomci, uključujući rečenicu o HZZO-u).</td></tr>
       <tr><td>Kontakt i radno vrijeme</td><td>Naziv, adresa, telefon, e-mail i radno vrijeme, svugdje na stranici odjednom.</td></tr>
       <tr><td>Media</td><td>Sve učitane slike (mape <code>novosti</code> i <code>tim</code>).</td></tr>
@@ -131,13 +131,15 @@
           <li><strong>Kategorija</strong>: po želji, npr. „Obavijest" ili naziv područja („Protetika").</li>
           <li><strong>Kratki sažetak</strong>: jedna do dvije rečenice (najviše 300 znakova); vidi se na popisu novosti.</li>
           <li><strong>Oznaka „Novo"</strong>: uključite ako uz novost na stranici Novosti treba stajati oznaka „Novo".</li>
-          <li><strong>Ikona</strong>: sličica uz novost ako nema slike; odaberite s popisa onu koja odgovara temi.</li>
-          <li><strong>Slika</strong>: po želji; <strong>Upload</strong> za novu ili <strong>Select</strong> za već učitanu.</li>
+          <li><strong>Tema</strong>: <em>standardna</em> za obične novosti; <em>blagdani</em> za čestitke — tada novost dobiva tamnoplavu pozadinu s blagdanskim uzorkom (pahulje od zubi, zvjezdice, kuglice) na naslovnici, na popisu novosti i u zaglavlju.</li>
+          <li><strong>Ikona</strong>: sličica uz novost ako nema slike; odaberite s popisa onu koja odgovara temi. Kod teme <em>blagdani</em> umjesto ikone stoji pahulja.</li>
+          <li><strong>Slika (opcionalno)</strong>: naslovna slika novosti; <strong>Upload</strong> za novu ili <strong>Select</strong> za već učitanu. Prikazuje se na vrhu članka i umjesto ikone na kartici i u traci na naslovnici. Slike unutar teksta dodajete kako je opisano u sljedećem koraku.</li>
           <li><strong>Sadržaj</strong>: obavezno; glavni tekst.</li>
         </ul>
       </li>
       <li>Gore desno kliknite <strong>Create entry</strong>.</li>
     </ol>
+    <p><strong>Najnovija novost na naslovnici.</strong> Novost s najnovijim datumom automatski se prikazuje u traci odmah ispod naslova naslovnice. Traku uključujete i isključujete u <strong>Naslovnica (naslov)</strong> → <strong>Prikaži najnoviju novost ispod naslova</strong>. Novost bez datuma ne dolazi u traku dok postoji ijedna s datumom.</p>
     <figure><img src="slike/nova-novost.jpg" alt="Obrazac za novu novost s poljima Naslov, Datum objave, Kategorija i Kratki sažetak"><figcaption>Obrazac za novu novost. <strong>Cancel</strong> zatvara obrazac bez spremanja.</figcaption></figure>
   </section>
 
@@ -190,7 +192,7 @@
   <section id="tim">
     <span class="step">Korak 8</span>
     <h2>Tim i fotografije</h2>
-    <p>Svaki član tima ima <strong>Ime i prezime, titulu</strong> (obavezno), <strong>Ulogu</strong> i <strong>Fotografiju</strong>. Ime upišite ovim redom: <em>prvo ime i prezime, pa titula iza zareza</em>, npr. „Marija Đurić, dr. med. dent." — titula se na stranici prikazuje manjim slovima ispod imena. Dok fotografije nema, prikazuju se samo ime, titula i uloga; obojeni okvir s fotografijom pojavi se tek kad fotografiju dodate. Redoslijed na stranici jednak je redoslijedu na popisu; retke možete povlačiti.</p>
+    <p>Svaki član tima ima <strong>Ime i prezime, titulu</strong> (obavezno), <strong>Ulogu</strong> i <strong>Fotografiju</strong>. Ime upišite ovim redom: <em>prvo ime i prezime, pa titula iza zareza</em>, npr. „Marija Đurić, dr. med. dent." — titula se na stranici prikazuje manjim slovima ispod imena. Kako se prikazuju članovi bez fotografije, birate prekidačem <strong>Obojeni okviri i bez fotografije</strong> na vrhu obrasca Tim: <em>isključen</em> — dok fotografije nema, prikazuju se samo ime, titula i uloga, a obojeni okvir pojavi se tek kad fotografiju dodate; <em>uključen</em> — svaki član ima obojeni okvir, a dok nema fotografije u okviru stoje inicijali. Redoslijed na stranici jednak je redoslijedu na popisu; retke možete povlačiti.</p>
     <figure><img src="slike/tim.jpg" alt="Obrazac Tim s otvorenim članom: polja Ime i titula, Uloga i Fotografija s gumbima Select i Upload"><figcaption>Fotografija se dodaje gumbom <strong>Upload</strong>.</figcaption></figure>
     <div class="tip"><strong>Fotografija:</strong> uspravna (portret), npr. 1200 × 1500 px, osoba u sredini kadra. Na stranici se gornji dio prikazuje zaobljeno, pa neka iznad glave bude malo prostora.</div>
   </section>
@@ -199,7 +201,7 @@
     <span class="step">Korak 9</span>
     <h2>Naslovnica i O ordinaciji</h2>
     <h3>Naslovnica (naslov)</h3>
-    <p><strong>Glavni naslov</strong> i <strong>tekst ispod naslova</strong> na vrhu naslovnice. Naslov neka bude kratak; na mobitelu se prikazuje velikim slovima u dva do tri retka.</p>
+    <p><strong>Glavni naslov</strong> i <strong>tekst ispod naslova</strong> na vrhu naslovnice. Naslov neka bude kratak; na mobitelu se prikazuje velikim slovima u dva do tri retka. Prekidač <strong>Prikaži najnoviju novost ispod naslova</strong> uključuje ili isključuje traku s najnovijom novošću odmah ispod naslova.</p>
     <h3>O ordinaciji</h3>
     <p><strong>Tekst</strong> o ordinaciji (uz plavi luk sa zubima). U tekstu vrijedi:</p>
     <ul>

@@ -8,8 +8,14 @@ import onama from '../data/o-ordinaciji.json';
 import kontakt from '../data/kontakt.json';
 import { telHref } from '../lib/tel.js';
 import { fmtInline, paras } from '../lib/richtext.js';
+import NovostTraka from '../components/NovostTraka.astro';
+import { sveNovosti } from '../lib/novosti.js';
 
 const tel = telHref(kontakt.telefon);
+// Najnovija novost ispod naslova — uključuje se u CMS-u (Naslovnica → Prikaži najnoviju novost).
+const najnovija = naslovnica.prikaziNovost ? (await sveNovosti())[0] : undefined;
+// Inicijali za okvir bez fotografije, npr. "Marija Đurić, dr. med. dent." -> "MĐ".
+const inicijali = (ime: string) => ime.split(',')[0].trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
 
 // Veliki zub u kutu svake kategorije (vrijednost iz CMS-a -> simbol + detalj).
 const ZUB = {
@@ -38,6 +44,8 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
     <div class="mosaic" id="mosaic" aria-hidden="true"></div>
   </div>
 </section>
+
+{najnovija && <NovostTraka n={najnovija} />}
 
 <section class="sec" id="usluge">
   <div class="wrap">
@@ -77,13 +85,15 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
       <h2 class="serif">Tim</h2>
       <p>{tim.uvod}</p>
     </div>
-    <div class={`team${tim.clanovi.some((c) => c.slika) ? '' : ' bez-foto'}`}>
+    <div class={`team${tim.okviriBezFotografije || tim.clanovi.some((c) => c.slika) ? '' : ' bez-foto'}`}>
       {tim.clanovi.map((c) => {
         // „Ime Prezime, titula" → ime kao naslov, titula manjim slovima ispod
         const [ime, titula] = c.ime.split(/,\s*(.+)/);
         return (
-          <article class={`p rv${c.slika ? '' : ' nofoto'}`}>
-            {c.slika && <div class="ph"><img src={c.slika} alt={c.ime} loading="lazy" /></div>}
+          <article class={`p rv${c.slika || tim.okviriBezFotografije ? '' : ' nofoto'}`}>
+            {c.slika
+              ? <div class="ph"><img src={c.slika} alt={c.ime} loading="lazy" /></div>
+              : tim.okviriBezFotografije && <div class="ph"><b class="ini" aria-hidden="true">{inicijali(c.ime)}</b></div>}
             <h3>{ime}{titula && <small>{titula}</small>}</h3>
             <p>{c.uloga}</p>
           </article>

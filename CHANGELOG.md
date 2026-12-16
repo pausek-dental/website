@@ -7,6 +7,16 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Novi logo; najnovija novost ispod naslova; blagdanska čestitka; karta na mobitelu
+- **Novi logo „Kruna i korijen"**: kruna cobalt (na tamnom krem), korijeni coral i žuti — umjesto crnog zuba. U zaglavlju, footeru i uputama (HTML + PDF). Dodani favicon (SVG + ICO), ikona za iPhone/Android, `site.webmanifest`, slika za dijeljenje na društvenim mrežama (`og-image.png`, 1200×630) te logo i slika u schema.org podacima.
+- **Najnovija novost odmah ispod naslova naslovnice**: plava traka s medaljonom, naslovom, sažetkom i strelicom. U CMS-u: Naslovnica → „Prikaži najnoviju novost ispod naslova" (uključeno).
+- **Tema novosti „blagdani"** (CMS polje „Tema"): tamnoplava podloga s blagdanskim uzorkom — pahulje složene od sjekutića, zvjezdice i kuglice-kutnjaci (lagano se vrte, trepere i njišu; bez animacije ako je korisnik to isključio). Vrijedi za traku na naslovnici, karticu u Novostima i zaglavlje članka.
+- **Nova novost: blagdanska čestitka** „Mirne i vesele blagdane" (16. 12. 2026.).
+- **Tim — prekidač u CMS-u** „Obojeni okviri i bez fotografije": uključen = svaki član ima obojeni okvir (bez fotografije s inicijalima); isključen (zadano) = okvir se pojavi tek s fotografijom.
+- Novosti: naslovna slika (`Slika`) prikazuje se i umjesto ikone na kartici i u traci; slike u tekstu kao i dosad.
+- **Karta**: MIOC je sada kalkulator s π i natpis „XV. gimnazija" (umjesto ploče); na mobitelu se vide obje ilustracije (dodana žirafa s natpisom „ZOO →" unutar vidljivog dijela); na mobitelu maknut gumb „Upute do ordinacije" (cijela karta i dalje vodi na upute).
+- Upute za uređivanje (HTML + PDF) i tehnička dokumentacija dopunjene.
+
 ## 2026-12-16 — Nova karta; tekst Tima; usluge kompaktnije
 - **Nova karta** okolice (odzumirano, ≈ 2,4 km): prirodni natpisi uz ceste (Petrova ulica, Jordanovac, Bukovačka cesta, Klovićeva, Maksimirska cesta), Božidarevićeva istaknuta, Park Maksimir s jezerima. Ilustracije: žirafa u Maksimiru (zoološki vrt) i ploča s π / ∫ / x² uz MIOC (XV. gimnazija). Generira se skriptom `scripts/karta/generiraj.py` (upute u `scripts/karta/README.md`). Na mobitelu je natpis ordinacije iznad pina.
 - Tim — uvodni tekst: „Svakom pacijentu pristupamo individualno, uvažavajući njegove potrebe, želje i osobnosti."

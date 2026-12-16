@@ -48,15 +48,17 @@ Pregled bez poslužitelja: `BASE_PATH="<apsolutna putanja do dist>" npm run buil
 
 | Putanja | Sadržaj |
 |---|---|
-| `src/layouts/Base.astro` | Zajednički okvir: `<head>` (CSP, Open Graph, schema.org `Dentist` s radnim vremenom), zaglavlje, mobilni izbornik, podnožje |
+| `src/layouts/Base.astro` | Zajednički okvir: `<head>` (CSP, Open Graph s `og:image`, ikone i manifest, schema.org `Dentist` s radnim vremenom, `logo` i `image`), zaglavlje, mobilni izbornik, podnožje. Apsolutni URL-ovi (`og:image`, schema) = `SITE_URL` + `BASE_PATH` |
 | `src/pages/` | `index`, `novosti/index`, `novosti/[slug]`, `404`, `admin` (preusmjeravanje u CMS), `sitemap.xml.js` |
-| `src/components/Sprite.astro` | SVG simboli: zubi (`t-*`) i ikone usluga (`i-*`, dvobojne preko CSS varijabli `--ib`/`--id`). Ključevi ikona = vrijednosti u CMS-u |
+| `src/components/Sprite.astro` | SVG simboli: logo (`logo`, boje preko `--logo-crown` / `--logo-root1` / `--logo-root2`; na tamnoj podlozi `--logo-crown: var(--paper)`), zubi (`t-*`), ikone usluga (`i-*`, dvobojne preko `--ib`/`--id`; ključevi = vrijednosti u CMS-u) i blagdanski ukrasi (`x-pahulja`, `x-zvijezda`, `x-kuglica`) |
+| `src/components/NovostTraka.astro` | Traka s najnovijom novošću ispod naslova naslovnice (uključuje se poljem `prikaziNovost` u `naslovnica.json`) |
+| `src/components/Ukras.astro` | Blagdanski pozadinski uzorak (fiksne pozicije, CSS animacije, isključene uz `prefers-reduced-motion`). Rasporedi: `blok` (kartica), `traka` (naslovnica; na mobitelu se prikazuje `blok`), `gusto` (zaglavlje članka) |
 | `src/components/Footer.astro` | Zajednički footer (naziv, adresa, telefon, e-mail, ©) — uključen u `Base.astro`, dakle isti na svim stranicama; podaci iz `src/data/kontakt.json` |
-| `src/components/karta.svg` | Karta okolice ordinacije (≈ 2,4 km), generirana skriptom `scripts/karta/generiraj.py` iz OpenStreetMap podataka; natpisi ulica uz ceste, ilustracije (žirafa u Maksimiru, MIOC). Upute za regeneriranje: `scripts/karta/README.md`. Uvozi se kao `?raw` |
+| `src/components/karta.svg` | Karta okolice ordinacije (≈ 2,4 km), generirana skriptom `scripts/karta/generiraj.py` iz OpenStreetMap podataka; natpisi ulica uz ceste, ilustracije (žirafa u Maksimiru — na mobitelu druga žirafa s natpisom „ZOO →" unutar vidljivog pojasa; kalkulator s π uz XV. gimnaziju). Upute za regeneriranje: `scripts/karta/README.md`. Uvozi se kao `?raw` |
 | `src/content/novosti/*.mdoc` | Novosti (Markdoc); shema u `src/content.config.ts` |
 | `src/data/*.json` | Podaci iz CMS-a: `naslovnica`, `usluge`, `tim`, `o-ordinaciji`, `kontakt` |
 | `src/lib/` | `novosti.js` (redoslijed), `date.ts`, `tel.js`, `richtext.js` (samo `**podebljano**` i odlomci; sigurne poveznice) |
-| `public/` | Poslužuje se nepromijenjeno: `style.css`, `site.js` (mozaik zubi, grafikon zubi, današnji dan u radnom vremenu, izbornik, animacije), `frame-guard.js`, `fonts/`, `images/`, `robots.txt`, `.well-known/security.txt`, `_headers` |
+| `public/` | Poslužuje se nepromijenjeno: `style.css`, `site.js` (mozaik zubi, grafikon zubi, današnji dan u radnom vremenu, izbornik, animacije), `frame-guard.js`, `fonts/`, `images/`, `robots.txt`, `.well-known/security.txt`, `_headers`; logo i ikone: `logo.svg`, `logo-reversed.svg`, `favicon.svg` (zasebno crtan za 16 px), `favicon.ico` (16/32/48), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` (i maskable), `site.webmanifest`, `og-image.png` (1200×630) |
 | `.pages.yml` | Definicija CMS-a: koje zbirke i polja urednik vidi |
 | `.github/` | `workflows/deploy-pages.yml`, `monitor.yml`, `mirror.yml`; `dependabot.yml` |
 | `upute/` | Dokumentacija; nije dio objavljene stranice |
@@ -65,10 +67,10 @@ Pregled bez poslužitelja: `BASE_PATH="<apsolutna putanja do dist>" npm run buil
 
 | U CMS-u | Datoteka | Koristi se na |
 |---|---|---|
-| Novosti | `src/content/novosti/*.mdoc` (`title`, `date`, `kategorija`, `summary`, `istaknuto`, `ikona`, `coverImage`) | `/novosti` (`istaknuto` = oznaka „Novo" na kartici) |
-| Naslovnica (naslov) | `src/data/naslovnica.json` | vrh naslovnice |
+| Novosti | `src/content/novosti/*.mdoc` (`title`, `date`, `kategorija`, `summary`, `istaknuto`, `tema` = `standardna`/`blagdani`, `ikona`, `coverImage`) | `/novosti` (`istaknuto` = oznaka „Novo" na kartici; `tema: blagdani` = tamnoplava podloga + `Ukras`), najnovija i u traci na naslovnici |
+| Naslovnica (naslov) | `src/data/naslovnica.json` (`naslov`, `podnaslov`, `prikaziNovost`) | vrh naslovnice; `prikaziNovost` = traka s najnovijom novošću |
 | Usluge | `src/data/usluge.json` (`kategorije[].stavke[]` s `ikona` i `novo`) | naslovnica, `#usluge` |
-| Tim | `src/data/tim.json` | naslovnica, `#tim` |
+| Tim | `src/data/tim.json` (`uvod`, `okviriBezFotografije`, `clanovi[]`) | naslovnica, `#tim`; `okviriBezFotografije: true` = obojeni okvir s inicijalima i bez fotografije |
 | O ordinaciji | `src/data/o-ordinaciji.json` | naslovnica, `#o-ordinaciji` |
 | Kontakt i radno vrijeme | `src/data/kontakt.json` | zaglavlje, izbornik, `#kontakt`, podnožje, schema.org |
 

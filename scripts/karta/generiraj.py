@@ -234,8 +234,10 @@ def find_center(filt):
 zoo = find_center(lambda t: t.get('tourism') == 'zoo') or P(45.8220, 16.0219)
 mioc = find_center(lambda t: t.get('amenity') == 'school' and t.get('name', '').startswith('XV. gimnazija')) or P(45.8196, 16.0071)
 GX, GY = min(zoo[0], W - 80), max(min(zoo[1] - 115, H - 140), 40)   # žirafa stoji u parku, iznad Maksimirske
-MX, MY = mioc[0] - 40, mioc[1] + 6
-ILL_BOXES += [(GX - 55, GY - 20, GX + 60, GY + 130), (MX - 46, MY - 40, MX + 50, MY + 40)]
+MX, MY = mioc[0] - 44, mioc[1] + 2
+GMX, GMY = 952, 300   # druga žirafa samo za mobitel: desni rub vidljivog pojasa, „putokaz" prema Maksimiru
+ILL_BOXES += [(GX - 55, GY - 20, GX + 60, GY + 130), (MX - 50, MY - 52, MX + 50, MY + 66),
+              (GMX - 55, GMY - 45, GMX + 60, GMY + 150)]
 
 LABELS = [  # naziv u OSM-u, prikaz, veličina, preferirano mjesto
     ('Petrova ulica', 'Petrova ulica', 15, (520, 300)),
@@ -263,7 +265,8 @@ for i, (osm, show, fs, pref) in enumerate(LABELS):
 # natpis parka (vodoravno, kurziv) i zoo
 park_lbl = f'<text class="lpark" x="{zoo[0] - 230:.0f}" y="{zoo[1] - 70:.0f}" text-anchor="middle">Park Maksimir</text>' if GX < W - 40 else ''
 
-giraffe = f'''<g class="m-ill" transform="translate({GX:.0f} {GY:.0f})">
+def zirafa(x, y, cls, extra=''):
+    return f'''<g class="m-ill {cls}" transform="translate({x:.0f} {y:.0f})">
   <title>Zoološki vrt u Maksimiru</title>
   <ellipse cx="0" cy="118" rx="44" ry="6" fill="#161D33" opacity=".12"/>
   <path d="M-30 70 L-30 116 M-18 72 L-16 116 M14 72 L12 116 M26 70 L28 116" stroke="#E2B43A" stroke-width="6" stroke-linecap="round"/>
@@ -278,18 +281,28 @@ giraffe = f'''<g class="m-ill" transform="translate({GX:.0f} {GY:.0f})">
   <path d="M44 -14 Q48 -12 51 -15" stroke="#161D33" stroke-width="1.6" fill="none" stroke-linecap="round"/>
   <path d="M14 -20 Q8 -22 6 -16" stroke="#F4CD4C" stroke-width="5" stroke-linecap="round" fill="none"/>
   <g fill="#EE7A58"><circle cx="-18" cy="56" r="6"/><circle cx="-2" cy="64" r="5"/><circle cx="12" cy="55" r="5.5"/><circle cx="-24" cy="68" r="3.5"/>
-  <circle cx="22" cy="22" r="3.6"/><circle cx="27" cy="6" r="3"/><circle cx="19" cy="38" r="3.4"/></g>
+  <circle cx="22" cy="22" r="3.6"/><circle cx="27" cy="6" r="3"/><circle cx="19" cy="38" r="3.4"/></g>{extra}
 </g>'''
+giraffe = zirafa(GX, GY, 'ill-d') + zirafa(GMX, GMY, 'ill-m',
+    '<text x="0" y="140" text-anchor="middle" class="lmioc">ZOO →</text>')
 
 mathg = f'''<g class="m-ill" transform="translate({MX:.0f} {MY:.0f})">
-  <title>MIOC — XV. gimnazija</title>
-  <rect x="-40" y="-30" width="80" height="54" rx="7" fill="#161D33"/>
-  <rect x="-40" y="-30" width="80" height="54" rx="7" fill="none" stroke="#FFFDF8" stroke-opacity=".9" stroke-width="2.5"/>
-  <path d="M-24 -14 H4 M-17 -14 V10 M-4 -14 V7 Q-4 11 1 10" stroke="#F4CD4C" stroke-width="4" stroke-linecap="round" fill="none"/>
-  <text x="21" y="-4" text-anchor="middle" class="lmath">∫</text>
-  <text x="22" y="16" text-anchor="middle" class="lmath s">x²</text>
-  <path d="M-10 24 L-14 36 M10 24 L14 36" stroke="#161D33" stroke-width="3" stroke-linecap="round"/>
-  <text x="0" y="52" text-anchor="middle" class="lmioc">MIOC</text>
+  <title>XV. gimnazija (MIOC)</title>
+  <ellipse cx="0" cy="52" rx="32" ry="5" fill="#161D33" opacity=".12"/>
+  <g transform="rotate(-8)">
+    <path d="M-14 44 L-16 54 M14 44 L16 54" stroke="#161D33" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-31 -6 Q-44 -14 -42 -28 M31 -6 Q44 2 44 -10" stroke="#2347B0" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <circle cx="-42" cy="-30" r="4.5" fill="#2347B0"/><circle cx="44" cy="-12" r="4.5" fill="#2347B0"/>
+    <rect x="-30" y="-46" width="60" height="92" rx="10" fill="#2347B0"/>
+    <rect x="-22" y="-38" width="44" height="28" rx="4" fill="#92D2B5"/>
+    <text x="0" y="-15" text-anchor="middle" class="lpi">π</text>
+    <circle cx="-14" cy="-31" r="1.8" fill="#161D33"/><circle cx="14" cy="-31" r="1.8" fill="#161D33"/>
+    <g fill="#FFFDF8"><rect x="-21" y="-3" width="11" height="9" rx="2"/><rect x="-5.5" y="-3" width="11" height="9" rx="2"/><rect x="10" y="-3" width="11" height="9" rx="2"/>
+    <rect x="-21" y="10" width="11" height="9" rx="2"/><rect x="-5.5" y="10" width="11" height="9" rx="2"/><rect x="10" y="10" width="11" height="9" rx="2"/>
+    <rect x="-21" y="23" width="11" height="9" rx="2"/><rect x="-5.5" y="23" width="11" height="9" rx="2"/></g>
+    <rect x="10" y="23" width="11" height="9" rx="2" fill="#EE7A58"/>
+  </g>
+  <text x="0" y="72" text-anchor="middle" class="lmioc">XV. gimnazija</text>
 </g>'''
 
 svg = f'''<svg class="mapsvg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
