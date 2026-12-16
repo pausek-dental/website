@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Usluge: pojavljivanje vezano uz scroll (bez skripte)
+- Na iPhoneu su se blokovi usluga (osim Protetike) pojavljivali naglo: dok stranica nakon zamaha klizi, iOS kasni s javljanjem skripti da je blok ušao na ekran, pa je blok bio proziran i onda iskočio. Sada je pojavljivanje CSS animacija vezana uz položaj scrolla (`animation-timeline: view()`, Safari iOS 26+ i Chrome): blok se pretapa i podiže točno koliko je ušao na ekran, bez čekanja na skriptu. Stariji preglednici koriste dosadašnji način.
+
 ## 2026-12-16 — Bez rastavljanja riječi u naslovima
 - Naslovi i podnaslovi više ne rastavljaju riječi crticom (npr. „go-dine"): cijela riječ uvijek ide u novi red. Samo riječ koja je sama šira od cijelog reda (npr. dugi link) prelomi se da ne izađe iz okvira. Vrijedi za sve naslove na stranici.
 
