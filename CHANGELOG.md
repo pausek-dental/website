@@ -7,6 +7,10 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Članak kao premium novinski tekst („dugo čitanje")
+- Zaglavlje članka više nije obojeni blok s tekstom uz rub: sve je centrirano na krem podlozi — amblem (blagdanske pločice / ikona usluge), rubrika, velik naslov, kurzivni uvod, potpis između linija („Ordinacija Paušek Dental · 16. prosinca 2026. · 1 min čitanja").
+- Tekst u užem stupcu, veći i prozračniji; **inicijal preko 4 retka** i prvi redak verzalom; citat velik i centriran s koraljnim navodnikom; „---" u tekstu postaje ukrasni razdjelnik u bojama logotipa.
+
 ## 2026-12-16 — Novosti kao članak iz časopisa; blagdanske pločice umjesto pahulja
 - **Izgled objavljene novosti** po uzoru na tipografiju tjednika The Economist (njihovi fontovi nisu slobodni pa je uzet najbliži slobodni): tekst u fontu **Source Serif 4** (SIL OFL, lokalno, s hrvatskim znakovima), naslov ostaje Playfair. Rubrika (kategorija), velik naslov, sažetak kao kurzivni podnaslov, datum riječima („16. prosinca 2026."), **veliko početno slovo** (inicijal), istaknuti citat, uredni podnaslovi, popisi, slike s potpisom i kvadratić na kraju teksta. Isti serif i u sažecima na karticama i u traci.
 - **Blagdanski izgled preuređen** (stari tamnoplavi gradijent s pahuljama izbačen): sada koraljna podloga i četiri pločice u istom stilu kao zubi u zaglavlju naslovnice — jelka, kutnjak s Djedovom kapom, poklon i zvijezda. Vrijedi za traku na naslovnici (na računalu tekst + pločice 2×2, na mobitelu pločice u redu iznad teksta), karticu u Novostima i zaglavlje članka.
