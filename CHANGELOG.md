@@ -7,6 +7,13 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Druga, potpuna provjera usklađenosti (primarni izvori)
+- **Ispravljeno:** adresa AZOP-a (Ulica Metela Ožegovića 16 — prema službenoj stranici azop.hr; dodan i telefon) i naziv zakona u Impressumu (Zakon o dentalnoj medicini).
+- Pravila privatnosti: navedeni točni mehanizmi prijenosa podataka koje GitHub koristi (standardne ugovorne klauzule EK i Okvir za privatnost podataka EU–SAD).
+- Impressum dopunjen: rješenje Ministarstva zdravstva (čl. 50. Zakona o zdravstvenoj zaštiti), nadzor (zdravstvena inspekcija Ministarstva zdravstva, stručni nadzor Komore), Zakon o zdravstvenoj zaštiti među pravilima struke, atribucija karte (OpenStreetMap, licenca ODbL).
+- Karta: oznaka „© OpenStreetMap“ sada je zasebna poveznica na stranicu s licencom (prije je bila unutar poveznice na Google Karte i skrivena na mobitelu).
+- Provjereno i bez potrebe za izmjenom: zakon o pristupačnosti (ne primjenjuje se), kolačići, oglašavanje. Tablica s izvorima u tehničkoj dokumentaciji.
+
 ## 2026-12-16 — Karta: XV. gimnazija na stvarnom mjestu
 - Ilustracija kalkulatora s natpisom „XV. gimnazija" na karti stajala je oko 80 m zapadno od škole (na ulici Jordanovac); sada stoji na samoj školi (Jordanovac 8, prema OpenStreetMapu). Pin, natpisi ulica i žirafa su nepromijenjeni.
 

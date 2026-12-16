@@ -274,7 +274,7 @@
 
 
   /* karta (vlastita, iz OSM podataka) */
-  .mapsec{background:var(--cream-2)}
+  .mapsec{position:relative;background:var(--cream-2)}
   .map{position:relative;display:block;height:clamp(360px,40vw,580px);overflow:hidden;border-top:1px solid var(--line)}
   .mapsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
   .m-bg{fill:var(--cream-2)}
@@ -306,7 +306,8 @@
   .map .pin{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 6px rgba(35,71,176,.22),0 0 0 14px rgba(35,71,176,.10)}
   .map .lbl{position:absolute;left:50%;top:50%;transform:translate(26px,-50%);background:var(--ink);color:var(--cream);padding:12px 16px;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.15;white-space:nowrap}
   .map .lbl small{display:block;font-family:var(--sans);font-weight:400;color:#B8B6AE;font-size:13px;margin-top:3px}
-  .map .osm{position:absolute;left:8px;bottom:6px;font-size:11px;color:var(--ink-2);opacity:.75}
+  .mapsec .osm{position:absolute;left:8px;bottom:6px;z-index:2;font-size:11px;color:var(--ink-2);opacity:.75;text-decoration:none}
+  .mapsec .osm:hover{opacity:1;text-decoration:underline}
   .map .go{position:absolute;right:var(--pad);bottom:24px;background:var(--cobalt);color:#fff;font-weight:600;font-size:14px;padding:13px 20px;border-radius:4px;transition:background .2s,transform .25s var(--ease)}
   .map:hover .go{background:var(--cobalt-deep);transform:translateY(-2px)}
 
@@ -320,7 +321,7 @@
     .map{height:420px}
     .map .lbl{transform:translate(-50%,calc(-100% - 22px));text-align:center}
     .map .go{left:var(--pad);right:var(--pad);bottom:18px;text-align:center}
-    .map .osm{top:6px;bottom:auto}
+    .mapsec .osm{top:6px;bottom:auto}
       .s li{grid-template-columns:36px 1fr;gap:12px}
     .s li svg.ic{width:36px;height:36px}
     .page-h h1{font-size:60px}
@@ -484,7 +485,7 @@
   .p:nth-child(5n) .ph .ini{color:var(--paper)}
 
   /* karta: na mobitelu bez gumba „Upute do ordinacije" */
-  @media (max-width:600px){.map .go,.map .osm{display:none}.m-ill.ill-m{display:inline}.m-ill.ill-d{display:none}}
+  @media (max-width:600px){.map .go{display:none}.m-ill.ill-m{display:inline}.m-ill.ill-d{display:none}}
 
   /* =====================================================================
      ČLANAK NOVOSTI — urednička („magazinska") tipografija

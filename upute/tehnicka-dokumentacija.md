@@ -171,9 +171,22 @@ Tekst na `/privatnost/` (16. 12. 2026.) opisuje stanje provjereno u kodu i izgra
 | GitHub bilježi IP adrese | GitHub Pages dokumentacija („What is GitHub Pages?“ → „Data collection“: IP adresa se bilježi i pohranjuje radi sigurnosti, bez obzira na prijavu); rok čuvanja i uloga GitHuba tamo nisu navedeni |
 | Pružatelj e-pošte (bez imena) | MX `pausekdental.hr` → stari hosting (vidi §2); ime se ne navodi jer se hosting mijenja |
 | Google Karte samo na klik | Poveznica `google.com/maps/dir/…`, ništa se ne učitava unaprijed |
-| Nadzorno tijelo | AZOP, Selska cesta 136, Zagreb, azop@azop.hr (azop.hr) |
+| Nadzorno tijelo | AZOP, Ulica Metela Ožegovića 16, 10000 Zagreb, 01 4609 000, azop@azop.hr — prema azop.hr/kontakt (provjereno 16. 12. 2026.; stari podatak „Selska cesta 136“ više ne vrijedi) |
+| Prijenos izvan EU-a (GitHub) | GitHub General Privacy Statement (na snazi od 27. 4. 2026.): standardne ugovorne klauzule EK i EU-U.S. Data Privacy Framework |
 
 Pri prelasku na Cloudflare Pages: zamijeniti odlomak „Posjet stranici i poslužitelj“ (Cloudflare, Inc. kao izvršitelj obrade; zapisi o posjetima). Ako se doda Cloudflare Web Analytics, obrazac, naručivanje ili ugrađeni sadržaj — dopuniti tekst.
 
-**Provjera usklađenosti 16. 12. 2026.:** GDPR čl. 12. i 13. pokriveni (identitet, svrhe, osnove, legitimni interes, primatelji, prijenos izvan EU-a, kriteriji čuvanja, prava, rok i produljenje, pritužba, posljedice nedavanja podataka, bez automatiziranog odlučivanja). Službenik za zaštitu podataka nije naveden: obrada podataka pacijenata jednog liječnika nije „velikog opsega“ (GDPR uvodna izjava 91), pa nije obvezan — ordinacija potvrđuje. ZEK čl. 100. (kolačići): ne primjenjuje se jer nema kolačića ni pohrane. ZET čl. 6.: `/impressum/` — **nedostaju** broj upisa u registar / broj rješenja Ministarstva zdravstva i (ako je obveznik PDV-a) porezni broj; dodaje ih ordinacija. Oglašavanje (Kodeks dentalne etike NN 67/2019 čl. 45–47; Pravilnik HKDM o načinu oglašavanja 2019 čl. 8–10): web ne treba dopusnicu Komore; sadržaj bez cijena, jamstava, zahvala pacijenata, fotografija pacijenata i neodobrenih titula. Tema „Popust“: uvjeti popusta moraju biti jasno navedeni u tekstu (ZET čl. 7).
+**Provjera usklađenosti 16. 12. 2026. (druga, potpuna provjera iz primarnih izvora):**
 
+| Propis | Stanje | Izvor |
+|---|---|---|
+| GDPR čl. 12. i 13. | Svi obvezni elementi u `/privatnost/` (identitet i kontakt, svrhe i osnove, legitimni interes, primatelji, prijenos izvan EU-a s mehanizmom, kriteriji čuvanja, prava, rokovi, pritužba, posljedice nedavanja podataka, automatizirano odlučivanje) | Uredba (EU) 2016/679 |
+| GDPR čl. 37. (službenik za zaštitu podataka) | Ne navodi se. WP243 (prilog) navodi obradu podataka pacijenata „pojedinog liječnika“ kao primjer obrade koja **nije** velikog opsega; ordinacija ima tri doktorice, što je siva zona → ordinacija treba sama procijeniti i zapisati procjenu (preporuka WP243) | WP243 rev.01; GDPR uvodna izjava 91 |
+| ZEK čl. 100. (kolačići) | Ne primjenjuje se — nema kolačića ni pohrane (provjereno na živoj stranici: nema `Set-Cookie`) | NN 76/22 |
+| ZET čl. 6. (impressum) | `/impressum/`: naziv, sjedište, kontakt s e-poštom, komora, profesionalni naziv, pravila struke, nadzorna tijela. **Nedostaje:** broj upisa u registar (rješenje Ministarstva zdravstva) i porezni broj ako je obveznik PDV-a — dodaje ordinacija | NN 173/03 … 67/25 |
+| ZET čl. 7. (popusti) | Uz temu „Popust“ uvjeti moraju biti jasno navedeni u tekstu (u uputama) | isto |
+| Zakon o zdravstvenoj zaštiti | čl. 50. rješenje Ministarstva; čl. 53. naziv s imenom, adresom, djelatnošću i radnim vremenom (sve na stranici); čl. 68. reklamiranje protivno aktu Komore = razlog za oduzimanje odobrenja | NN 100/18 … 102/25 |
+| Zakon o dentalnoj medicini | čl. 20. oglašavanje propisuje Komora; čl. 37. obvezno članstvo u HKDM; čl. 57. i 64. stručni nadzor Komore, zdravstvena inspekcija Ministarstva; čl. 35. cjenik se ističe u ordinaciji (nije obveza na webu) | NN 121/03, 117/08, 120/09, 46/21 |
+| Kodeks dentalne etike (NN 67/2019) čl. 45.–47.; Pravilnik HKDM o oglašavanju (2019) čl. 8.–10. | Web ne treba dopusnicu Komore; sadržaj bez cijena, jamstava, zahvala i fotografija pacijenata, samo odobreni naziv „dr. med. dent.“ | NN 67/2019; hkdm.hr |
+| Zakon o zahtjevima za pristupačnost proizvoda i usluga (NN 89/25, 114/26) | Ne primjenjuje se: informativna stranica nije „usluga e-trgovine“ (čl. 5. t. 25.), dentalne usluge nisu na popisu (čl. 3.), a mikro subjekti koji pružaju usluge izuzeti su (čl. 4. st. 2.). **Ako se uvede online naručivanje s ugovorom na daljinu — ponovno procijeniti** | NN 89/25, 114/26 |
+| OpenStreetMap (ODbL) | Poveznica „© OpenStreetMap“ uz kartu vodi na openstreetmap.org/copyright (izvan poveznice na Google Karte); puna atribucija s licencom u `/impressum/` | OSMF Attribution Guidelines (2021) |
