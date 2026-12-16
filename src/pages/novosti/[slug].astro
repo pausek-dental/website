@@ -28,7 +28,7 @@ const prviTekst = golo(prviOdlomak);
 // Sažetak se prikazuje kao podnaslov (standfirst) samo ako ne ponavlja prvi odlomak doslovno.
 const norm = (s: string) => golo(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const standfirst = n.data.summary && !norm(prviTekst).startsWith(norm(n.data.summary)) ? n.data.summary : '';
-// Kratak prvi odlomak dobiva inicijal od dva retka (inače tri), da ne „visi" ispod teksta.
+// Kratak prvi odlomak dobiva inicijal od dva retka (inače četiri), da ne „visi" ispod teksta.
 const inicijal = (prviTekst.length < 170 ? 'ini-2' : 'ini-3')
   + (/^[„“”"'‘’«»([–—-]/.test(prviTekst) ? ' ini-navod' : '');
 ---
@@ -52,7 +52,7 @@ const inicijal = (prviTekst.length < 170 ? 'ini-2' : 'ini-3')
   <div class="wrap art-body">
     <div class="art-col">
       {n.data.coverImage && <img class="cover" src={n.data.coverImage} alt="" />}
-      <div class={`prose clanak ${inicijal}`}><Content /></div>
+      <div class={`prose clanak ${inicijal}${blagdani ? ' blagdani' : ''}`}><Content /></div>
     </div>
   </div>
 </article>

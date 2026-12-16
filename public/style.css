@@ -12,7 +12,9 @@
     --cream:#F4EFE4; --cream-2:#EAE3D3; --paper:#FFFDF8;
     --cobalt:#2347B0; --cobalt-deep:#18337F;
     --coral:#EE7A58; --butter:#F4CD4C; --mint:#92D2B5; --blush:#F2B8A6;
-    --ink:#161D33; --ink-2:#454B5E; --muted:#787C88; --line:#D9D1BF;
+    --ink:#161D33;
+    /* blagdanska paleta (tema „blagdani"): crvena, zelena, snijeg, medenjak, zlatna */
+    --b-crvena:#B3262C; --b-zelena:#2C7A4B; --b-jela:#123F2B; --b-medenjak:#B5753F; --b-zlatna:#F2C14E; --ink-2:#454B5E; --muted:#787C88; --line:#D9D1BF;
     --serif:Playfair,Georgia,serif; --sans:Schibsted,system-ui,sans-serif;
     --pad:clamp(20px,4.5vw,64px); --ease:cubic-bezier(.2,.75,.15,1);
   }
@@ -418,9 +420,14 @@
   @media (prefers-reduced-motion:reduce){.bp-t svg{animation:none!important;transition:none}}
 
   /* blagdanska kartica u Novostima i zaglavlje članka: koraljna podloga (kao traka na naslovnici) + pločice */
-  .card.blagdani .card-in,.card.blagdani:nth-child(n) .card-in{background:var(--coral)}
+  .card.blagdani .card-in,.card.blagdani:nth-child(n) .card-in{background:var(--b-crvena);color:var(--paper)}
+  .card.blagdani .card-sum{color:rgba(255,253,248,.86)}
+  .card.blagdani .tag{background:var(--paper);color:var(--b-crvena)}
   .card.blagdani .card-art{transform:none!important}
-  .art-h.blagdani{background:var(--coral)}
+  .art-h.blagdani{background:var(--b-crvena);color:var(--paper)}
+  .art-h.blagdani .art-sazetak{color:rgba(255,253,248,.88)}
+  .art-h.blagdani .art-datum{color:var(--paper);border-top-color:rgba(255,253,248,.4)}
+  .art-h.blagdani .crumb a:hover{color:var(--b-zlatna)}
 
   /* tim: obojeni okvir bez fotografije (prekidač u CMS-u) — inicijali u okviru */
   .p .ph .ini{align-self:center;font-family:var(--serif);font-weight:700;font-size:clamp(44px,5vw,72px);letter-spacing:.02em;color:rgba(22,29,51,.78)}
@@ -476,11 +483,11 @@
   .clanak a:hover{color:var(--cobalt-deep);text-decoration-color:currentColor}
 
   /* inicijal: prvo slovo prvog odlomka (s eventualnim navodnikom „ ispred) */
-  :where(.clanak,.clanak > article) > p:first-of-type:not(:has(img))::first-letter{float:left;font-family:var(--serif);font-weight:700;font-style:normal;color:var(--cobalt);font-size:5.5em;line-height:.8;margin:.05em .2em 0 -.02em;padding:0}
+  :where(.clanak,.clanak > article) > p:first-of-type:not(:has(img))::first-letter{float:left;font-family:var(--serif);font-weight:700;font-style:normal;color:var(--cobalt);font-size:7.3em;line-height:.8;margin:.05em .18em 0 -.02em;padding:0}
   :where(.clanak.ini-2,.clanak.ini-2 > article) > p:first-of-type:not(:has(img))::first-letter{font-size:3.25em;margin-top:.1em}
   @supports (initial-letter:3) or (-webkit-initial-letter:3){
     :where(.clanak,.clanak > article) > p:first-of-type:not(:has(img))::first-letter,
-    :where(.clanak.ini-2,.clanak.ini-2 > article) > p:first-of-type:not(:has(img))::first-letter{float:none;font-size:1em;line-height:inherit;margin:0 .26em 0 0;-webkit-initial-letter:3;initial-letter:3}
+    :where(.clanak.ini-2,.clanak.ini-2 > article) > p:first-of-type:not(:has(img))::first-letter{float:none;font-size:1em;line-height:inherit;margin:0 .26em 0 0;-webkit-initial-letter:4;initial-letter:4}
     :where(.clanak.ini-2,.clanak.ini-2 > article) > p:first-of-type:not(:has(img))::first-letter{-webkit-initial-letter:2;initial-letter:2}
     /* početni navodnik „ visi ispod osnovne linije i Chrome bi zbog njega uvukao i četvrti redak */
     :where(.clanak.ini-navod,.clanak.ini-navod > article) > p:first-of-type:not(:has(img))::first-letter{margin-bottom:-.5em}
@@ -503,7 +510,12 @@
   .clanak li > p{margin:0}
 
   /* citat kao „pull quote" */
-  .clanak blockquote{margin:1.3em 0 1.4em;padding:.7em 0 .75em;border-top:2px solid var(--ink);border-bottom:1px solid rgba(22,29,51,.25);font-style:italic;font-size:clamp(22px,1.9vw,26px);line-height:1.34;color:var(--cobalt-deep);text-wrap:balance}
+  /* citat: žuta pločica koja izlazi iz stupca, s plavom pločicom-navodnikom u kutu (jezik mozaika zubi) */
+  .clanak blockquote{position:relative;margin:1.5em -3.2rem 1.6em;padding:1.15em 1.5em 1.25em calc(3.6rem + 1.3em);background:var(--butter);color:var(--ink);font-family:var(--serif);font-weight:700;font-style:normal;font-size:clamp(27px,2.6vw,36px);line-height:1.16;letter-spacing:-.015em;text-wrap:balance}
+  .clanak blockquote::before{content:"";position:absolute;left:0;top:0;width:3.6rem;height:3.6rem;background:var(--cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cg fill='%23FFFDF8'%3E%3Cpath d='M18 21a8 8 0 1 1-16 0c0-9 5-15 13-18l1.6 2.6C11 8 9 11.5 9 13.3c.3-.1.7-.1 1-.1a8 8 0 0 1 8 7.8z'/%3E%3Cpath transform='translate(20 0)' d='M18 21a8 8 0 1 1-16 0c0-9 5-15 13-18l1.6 2.6C11 8 9 11.5 9 13.3c.3-.1.7-.1 1-.1a8 8 0 0 1 8 7.8z'/%3E%3C/g%3E%3C/svg%3E") center/56% auto no-repeat}
+  /* tema „blagdani": crveni inicijal, zelena pločica navodnika */
+  :where(.clanak.blagdani,.clanak.blagdani > article) > p:first-of-type:not(:has(img))::first-letter{color:var(--b-crvena)}
+  .clanak.blagdani blockquote::before{background-color:var(--b-jela)}
   .clanak blockquote p{margin:0 0 .4em}
   .clanak blockquote p:last-child{margin:0}
   .clanak blockquote p::after{content:none!important}
@@ -534,8 +546,11 @@
     .art-h h1{font-size:clamp(36px,9.6vw,46px);line-height:1.04}
     .art-sazetak{font-size:19px;line-height:1.42}
     .clanak{font-size:18px;line-height:1.58}
-    .clanak blockquote{font-size:21px}
+    .clanak blockquote{font-size:22px;margin:1.4em 0 1.5em;padding:1em 1.1em 1.1em calc(2.8rem + 1em)}
+    .clanak blockquote::before{width:2.8rem;height:2.8rem}
     .art-ic{width:56px;top:24px}
     .art-h.blagdani .art-ic{width:136px;top:21px}
   }
   @media (prefers-reduced-motion:reduce){.clanak a{transition:none}}
+
+  @media (max-width:900px){.clanak blockquote{margin-left:0;margin-right:0}}

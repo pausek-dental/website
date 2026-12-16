@@ -49,7 +49,7 @@ content:
         label: Tema
         type: select
         default: standardna
-        description: „blagdani" = koraljna podloga i blagdanske pločice (jelka, kutnjak s Djedovom kapom, poklon, zvijezda) u traci na naslovnici, na kartici i u zaglavlju novosti.
+        description: „blagdani" = crvena podloga i blagdanske pločice (jelka, kutnjak s Djedovom kapom, poklon, zvijezda) u traci na naslovnici, na kartici i u zaglavlju novosti.
         options:
           values: [standardna, blagdani]
       - name: ikona

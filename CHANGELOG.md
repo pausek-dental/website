@@ -7,6 +7,16 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Blagdanske boje; dorađena čestitka; upute
+- Tema „blagdani" sada je u božićnim bojama: crvena podloga s bijelim tekstom (traka na naslovnici, kartica u Novostima, zaglavlje članka), pločice u crvenoj, zelenoj, bijeloj, boji medenjaka i zlatnoj; u članku crveni inicijal i zelena pločica navodnika. Boje su CSS varijable `--b-*` u `public/style.css`.
+- Čestitka: jezično dotjerane dvije rečenice („…šalama koje i nama i vama olakšaju posjet", „jednu malu, stručnu molbu").
+- Naslovnica: „Povjerenje građeno tri desetljeća" (broj riječima).
+- Upute za uređivanje: opis boja teme „blagdani", gdje se prikazuje kategorija, napomena da traka za blagdane zadržava pločice i savjet za istaknuti citat (`>` na početku retka). PDF-ovi ponovno generirani.
+
+## 2026-12-16 — Novi izgled citata; veći inicijal
+- Citat u članku: žuta pločica koja izlazi iz stupca teksta, krupan Playfair, a u kutu plava kvadratna pločica s navodnikom (u jeziku mozaika zubi).
+- Inicijal prvog odlomka preko 4 retka (kratak prvi odlomak: 2 retka, da ne gura sljedeći odlomak).
+
 ## 2026-12-16 — Članak: vraćen prethodni izgled uz ispravke; fotografija u čestitci
 - Centrirani „dugo čitanje" izgled vraćen na prethodni (obojeno zaglavlje, tekst kao u tjedniku), uz ispravke: maknuta rubrika „Čestitka" iznad naslova; blagdanske pločice desno okomito centrirane i izvan stupca teksta (na manjim ekranima red od četiri pločice uz „← Sve novosti"); veći razmak između inicijala i teksta.
 - Čestitka dobila naslovnu fotografiju (božićno drvce, Unsplash, besplatna licenca) u `public/images/novosti/bozicno-drvce.jpg`; navodnici u tekstu “…”.
