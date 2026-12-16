@@ -151,9 +151,10 @@ content:
             summary: '{ime}'
         fields:
           - name: ime
-            label: Ime i titula
+            label: Ime i prezime, titula
             type: string
             required: true
+            description: Prvo ime i prezime, pa titula iza zareza, npr. „Marija Đurić, dr. med. dent." Titula se prikazuje manjim slovima ispod imena.
           - name: uloga
             label: Uloga
             type: string

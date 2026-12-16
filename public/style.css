@@ -110,7 +110,14 @@
   .p .ph{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;display:grid;place-items:end center;padding-bottom:22px;transition:border-radius .6s var(--ease)}
   .p:hover .ph{border-radius:999px 999px 999px 0}
   .p .ph span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:rgba(22,29,51,.55)}
-  .p:nth-child(1) .ph{background:var(--coral)} .p:nth-child(2) .ph{background:var(--mint)} .p:nth-child(3) .ph{background:var(--butter)}
+  .p:nth-child(5n+1) .ph{background:var(--coral)} .p:nth-child(5n+2) .ph{background:var(--mint)} .p:nth-child(5n+3) .ph{background:var(--butter)}
+  .p:nth-child(5n+4) .ph{background:var(--blush)} .p:nth-child(5n) .ph{background:var(--cobalt)}
+  .p:nth-child(5n) .ph span{color:rgba(255,253,248,.7)}
+  .p h3 small{display:block;margin-top:6px;font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--ink-2)}
+  @media (min-width:1101px){
+    .team{grid-template-columns:repeat(5,1fr);gap:clamp(16px,1.8vw,28px)}
+    .p h3{font-size:clamp(21px,1.75vw,27px)}
+  }
   .p h3{font-family:var(--serif);font-weight:700;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em;margin-top:22px;line-height:1.1}
   .p p{color:var(--muted);font-size:15px;margin-top:6px}
 

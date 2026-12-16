@@ -7,6 +7,11 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Tim: novi sastav, ime ispred titule (sa sastanka)
+- Tim sada: **Đurđica Paušek, dr. med. dent.**; **Marija Đurić, dr. med. dent.** (ranije Topić); **Ivona Barišić, dr. med. dent.** (nova); **Ines Ćibarić**, dentalna asistentica; **Jakica Lozančić**, dentalna asistentica. Daria Havoić Korpar maknuta (više ne radi u ordinaciji).
+- Prvo ime i prezime, pa titula: u CMS-u se upisuje „Ime Prezime, titula"; na stranici je titula manjim slovima ispod imena.
+- Raspored: na širokom ekranu 5 u redu, na srednjem 3 + 2, na mobitelu vodoravno listanje; dodane boje za 4. i 5. člana. Upute (HTML + PDF) dopunjene.
+
 ## 2026-12-16 — Usluge preuređene (sa sastanka)
 - Restaurativna stomatologija i endodoncija: maknuto „Ispuni u sklopu HZZO-a".
 - Parodontologija: „Skidanje…" → „Uklanjanje mekih i tvrdih naslaga"; maknuto „Poliranje zuba".

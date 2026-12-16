@@ -78,15 +78,19 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
       <p>{tim.uvod}</p>
     </div>
     <div class="team">
-      {tim.clanovi.map((c) => (
-        <article class="p rv">
-          <div class="ph">
-            {c.slika ? <img src={c.slika} alt={c.ime} loading="lazy" /> : <span>Fotografija</span>}
-          </div>
-          <h3>{c.ime}</h3>
-          <p>{c.uloga}</p>
-        </article>
-      ))}
+      {tim.clanovi.map((c) => {
+        // „Ime Prezime, titula" → ime kao naslov, titula manjim slovima ispod
+        const [ime, titula] = c.ime.split(/,\s*(.+)/);
+        return (
+          <article class="p rv">
+            <div class="ph">
+              {c.slika ? <img src={c.slika} alt={c.ime} loading="lazy" /> : <span>Fotografija</span>}
+            </div>
+            <h3>{ime}{titula && <small>{titula}</small>}</h3>
+            <p>{c.uloga}</p>
+          </article>
+        );
+      })}
     </div>
   </div>
 </section>
