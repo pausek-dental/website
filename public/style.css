@@ -166,9 +166,14 @@
   /* otkrivanje pri scrollu */
   /* otkrivanje pri scrollu: sloj se pripremi unaprijed (will-change), pomak je malen, a veliki obojeni blokovi (usluge) samo se pretope — glatko i na Safariju */
   .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-  .rv:not(.in){will-change:opacity,transform}
   /* izvan ekrana animacije stoje (site.js dodaje .van) */
   .van,.van *{animation-play-state:paused!important}
+  /* uređaji na dodir (iPhone, Android): bez beskonačnih animacija i s jednostavnijim otkrivanjem — Safarijeva prozirna traka
+     zamućuje sve ispod sebe u svakom kadru, pa je mirna stranica ključ za glatki scroll */
+  @media (hover:none){
+    .mosaic .t svg,.nb-t.b-zvijezda svg,.bp-t svg,.news .badge svg{animation:none!important}
+    .rv{transform:none;transition:opacity .5s ease-out}
+  }
   .rv.in{opacity:1;transform:none}
 
   .menu-btn,.mnav{display:none}
@@ -215,13 +220,13 @@
     .mark b{font-size:17px}
     /* naslovna na mobitelu = točno prvi ekran (svh: stabilno uz Safari/Chrome trake) */
     .hero{padding:0}
-    .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;min-height:calc(100vh - 62px);min-height:calc(100svh - 62px)}
+    .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;min-height:calc(100vh - 62px);min-height:calc(100lvh - 62px)} /* lvh: puna visina ekrana i u Safariju (traka dolje pluta preko stranice), pa ispod naslovnice ništa ne viri */
     .mosaic{flex:1 1 auto;min-height:72vw;aspect-ratio:auto;grid-template-rows:repeat(3,1fr)}
     .mosaic .t.m-hide{display:grid}
     .mosaic .t.word.m-hide{display:flex}
     .mosaic .t.word{padding:10px}
     .mosaic .t.word span{font-size:clamp(24px,8vw,34px)}
-    .hero-txt{flex:none;padding:26px var(--pad) 30px}
+    .hero-txt{flex:none;padding:26px var(--pad) 30px;padding-bottom:max(30px,calc(100lvh - 100svh + 22px))} /* tekst ne ostaje ispod Safarijeve plutajuće trake */
       .hero h1{font-size:clamp(44px,13.4vw,60px);line-height:.95;margin:0 0 18px}
     .hero .acts{display:none}
     .sec{padding:64px 0}

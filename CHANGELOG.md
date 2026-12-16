@@ -7,6 +7,10 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Glatkiji scroll na iPhoneu; naslovnica preko cijelog ekrana u Safariju
+- **Naslovnica na mobitelu** sada zauzima cijeli prvi ekran i u Safariju (`100lvh`): u novom iOS-u donja traka pluta preko stranice, pa je prije ispod naslova virila traka s novošću. Zadnji redak teksta ima razmak visine te trake.
+- **Uređaji na dodir:** bez beskonačnih animacija (lebdenje i nasumično poskakivanje zubi u mozaiku, zvjezdica, značka); „osmijeh" sa zubima jednom prođe valom kad dođe na ekran; otkrivanje sekcija je samo kratko pretapanje. Uklonjeni unaprijed pripremljeni slojevi (`will-change`) koji su na iPhoneu trošili memoriju. Safarijeva prozirna traka zamućuje sve ispod sebe u svakom kadru, pa je mirna stranica preduvjet glatkog scrolla. Na računalu (miš) animacije ostaju.
+
 ## 2026-12-16 — Safari bez trzanja; kontakt u izborniku; tema Obavijest; robusnost
 - **Safari, scroll kod usluga:** pravi uzrok bile su animacije koje su radile i izvan ekrana (mozaik zubi u naslovu, „osmijeh" sa zubima koji je titrao svakih 0,22 s, zvjezdica u traci). Sada stoje čim nisu vidljive, a blokovi usluga se više ne animiraju pri ulasku.
 - **Boje nakon objave:** `style.css` i `site.js` dobivaju oznaku verzije, pa preglednik nakon izmjene uvijek učita novu datoteku. Prije se mogao dobiti novi HTML sa starim CSS-om (zato se Božić na trenutak prikazao žuto umjesto crveno).
