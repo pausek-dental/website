@@ -165,11 +165,8 @@
   .hours div.today{font-weight:600}
   .hours div.today span:first-child::after{content:" · danas";font-weight:400}
 
-  /* otkrivanje pri scrollu */
-  /* otkrivanje pri scrollu: sloj se pripremi unaprijed (will-change), pomak je malen, a veliki obojeni blokovi (usluge) samo se pretope — glatko i na Safariju */
+  /* otkrivanje pri scrollu: kratko pretapanje uz mali pomak */
   .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-  /* izvan ekrana animacije stoje (site.js dodaje .van) */
-  .van,.van *{animation-play-state:paused!important}
   .rv.in{opacity:1;transform:none}
   /* blokovi usluga su velike plohe s puno SVG-a: sloj se pripremi već pri učitavanju (ne u trenutku otkrivanja, usred scrolla),
      a iscrtavanje je izolirano od ostatka stranice — tako je pojavljivanje glatko i u Safariju */

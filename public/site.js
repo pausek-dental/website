@@ -22,7 +22,9 @@
     m.appendChild(el);
   });
   // animacije rade samo dok je dio stranice vidljiv (Safari inače troši vrijeme i dok scrollate drugdje)
-  var vidljivo = function(el){ return el && !el.classList.contains('van') && !document.hidden; };
+  // vidljivost se prati samo u skripti (svojstvo _vid), bez klasa na stranici: promjena klase usred scrolla
+  // tjera Safari da preračuna cijeli dio stranice, što je stvaralo trzaj kod usluga
+  var vidljivo = function(el){ return el && el._vid !== false && !document.hidden; };
   if (m && !reduce){
     setInterval(function(){
       if (!vidljivo(m)) return;
@@ -66,13 +68,13 @@
   }
   if (document.getElementById('hours')){ upd(); setInterval(upd, 60000); }
 
-  // --- pauza animacija izvan ekrana: klasa .van (CSS zaustavlja animacije), intervali gore preskaču ---
+  // --- intervali (mozaik, osmijeh) rade samo dok je njihov dio na ekranu ---
   if ('IntersectionObserver' in window){
-    var vo = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('van', !e.isIntersecting); }); }, {rootMargin:'100px 0px'});
+    // osmijeh kreće tek kad je dobrim dijelom na ekranu (-15 %), ne već dok iznad njega ulaze usluge
+    var vo = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target._vid = e.isIntersecting; }); }, {rootMargin:'-15% 0px'});
     var su = document.getElementById('smile-u');
-    var pr = [].slice.call(document.querySelectorAll('#mosaic, .nb, .bp, .news .badge'));
-    if (su && su.closest('section')) pr.push(su.closest('section'));
-    pr.forEach(function(el){ vo.observe(el); });
+    if (m) vo.observe(m);
+    if (su && su.closest('section')) vo.observe(su.closest('section'));
   }
 
   // --- header pri scrollu, otkrivanje sekcija ---

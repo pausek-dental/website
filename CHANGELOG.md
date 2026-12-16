@@ -7,6 +7,10 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Usluge: uklonjen pravi uzrok trzaja (Parodontologija, Oralna kirurgija)
+- Trzale su točno ta dva bloka jer su se pojavljivali u istom trenutku kad je stranica mijenjala oznaku „izvan ekrana" (`.van`) na drugom dijelu: traka s novošću izlazila je s vrha dok ulazi Parodontologija, a odjeljak „O ordinaciji" (osmijeh s 24 zuba) ulazio dok ulazi Oralna kirurgija. Svaka takva promjena tjerala je Safari da preračuna cijeli taj dio usred scrolla. Protetika se pojavljuje kad se ništa od toga ne događa, zato je bila glatka.
+- Oznaka `.van` i pravilo koje je pauziralo CSS animacije uklonjeni; vidljivost se prati samo u skripti (bez promjena na stranici), a intervali mozaika i osmijeha i dalje rade samo dok su na ekranu. Osmijeh kreće tek kad je dobrim dijelom vidljiv.
+
 ## 2026-12-16 — Glatko pojavljivanje blokova usluga u Safariju
 - Blokovi usluga (velike plohe s velikim zubom i ikonama) dobivaju vlastiti sloj već pri učitavanju (`will-change`, `contain:paint`), pa Safari pri pojavljivanju usred scrolla samo pomiče gotovu sliku umjesto da je tada iscrtava. Manji elementi (npr. O ordinaciji) to nisu trebali.
 
