@@ -77,7 +77,7 @@
 
   /* usluge — obojeni blokovi */
   .svc{display:grid;grid-template-columns:repeat(2,1fr)}
-  .s{position:relative;overflow:hidden;padding:clamp(28px,3.6vw,52px);min-height:420px;display:flex;flex-direction:column;color:var(--ink)}
+  .s{position:relative;overflow:hidden;padding:clamp(28px,3.6vw,52px);min-height:clamp(300px,26vw,350px);display:flex;flex-direction:column;color:var(--ink)}
   .s:nth-child(1){background:var(--mint)} .s:nth-child(2){background:var(--butter)}
   .s:nth-child(3){background:var(--blush)} .s:nth-child(4){background:var(--cobalt);color:#fff}
   .s .n{font-weight:600;font-size:14px;letter-spacing:.1em}
@@ -248,17 +248,29 @@
   .map{position:relative;display:block;height:clamp(360px,40vw,580px);overflow:hidden;border-top:1px solid var(--line)}
   .mapsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
   .m-bg{fill:var(--cream-2)}
-  .m-park path{fill:var(--mint);opacity:.75}
-  .m-svc path{fill:none;stroke:var(--paper);stroke-width:2.2;opacity:.8}
-  .m-res-c path,.m-maj-c path{fill:none;stroke:var(--line);stroke-linecap:round;stroke-linejoin:round}
-  .m-res-c path{stroke-width:9}
-  .m-maj-c path{stroke-width:17}
-  .m-res path,.m-maj path,.m-bz path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-  .m-res path{stroke:var(--paper);stroke-width:6.5}
-  .m-maj path{stroke:var(--butter);stroke-width:13}
-  .m-bz path{stroke:var(--coral);stroke-width:9}
-  .m-txt text{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.06em;fill:var(--ink-2);paint-order:stroke;stroke:var(--cream-2);stroke-width:4px;stroke-linejoin:round}
-  .m-txt text.lbz{fill:var(--ink);font-size:15px}
+  .m-resi path{fill:#E6DECD}
+  .m-park path{fill:#B9DEC8}
+  .m-pitch path{fill:#A6D3B8}
+  .m-water path{fill:#B5C8EA}
+  .m-path path{fill:none;stroke:#FFFDF8;stroke-width:1.4;stroke-dasharray:3 3;opacity:.85}
+  .m-svc path{fill:none;stroke:var(--paper);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+  .m-res-c path,.m-ter-c path,.m-maj-c path{fill:none;stroke:#D4CAB4;stroke-linecap:round;stroke-linejoin:round}
+  .m-res-c path{stroke-width:8}
+  .m-ter-c path{stroke-width:11.5}
+  .m-maj-c path{stroke-width:15.5}
+  .m-res path,.m-ter path,.m-maj path,.m-bz path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .m-res path{stroke:var(--paper);stroke-width:5.6}
+  .m-ter path{stroke:#FFF6D9;stroke-width:9}
+  .m-maj path{stroke:var(--butter);stroke-width:12}
+  .m-bz path{stroke:var(--coral);stroke-width:8}
+  /* natpisi kao na pravoj karti: uz cestu, normalna slova, tanki obrub */
+  .m-txt text{font-family:var(--sans);font-weight:600;letter-spacing:.015em;fill:#3E4456;paint-order:stroke;stroke:#FBF7EE;stroke-width:3px;stroke-linejoin:round}
+  .m-txt .lmaj{font-size:14.5px}
+  .m-txt .lmin{font-size:12px;fill:#5A5F6E}
+  .m-txt .lpark{font-family:var(--serif);font-style:italic;font-weight:700;font-size:17px;letter-spacing:.02em;fill:#3F7A5C;stroke:#C9E6D4}
+  .m-ill .lmath{font-family:var(--serif);font-weight:700;font-size:22px;fill:#FFFDF8}
+  .m-ill .lmath.s{font-size:15px}
+  .m-ill .lmioc{font-family:var(--sans);font-weight:800;font-size:11px;letter-spacing:.14em;fill:#161D33;paint-order:stroke;stroke:#FBF7EE;stroke-width:3px}
   .map .pin{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 6px rgba(35,71,176,.22),0 0 0 14px rgba(35,71,176,.10)}
   .map .lbl{position:absolute;left:50%;top:50%;transform:translate(26px,-50%);background:var(--ink);color:var(--cream);padding:12px 16px;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.15;white-space:nowrap}
   .map .lbl small{display:block;font-family:var(--sans);font-weight:400;color:#B8B6AE;font-size:13px;margin-top:3px}
@@ -274,7 +286,7 @@
 
   @media (max-width:600px){
     .map{height:420px}
-    .map .lbl{transform:translate(-50%,22px);text-align:center}
+    .map .lbl{transform:translate(-50%,calc(-100% - 22px));text-align:center}
     .map .go{left:var(--pad);right:var(--pad);bottom:18px;text-align:center}
     .map .osm{top:6px;bottom:auto}
       .s li{grid-template-columns:36px 1fr;gap:12px}

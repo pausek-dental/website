@@ -1,0 +1,36 @@
+# Karta (src/components/karta.svg)
+
+Karta na naslovnici je **vlastiti SVG** generiran iz OpenStreetMap podataka (bez vanjskih servisa u pregledniku, bez kolačića).
+Podaci © OpenStreetMap suradnici (ODbL) — atribucija „© OpenStreetMap" je u kutu karte.
+
+## Regeneriranje
+
+```bash
+python scripts/karta/generiraj.py
+```
+
+Skripta čita `scripts/karta/osm.json` (nije u gitu, ~8 MB) i piše `src/components/karta.svg`.
+U skripti se podešava: središte (`LAT0`, `LON0` = Božidarevićeva 7), širina prikaza (`MPU`, ≈ 2,4 km), popis natpisa ulica (`LABELS`), ilustracije (žirafa u Maksimiru, MIOC).
+Stil (boje cesta, parkova, natpisa) je u `public/style.css` pod „karta".
+
+## Preuzimanje podataka (ako osm.json ne postoji ili ga treba osvježiti)
+
+Overpass upit (npr. na https://maps.mail.ru/osm/tools/overpass/api/interpreter ili https://overpass-api.de/api/interpreter), rezultat spremiti kao `scripts/karta/osm.json`:
+
+```
+[out:json][timeout:120];
+(
+  way["highway"](45.808,15.980,45.833,16.045);
+  way["leisure"~"park|garden|pitch|playground"](45.808,15.980,45.833,16.045);
+  relation["leisure"="park"](45.808,15.980,45.833,16.045);
+  way["landuse"~"grass|forest|meadow|cemetery|residential|recreation_ground"](45.808,15.980,45.833,16.045);
+  relation["landuse"="forest"](45.808,15.980,45.833,16.045);
+  relation(1147778);  /* Park šuma Maksimir */
+  way["natural"~"water|wood|scrub"](45.808,15.980,45.833,16.045);
+  relation["natural"~"water|wood"](45.808,15.980,45.833,16.045);
+  way["waterway"](45.808,15.980,45.833,16.045);
+  nwr["tourism"="zoo"](45.808,15.980,45.833,16.045);
+  nwr["amenity"="school"]["name"~"XV"](45.808,15.980,45.833,16.045);
+);
+out body; >; out skel qt;
+```

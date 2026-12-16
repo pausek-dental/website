@@ -7,6 +7,11 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Nova karta; tekst Tima; usluge kompaktnije
+- **Nova karta** okolice (odzumirano, ≈ 2,4 km): prirodni natpisi uz ceste (Petrova ulica, Jordanovac, Bukovačka cesta, Klovićeva, Maksimirska cesta), Božidarevićeva istaknuta, Park Maksimir s jezerima. Ilustracije: žirafa u Maksimiru (zoološki vrt) i ploča s π / ∫ / x² uz MIOC (XV. gimnazija). Generira se skriptom `scripts/karta/generiraj.py` (upute u `scripts/karta/README.md`). Na mobitelu je natpis ordinacije iznad pina.
+- Tim — uvodni tekst: „Svakom pacijentu pristupamo individualno, uvažavajući njegove potrebe, želje i osobnosti."
+- Usluge: blokovi niži (sada po dvije stavke), manje praznog prostora.
+
 ## 2026-12-16 — Točan naziv ordinacije; O ordinaciji bez okvira HZZO; tim bez praznih okvira (sa sastanka)
 - Naziv provjeren (stara stranica, registri): riječ je o **ordinaciji**, ne poliklinici. Svugdje ujednačeno: **„Ordinacija dentalne medicine Đurđica Paušek, dr. med. dent."** (podnaslov naslovnice, footer, O ordinaciji, opisi za Google, schema).
 - O ordinaciji: maknuti okviri „Pokriva HZZO" i „Vanstandardne usluge"; umjesto njih odlomak „Pružamo širok spektar privatnih dentalnih usluga… prema važećem cjeniku ordinacije.", a „Zahvaljujemo vam na dugogodišnjem povjerenju." je na kraju. Polja okvira maknuta iz CMS-a.
