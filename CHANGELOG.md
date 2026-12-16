@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Naslovnica preko cijelog ekrana i na iOS-u 26
+- `viewport-fit=cover`: na iOS-u 26 Safari zonu ispod plutajuće donje trake nije računao u visinu stranice, pa je ispod naslovnice virila traka s novošću. Sada stranica ide preko cijelog ekrana; vodoravni razmaci poštuju izrez kamere u položenom telefonu (`env(safe-area-inset-*)`), a tekst naslovnice ima donji razmak da ne ostane ispod trake.
+
 ## 2026-12-16 — Safari: usluge bez trzaja; animacije vraćene
 - Vraćene animacije na mobitelu (lebdenje i poskakivanje zubi, zvjezdica, „osmijeh") — uklonjene u prethodnom koraku, ali nisu bile uzrok.
 - Pravi uzrok trzaja kad blok usluge uđe na ekran u Safariju: ikone su bile `<use>` simbola koji i sam sadrži `<use>` (zub), što Safari sporo iscrtava. Ikone i veliki zubi u uslugama sada se ugrađuju izravno pri izgradnji (`src/lib/ikone.js`); izgled je identičan.

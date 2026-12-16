@@ -39,6 +39,8 @@
   .mark b{transition:color .2s}
   .mark:active b{color:var(--cobalt)}
   .wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+  /* viewport-fit=cover (iOS): stranica ide preko cijelog ekrana; vodoravni razmak nikad manji od izreza kamere u položenom telefonu */
+  @supports (padding:max(0px)){ .wrap{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))} }
   .caps{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
   .serif{font-family:var(--serif);font-weight:700;letter-spacing:-.025em;line-height:.98}
 
@@ -220,7 +222,7 @@
     .mosaic .t.word.m-hide{display:flex}
     .mosaic .t.word{padding:10px}
     .mosaic .t.word span{font-size:clamp(24px,8vw,34px)}
-    .hero-txt{flex:none;padding:26px var(--pad) 30px;padding-bottom:max(30px,calc(100lvh - 100svh + 22px))} /* tekst ne ostaje ispod Safarijeve plutajuće trake */
+    .hero-txt{flex:none;padding:26px var(--pad) 30px;padding-bottom:max(30px,calc(env(safe-area-inset-bottom) + 22px),calc(100lvh - 100svh + 22px))} /* tekst ne ostaje ispod Safarijeve plutajuće trake */
       .hero h1{font-size:clamp(44px,13.4vw,60px);line-height:.95;margin:0 0 18px}
     .hero .acts{display:none}
     .sec{padding:64px 0}
