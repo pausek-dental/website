@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Vraćena animacija blokova usluga
+- Blokovi usluga opet se pri scrollu lagano pojavljuju (pretapanje + mali pomak). Bila je privremeno isključena dok se tražio uzrok trzanja u Safariju (uzrok su bile ugniježđene ikone, riješeno u `src/lib/ikone.js`).
+
 ## 2026-12-16 — Novosti: bez „Iz ordinacije"; fotografija na mobilnoj kartici
 - Zaglavlje stranice Novosti više nema natpis „Iz ordinacije".
 - Na mobitelu kartica s naslovnom fotografijom prikazuje fotografiju preko cijele širine na vrhu kartice (16 : 9), umjesto male sličice u kutu pored naslova. Fotografija se na prijelaz mišem više ne naginje (ikone i pločice i dalje da).
