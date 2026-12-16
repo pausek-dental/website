@@ -7,6 +7,11 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Nova čestitka; žirafa u parku na mobilnoj karti
+- Karta na mobitelu: maknut natpis „ZOO →", žirafa premještena gore u zeleni dio parka Maksimir (malo manja, da cijela stane).
+- Blagdanska čestitka prepisana toplije i osobnije: „Trideset i dvije godine vaših osmijeha" (zahvala, blagdanske želje, savjet o četkici nakon kolača, potpis cijelog tima).
+- Provjera bilješki sa sastanka: sve stavke provedene.
+
 ## 2026-12-16 — Zadane postavke, bez ponavljanja, kontakt s dvotočkom
 - Uključeno po zadanom: traka s najnovijom novošću ispod naslova i obojeni okviri za tim (s inicijalima dok nema fotografije); u CMS-u oba prekidača imaju zadanu vrijednost „uključeno".
 - Provjera ponavljanja teksta: rečenica „Ordinacija dentalne medicine Đurđica Paušek, dr. med. dent., uspješno posluje od 1994. godine." bila je i u podnaslovu i u O ordinaciji — iz O ordinaciji maknuta (ostaje u podnaslovu).

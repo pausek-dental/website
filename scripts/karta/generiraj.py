@@ -235,9 +235,9 @@ zoo = find_center(lambda t: t.get('tourism') == 'zoo') or P(45.8220, 16.0219)
 mioc = find_center(lambda t: t.get('amenity') == 'school' and t.get('name', '').startswith('XV. gimnazija')) or P(45.8196, 16.0071)
 GX, GY = min(zoo[0], W - 80), max(min(zoo[1] - 115, H - 140), 40)   # žirafa stoji u parku, iznad Maksimirske
 MX, MY = mioc[0] - 44, mioc[1] + 2
-GMX, GMY = 952, 300   # druga žirafa samo za mobitel: desni rub vidljivog pojasa, „putokaz" prema Maksimiru
+GMX, GMY, GMS = 924, 228, .85   # druga žirafa samo za mobitel: zapadni rub Maksimira (zeleno) unutar vidljivog pojasa (≈ x 412–988 na 390 px)
 ILL_BOXES += [(GX - 55, GY - 20, GX + 60, GY + 130), (MX - 50, MY - 52, MX + 50, MY + 66),
-              (GMX - 55, GMY - 45, GMX + 60, GMY + 150)]
+              (GMX - 50, GMY - 42, GMX + 55, GMY + 112)]
 
 LABELS = [  # naziv u OSM-u, prikaz, veličina, preferirano mjesto
     ('Petrova ulica', 'Petrova ulica', 15, (520, 300)),
@@ -265,8 +265,9 @@ for i, (osm, show, fs, pref) in enumerate(LABELS):
 # natpis parka (vodoravno, kurziv) i zoo
 park_lbl = f'<text class="lpark" x="{zoo[0] - 230:.0f}" y="{zoo[1] - 70:.0f}" text-anchor="middle">Park Maksimir</text>' if GX < W - 40 else ''
 
-def zirafa(x, y, cls, extra=''):
-    return f'''<g class="m-ill {cls}" transform="translate({x:.0f} {y:.0f})">
+def zirafa(x, y, cls, extra='', sc=1):
+    tr = f'translate({x:.0f} {y:.0f})' + (f' scale({sc})' if sc != 1 else '')
+    return f'''<g class="m-ill {cls}" transform="{tr}">
   <title>Zoološki vrt u Maksimiru</title>
   <ellipse cx="0" cy="118" rx="44" ry="6" fill="#161D33" opacity=".12"/>
   <path d="M-30 70 L-30 116 M-18 72 L-16 116 M14 72 L12 116 M26 70 L28 116" stroke="#E2B43A" stroke-width="6" stroke-linecap="round"/>
@@ -283,8 +284,7 @@ def zirafa(x, y, cls, extra=''):
   <g fill="#EE7A58"><circle cx="-18" cy="56" r="6"/><circle cx="-2" cy="64" r="5"/><circle cx="12" cy="55" r="5.5"/><circle cx="-24" cy="68" r="3.5"/>
   <circle cx="22" cy="22" r="3.6"/><circle cx="27" cy="6" r="3"/><circle cx="19" cy="38" r="3.4"/></g>{extra}
 </g>'''
-giraffe = zirafa(GX, GY, 'ill-d') + zirafa(GMX, GMY, 'ill-m',
-    '<text x="0" y="140" text-anchor="middle" class="lmioc">ZOO →</text>')
+giraffe = zirafa(GX, GY, 'ill-d') + zirafa(GMX, GMY, 'ill-m', sc=GMS)
 
 mathg = f'''<g class="m-ill" transform="translate({MX:.0f} {MY:.0f})">
   <title>XV. gimnazija (MIOC)</title>
