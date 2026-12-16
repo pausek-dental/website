@@ -70,7 +70,7 @@ Pregled bez poslužitelja: `BASE_PATH="<apsolutna putanja do dist>" npm run buil
 | Novosti | `src/content/novosti/*.mdoc` (`title`, `date`, `kategorija`, `summary`, `istaknuto`, `tema` = `standardna`/`blagdani`, `ikona`, `coverImage`) | `/novosti` (`istaknuto` = oznaka „Novo" na kartici; `tema: blagdani` = tamnoplava podloga + `Ukras`), najnovija i u traci na naslovnici |
 | Naslovnica (naslov) | `src/data/naslovnica.json` (`naslov`, `podnaslov`, `prikaziNovost`) | vrh naslovnice; `prikaziNovost` = traka s najnovijom novošću |
 | Usluge | `src/data/usluge.json` (`kategorije[].stavke[]` s `ikona` i `novo`) | naslovnica, `#usluge` |
-| Tim | `src/data/tim.json` (`uvod`, `okviriBezFotografije`, `clanovi[]`) | naslovnica, `#tim`; `okviriBezFotografije: true` = obojeni okvir s inicijalima i bez fotografije |
+| Tim | `src/data/tim.json` (`uvod`, `okviriBezFotografije`, `clanovi[]`) | naslovnica, `#tim`; `okviriBezFotografije: true` = obojeni okvir s inicijalima i bez fotografije (zadano uključeno, kao i `prikaziNovost`) |
 | O ordinaciji | `src/data/o-ordinaciji.json` | naslovnica, `#o-ordinaciji` |
 | Kontakt i radno vrijeme | `src/data/kontakt.json` | zaglavlje, izbornik, `#kontakt`, podnožje, schema.org |
 

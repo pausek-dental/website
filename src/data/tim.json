@@ -7,5 +7,5 @@
     { "ime": "Ines Ćibarić", "uloga": "Dentalna asistentica", "slika": "" },
     { "ime": "Jakica Lozančić", "uloga": "Dentalna asistentica", "slika": "" }
   ],
-  "okviriBezFotografije": false
+  "okviriBezFotografije": true
 }

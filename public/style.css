@@ -489,4 +489,4 @@
   .p:nth-child(5n) .ph .ini{color:var(--paper)}
 
   /* karta: na mobitelu bez gumba „Upute do ordinacije" */
-  @media (max-width:600px){.map .go{display:none}.m-ill.ill-m{display:inline}.m-ill.ill-d{display:none}}
+  @media (max-width:600px){.map .go,.map .osm{display:none}.m-ill.ill-m{display:inline}.m-ill.ill-d{display:none}}

@@ -93,6 +93,7 @@ content:
       - name: prikaziNovost
         label: Prikaži najnoviju novost ispod naslova
         type: boolean
+        default: true
         description: Ako je uključeno, najnovija novost (po datumu) prikazuje se u traci odmah ispod naslova naslovnice.
 
   - name: usluge
@@ -156,6 +157,7 @@ content:
       - name: okviriBezFotografije
         label: Obojeni okviri i bez fotografije
         type: boolean
+        default: true
         description: Uključeno = svaki član ima obojeni okvir (bez fotografije s inicijalima). Isključeno = okvir se pojavi tek kad se doda fotografija.
       - name: clanovi
         label: Članovi tima

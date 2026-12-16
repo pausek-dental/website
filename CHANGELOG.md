@@ -7,6 +7,12 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Zadane postavke, bez ponavljanja, kontakt s dvotočkom
+- Uključeno po zadanom: traka s najnovijom novošću ispod naslova i obojeni okviri za tim (s inicijalima dok nema fotografije); u CMS-u oba prekidača imaju zadanu vrijednost „uključeno".
+- Provjera ponavljanja teksta: rečenica „Ordinacija dentalne medicine Đurđica Paušek, dr. med. dent., uspješno posluje od 1994. godine." bila je i u podnaslovu i u O ordinaciji — iz O ordinaciji maknuta (ostaje u podnaslovu).
+- Kontakt: „Adresa:" i „E-mail:" s dvotočkom.
+- Karta na mobitelu: maknut natpis „© OpenStreetMap" (na računalu ostaje).
+
 ## 2026-12-16 — Novi logo; najnovija novost ispod naslova; blagdanska čestitka; karta na mobitelu
 - **Novi logo „Kruna i korijen"**: kruna cobalt (na tamnom krem), korijeni coral i žuti — umjesto crnog zuba. U zaglavlju, footeru i uputama (HTML + PDF). Dodani favicon (SVG + ICO), ikona za iPhone/Android, `site.webmanifest`, slika za dijeljenje na društvenim mrežama (`og-image.png`, 1200×630) te logo i slika u schema.org podacima.
 - **Najnovija novost odmah ispod naslova naslovnice**: plava traka s medaljonom, naslovom, sažetkom i strelicom. U CMS-u: Naslovnica → „Prikaži najnoviju novost ispod naslova" (uključeno).

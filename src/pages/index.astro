@@ -135,8 +135,8 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
     </div>
     <div class="info rv">
       <dl>
-        <dt>Adresa</dt><dd><a href={mapsUrl} target="_blank" rel="noopener">{kontakt.adresa} ↗</a></dd>
-        <dt>E-mail</dt><dd><a href={`mailto:${kontakt.email}`}>{kontakt.email}</a></dd>
+        <dt>Adresa:</dt><dd><a href={mapsUrl} target="_blank" rel="noopener">{kontakt.adresa} ↗</a></dd>
+        <dt>E-mail:</dt><dd><a href={`mailto:${kontakt.email}`}>{kontakt.email}</a></dd>
       </dl>
       <div class="hours" id="hours">
         {kontakt.radnoVrijeme.map((r) => (
