@@ -23,8 +23,7 @@
   });
   // animacije rade samo dok je dio stranice vidljiv (Safari inače troši vrijeme i dok scrollate drugdje)
   var vidljivo = function(el){ return el && !el.classList.contains('van') && !document.hidden; };
-  var dodir = matchMedia('(hover: none)').matches;
-  if (m && !reduce && !dodir){
+  if (m && !reduce){
     setInterval(function(){
       if (!vidljivo(m)) return;
       var c = m.querySelectorAll('.t:not(.word)'), el = c[Math.floor(Math.random()*c.length)];
@@ -49,11 +48,7 @@
   if (all.length && !reduce){
     var k = 0;
     var smile = document.getElementById('smile-u');
-    // na dodir: „osmijeh" jednom prođe valom kad dođe na ekran (bez stalnog intervala); mišem: neprekidno dok je vidljiv
-    if (dodir && 'IntersectionObserver' in window){
-      var val = function(){ all.forEach(function(el, i){ setTimeout(function(){ el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 450); }, i * 90); }); };
-      new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) val(); }); }, {threshold:.4}).observe(smile);
-    } else setInterval(function(){ if (!vidljivo(smile && smile.closest('section'))) return; var el = all[k++ % all.length]; el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 450); }, 220);
+    setInterval(function(){ if (!vidljivo(smile && smile.closest('section'))) return; var el = all[k++ % all.length]; el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 450); }, 220);
   }
 
   // --- radno vrijeme uživo (Europe/Zagreb) ---

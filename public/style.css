@@ -168,12 +168,6 @@
   .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s var(--ease),transform .8s var(--ease)}
   /* izvan ekrana animacije stoje (site.js dodaje .van) */
   .van,.van *{animation-play-state:paused!important}
-  /* uređaji na dodir (iPhone, Android): bez beskonačnih animacija i s jednostavnijim otkrivanjem — Safarijeva prozirna traka
-     zamućuje sve ispod sebe u svakom kadru, pa je mirna stranica ključ za glatki scroll */
-  @media (hover:none){
-    .mosaic .t svg,.nb-t.b-zvijezda svg,.bp-t svg,.news .badge svg{animation:none!important}
-    .rv{transform:none;transition:opacity .5s ease-out}
-  }
   .rv.in{opacity:1;transform:none}
 
   .menu-btn,.mnav{display:none}

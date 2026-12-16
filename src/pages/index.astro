@@ -1,4 +1,5 @@
 ---
+import { ikona, viewBox } from '../lib/ikone.js';
 import Base from '../layouts/Base.astro';
 import kartaSvg from '../components/karta.svg?raw';
 import naslovnica from '../data/naslovnica.json';
@@ -60,7 +61,7 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
       return (
         <article class="s">
           <div class="deco" aria-hidden="true">
-            <svg viewBox="0 0 100 100" style={`color:var(--${i === 3 ? 'coral' : 'paper'})`}><use href={`#${z.sym}`} fill="currentColor" /></svg>
+            <svg viewBox={viewBox(z.sym)} style={`color:var(--${i === 3 ? 'coral' : 'paper'})`}><g fill="currentColor" set:html={ikona(z.sym)} /></svg>
             <Fragment set:html={z.extra} />
           </div>
           <span class="n">{String(i + 1).padStart(2, '0')}</span>
@@ -68,7 +69,7 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
           <ul>
             {k.stavke.map((s) => (
               <li>
-                <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href={`#i-${s.ikona}`} /></svg>
+                <svg class="ic" viewBox={viewBox(`i-${s.ikona}`)} aria-hidden="true" set:html={ikona(`i-${s.ikona}`)} />
                 <span><Fragment set:html={fmtInline(s.tekst)} />{s.novo && <span class="tag">Novo</span>}</span>
               </li>
             ))}

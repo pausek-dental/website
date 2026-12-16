@@ -7,6 +7,10 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Safari: usluge bez trzaja; animacije vraćene
+- Vraćene animacije na mobitelu (lebdenje i poskakivanje zubi, zvjezdica, „osmijeh") — uklonjene u prethodnom koraku, ali nisu bile uzrok.
+- Pravi uzrok trzaja kad blok usluge uđe na ekran u Safariju: ikone su bile `<use>` simbola koji i sam sadrži `<use>` (zub), što Safari sporo iscrtava. Ikone i veliki zubi u uslugama sada se ugrađuju izravno pri izgradnji (`src/lib/ikone.js`); izgled je identičan.
+
 ## 2026-12-16 — Bez oznake kategorije na karticama
 - Traka na naslovnici i kartice u Novostima više ne prikazuju oznaku („Čestitka", „Restaurativna stomatologija…"); u tom redu stoji samo datum. Polje **Kategorija** uklonjeno je iz obrasca u CMS-u (stari unosi i dalje rade). Upute i tehnička dokumentacija ažurirane.
 
