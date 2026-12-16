@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Glatko pojavljivanje blokova usluga u Safariju
+- Blokovi usluga (velike plohe s velikim zubom i ikonama) dobivaju vlastiti sloj već pri učitavanju (`will-change`, `contain:paint`), pa Safari pri pojavljivanju usred scrolla samo pomiče gotovu sliku umjesto da je tada iscrtava. Manji elementi (npr. O ordinaciji) to nisu trebali.
+
 ## 2026-12-16 — Vraćena animacija blokova usluga
 - Blokovi usluga opet se pri scrollu lagano pojavljuju (pretapanje + mali pomak). Bila je privremeno isključena dok se tražio uzrok trzanja u Safariju (uzrok su bile ugniježđene ikone, riješeno u `src/lib/ikone.js`).
 
