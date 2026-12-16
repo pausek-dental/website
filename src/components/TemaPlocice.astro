@@ -1,0 +1,14 @@
+---
+// Četiri pločice teme (2×2; na užim ekranima u retku) — isti jezik kao mozaik zubi u zaglavlju naslovnice:
+// obojene pločice bez razmaka, jedan veliki ravni crtež po pločici. Podaci: src/lib/teme.js.
+// Koriste se na kartici u Novostima i u zaglavlju članka.
+interface Props { plocice: string[][]; class?: string }
+const { plocice, class: cls = '' } = Astro.props;
+---
+<div class={`bp ${cls}`} aria-hidden="true">
+  {plocice.map(([sym, poz, boja, ib, id]) => (
+    <div class={`bp-t ${sym}`} style={`background:var(--${poz});color:var(--${boja});--ib:var(--${ib});--id:var(--${id})`}>
+      <svg viewBox="0 0 100 100"><use href={`#${sym}`} /></svg>
+    </div>
+  ))}
+</div>

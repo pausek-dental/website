@@ -49,9 +49,46 @@ content:
         label: Tema
         type: select
         default: standardna
-        description: „blagdani" = crvena podloga i blagdanske pločice (jelka, kutnjak s Djedovom kapom, poklon, zvijezda) u traci na naslovnici, na kartici i u zaglavlju novosti.
+        description: Gotov predložak — boja podloge i četiri pločice u traci na naslovnici, na kartici i u zaglavlju novosti. Božić = crvena (jelka, kutnjak s kapom, poklon, zvijezda); Uskrs = lila (jaje, kutnjak-zeko, tulipan, pile); Popust = tamna (posto, etiketa, kutnjak, značka); Ljeto = plava (sunce, valovi, suncobran, sladoled). Standardna = ikona ili slika.
         options:
-          values: [standardna, blagdani]
+          values:
+            - value: standardna
+              label: Standardna
+            - value: blagdani
+              label: Božić i Nova godina
+            - value: uskrs
+              label: Uskrs
+            - value: popust
+              label: Popust / akcija
+            - value: ljeto
+              label: Ljeto / godišnji odmor
+      - name: boja
+        label: Boja
+        type: select
+        default: automatska
+        description: Boja podloge zaglavlja, kartice i trake na naslovnici. „Automatska" = boja teme (kod standardne teme uobičajene boje stranice).
+        options:
+          values:
+            - value: automatska
+              label: Automatska (prema temi)
+            - value: zuta
+              label: Žuta
+            - value: koraljna
+              label: Koraljna
+            - value: mint
+              label: Mint
+            - value: ruzicasta
+              label: Ružičasta
+            - value: lila
+              label: Lila
+            - value: plava
+              label: Plava
+            - value: crvena
+              label: Crvena
+            - value: zelena
+              label: Zelena
+            - value: tamna
+              label: Tamnoplava
       - name: ikona
         label: Ikona (ako nema slike)
         type: select

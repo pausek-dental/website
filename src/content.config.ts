@@ -10,7 +10,9 @@ const novosti = defineCollection({
     kategorija: z.string().optional().default(''),
     summary: z.string().optional().default(''),
     istaknuto: z.boolean().optional().default(false),
-    tema: z.enum(['standardna', 'blagdani']).optional().default('standardna'),
+    // Teme i boje: src/lib/teme.js
+    tema: z.enum(['standardna', 'blagdani', 'uskrs', 'popust', 'ljeto']).optional().default('standardna'),
+    boja: z.enum(['automatska', 'zuta', 'koraljna', 'mint', 'ruzicasta', 'lila', 'plava', 'crvena', 'zelena', 'tamna']).optional().default('automatska'),
     ikona: z.string().optional().default('endodoncija'),
     coverImage: z.string().nullable().optional(),
     // Potpis ispod naslovne slike (npr. „Foto: Ivan Horvat"); opcionalno.

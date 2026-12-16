@@ -98,6 +98,7 @@ const csp = [
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="preload" href="/fonts/playfair-latin-700.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/style.css" />
+<slot name="head" />
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </head>
 <body>

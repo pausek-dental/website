@@ -13,8 +13,8 @@
     --cobalt:#2347B0; --cobalt-deep:#18337F;
     --coral:#EE7A58; --butter:#F4CD4C; --mint:#92D2B5; --blush:#F2B8A6;
     --ink:#161D33;
-    /* blagdanska paleta (tema „blagdani"): crvena, zelena, snijeg, medenjak, zlatna */
-    --b-crvena:#B3262C; --b-zelena:#2C7A4B; --b-jela:#123F2B; --b-medenjak:#B5753F; --b-zlatna:#F2C14E; --ink-2:#454B5E; --muted:#787C88; --line:#D9D1BF;
+    /* paleta tema novosti (src/lib/teme.js): lila (Uskrs); blagdanska crvena, zelena, jela, medenjak, zlatna */
+    --t-lila:#C3B1E6; --b-crvena:#B3262C; --b-zelena:#2C7A4B; --b-jela:#123F2B; --b-medenjak:#B5753F; --b-zlatna:#F2C14E; --ink-2:#454B5E; --muted:#787C88; --line:#D9D1BF;
     --serif:Playfair,Georgia,serif; --sans:Schibsted,system-ui,sans-serif;
     --pad:clamp(20px,4.5vw,64px); --ease:cubic-bezier(.2,.75,.15,1);
   }
@@ -44,7 +44,7 @@
 
 
   /* ---------- header ---------- */
-  .hdr{position:sticky;top:0;z-index:50;background:rgba(244,239,228,.88);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+  .hdr{position:sticky;top:0;z-index:50;background:rgba(244,239,228,.97);border-bottom:1px solid transparent;transition:border-color .3s}
   .hdr.scrolled{border-color:var(--line)}
   .hdr .wrap{display:flex;align-items:center;gap:32px;height:78px}
   .mark{display:flex;align-items:center;gap:12px;line-height:1}
@@ -164,7 +164,10 @@
   .hours div.today span:first-child::after{content:" · danas";font-weight:400}
 
   /* otkrivanje pri scrollu */
-  .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  /* otkrivanje pri scrollu: sloj se pripremi unaprijed (will-change), pomak je malen, a veliki obojeni blokovi (usluge) samo se pretope — glatko i na Safariju */
+  .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .rv:not(.in){will-change:opacity,transform}
+  .s.rv{transform:none;transition:opacity .7s ease-out}
   .rv.in{opacity:1;transform:none}
 
   .menu-btn,.mnav{display:none}
@@ -353,7 +356,7 @@
   .nh-tiles svg{width:70%;height:70%}
   .nh-tiles .flip svg{transform:rotate(180deg)}
   .nl{padding:clamp(40px,5vw,80px) 0 clamp(72px,9vw,128px)}
-  .cards{--aw:clamp(110px,14vw,210px);display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2vw,28px)}
+  .cards{--aw:clamp(110px,14vw,210px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
   .card:first-child{grid-column:1/-1}
   .card-in{position:relative;overflow:hidden;display:flex;flex-direction:column;height:100%;min-height:clamp(300px,30vw,420px);padding:clamp(28px,3.6vw,52px);background:var(--mint);color:var(--ink)}
   .card:nth-child(4n+2) .card-in{background:var(--butter)}
@@ -403,6 +406,11 @@
     .card-in>:not(.card-art){padding-right:0}
     .card-top,.card-kat{padding-right:calc(var(--aw) + 16px)!important}
     .card-art{top:22px;right:20px}
+    /* naslov nikad ne ide ispod sličice u kutu */
+    .card-top{min-height:56px;align-items:flex-start}
+    /* tematska kartica: četiri pločice u retku iznad teksta, ne u kutu */
+    .card.tematska .card-art.bp{position:static;order:-1;width:152px;aspect-ratio:4/1;grid-template-columns:repeat(4,1fr);margin-bottom:18px}
+    .card.tematska:has(.bp) .card-top{min-height:0;padding-right:0!important}
     .card h2{font-size:38px}
   }
   @media (prefers-reduced-motion:reduce){.nh-tiles .t{opacity:1;transform:none}}
@@ -417,7 +425,7 @@
     .team.bez-foto .p{flex:none}
   }
 
-  /* ---------- blagdanske pločice 2×2 (BlagdanskePlocice.astro; tema „blagdani") ----------
+  /* ---------- pločice teme 2×2 (TemaPlocice.astro; teme iz src/lib/teme.js) ----------
      isti jezik kao mozaik zubi: pločice bez razmaka, jedan ravni crtež po pločici */
   .bp{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:1}
   .bp-t{display:grid;place-items:center;overflow:hidden}
@@ -429,14 +437,20 @@
   @media (prefers-reduced-motion:reduce){.bp-t svg{animation:none!important;transition:none}}
 
   /* blagdanska kartica u Novostima i zaglavlje članka: koraljna podloga (kao traka na naslovnici) + pločice */
-  .card.blagdani .card-in,.card.blagdani:nth-child(n) .card-in{background:var(--b-crvena);color:var(--paper)}
-  .card.blagdani .card-sum{color:rgba(255,253,248,.86)}
-  .card.blagdani .tag{background:var(--paper);color:var(--b-crvena)}
-  .card.blagdani .card-art{transform:none!important}
-  .art-h.blagdani{background:var(--b-crvena);color:var(--paper)}
-  .art-h.blagdani .art-sazetak{color:rgba(255,253,248,.88)}
-  .art-h.blagdani .art-datum{color:var(--paper);border-top-color:rgba(255,253,248,.4)}
-  .art-h.blagdani .crumb a:hover{color:var(--b-zlatna)}
+  /* ---------- boje novosti (polje „Boja" ili boja teme; src/lib/teme.js) ----------
+     --tb podloga, --tf tekst, --tf2 sporedni tekst, --tl crta, --tk prijelaz poveznice */
+  .boja{--tf:var(--ink);--tf2:var(--ink-2);--tl:rgba(22,29,51,.3);--tk:var(--cobalt-deep)}
+  .boja.na-tamnom{--tf:var(--paper);--tf2:rgba(255,253,248,.86);--tl:rgba(255,253,248,.4);--tk:var(--butter)}
+  .boja-zuta{--tb:var(--butter)} .boja-koraljna{--tb:var(--coral)} .boja-mint{--tb:var(--mint)} .boja-ruzicasta{--tb:var(--blush)} .boja-lila{--tb:var(--t-lila)}
+  .boja-plava{--tb:var(--cobalt)} .boja-crvena{--tb:var(--b-crvena)} .boja-zelena{--tb:var(--b-zelena)} .boja-tamna{--tb:var(--ink)}
+  .card.boja .card-in,.card.boja:nth-child(n) .card-in{background:var(--tb);color:var(--tf)}
+  .card.boja .card-sum{color:var(--tf2)}
+  .card.na-tamnom .tag{background:var(--paper);color:var(--ink)}
+  .card.tematska .card-art{transform:none!important}
+  .art-h.boja{background:var(--tb);color:var(--tf)}
+  .art-h.boja .art-sazetak{color:var(--tf2)}
+  .art-h.boja .art-datum{color:var(--tf);border-top-color:var(--tl)}
+  .art-h.boja .crumb a:hover{color:var(--tk)}
 
   /* tim: obojeni okvir bez fotografije (prekidač u CMS-u) — inicijali u okviru */
   .p .ph .ini{align-self:center;font-family:var(--serif);font-weight:700;font-size:clamp(44px,5vw,72px);letter-spacing:.02em;color:rgba(22,29,51,.78)}
@@ -478,7 +492,7 @@
   .art-ic svg{width:100%;height:100%;display:block}
 
   /* pločice: desno, okomito centrirane u zaglavlju, uvijek izvan stupca s tekstom */
-  .art-h.blagdani .art-ic{width:clamp(140px,11.5vw,200px);top:50%;bottom:auto;transform:translateY(-50%)}
+  .art-h.tematska .art-ic{width:clamp(140px,11.5vw,200px);top:50%;bottom:auto;transform:translateY(-50%)}
 
   /* --- tijelo --- */
   .art-body{padding-top:clamp(44px,5.4vw,76px);padding-bottom:clamp(64px,8vw,112px)}
@@ -487,7 +501,7 @@
   .art-h.ima-sliku .wrap{padding-bottom:calc(clamp(40px,5vw,72px) + var(--prekl))}
   @media (min-width:1281px){
     .art-h.ima-sliku .art-ic{bottom:calc(clamp(40px,5vw,72px) + var(--prekl))}
-    .art-h.blagdani.ima-sliku .art-ic{bottom:auto;top:calc(50% - var(--prekl) / 2)}
+    .art-h.tematska.ima-sliku .art-ic{bottom:auto;top:calc(50% - var(--prekl) / 2)}
   }
   .art-lead{margin:calc(-1 * var(--prekl)) auto 0;max-width:calc(72rem + 2 * var(--pad))}
   .art-lead img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--cream-2)}
@@ -502,7 +516,7 @@
   .clanak a:hover{color:var(--cobalt-deep);text-decoration-color:currentColor}
 
   /* inicijal: prvo slovo prvog odlomka (s eventualnim navodnikom „ ispred) */
-  :where(.clanak,.clanak > article) > p:first-of-type:not(:has(img))::first-letter{float:left;font-family:var(--serif);font-weight:700;font-style:normal;color:var(--cobalt);font-size:7.3em;line-height:.8;margin:.05em .18em 0 -.02em;padding:0}
+  :where(.clanak,.clanak > article) > p:first-of-type:not(:has(img))::first-letter{float:left;font-family:var(--serif);font-weight:700;font-style:normal;color:var(--ini,var(--cobalt));font-size:7.3em;line-height:.8;margin:.05em .18em 0 -.02em;padding:0}
   :where(.clanak.ini-2,.clanak.ini-2 > article) > p:first-of-type:not(:has(img))::first-letter{font-size:3.25em;margin-top:.1em}
   @supports (initial-letter:3) or (-webkit-initial-letter:3){
     :where(.clanak,.clanak > article) > p:first-of-type:not(:has(img))::first-letter,
@@ -532,9 +546,8 @@
   /* citat: žuta pločica koja izlazi iz stupca, s plavom pločicom-navodnikom u kutu (jezik mozaika zubi) */
   .clanak blockquote{position:relative;margin:1.5em -3.2rem 1.6em;padding:1.15em 1.5em 1.25em calc(3.6rem + 1.3em);background:var(--butter);color:var(--ink);font-family:var(--serif);font-weight:700;font-style:normal;font-size:clamp(27px,2.6vw,36px);line-height:1.16;letter-spacing:-.015em;text-wrap:balance}
   .clanak blockquote::before{content:"";position:absolute;left:0;top:0;width:3.6rem;height:3.6rem;background:var(--cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cg fill='%23FFFDF8'%3E%3Cpath d='M18 21a8 8 0 1 1-16 0c0-9 5-15 13-18l1.6 2.6C11 8 9 11.5 9 13.3c.3-.1.7-.1 1-.1a8 8 0 0 1 8 7.8z'/%3E%3Cpath transform='translate(20 0)' d='M18 21a8 8 0 1 1-16 0c0-9 5-15 13-18l1.6 2.6C11 8 9 11.5 9 13.3c.3-.1.7-.1 1-.1a8 8 0 0 1 8 7.8z'/%3E%3C/g%3E%3C/svg%3E") center/56% auto no-repeat}
-  /* tema „blagdani": crveni inicijal, zelena pločica navodnika */
-  :where(.clanak.blagdani,.clanak.blagdani > article) > p:first-of-type:not(:has(img))::first-letter{color:var(--b-crvena)}
-  .clanak.blagdani blockquote::before{background-color:var(--b-jela)}
+  /* tematske novosti: boja inicijala (--ini) i pločice navodnika (--nav) dolazi iz teme (src/lib/teme.js) */
+  .clanak blockquote::before{background-color:var(--nav,var(--cobalt))}
   .clanak blockquote p{margin:0 0 .4em}
   .clanak blockquote p:last-child{margin:0}
   .clanak blockquote p::after{content:none!important}
@@ -557,7 +570,7 @@
   @media (max-width:1280px){
     .art-ic{width:clamp(56px,9vw,88px);top:clamp(22px,3.4vw,46px);bottom:auto}
     /* manji ekrani: pločice u redu od četiri, u razini poveznice „← Sve novosti" */
-    .art-h.blagdani .art-ic{grid-template-columns:repeat(4,1fr);aspect-ratio:4/1;width:clamp(136px,18vw,184px);top:calc(clamp(28px,4vw,56px) - 7px);transform:none}
+    .art-h.tematska .art-ic{grid-template-columns:repeat(4,1fr);aspect-ratio:4/1;width:clamp(136px,18vw,184px);top:calc(clamp(28px,4vw,56px) - 7px);transform:none}
   }
   @media (max-width:600px){
     .crumb{margin-bottom:34px}
@@ -568,7 +581,7 @@
     .clanak blockquote{font-size:22px;margin:1.4em 0 1.5em;padding:1em 1.1em 1.1em calc(2.8rem + 1em)}
     .clanak blockquote::before{width:2.8rem;height:2.8rem}
     .art-ic{width:56px;top:24px}
-    .art-h.blagdani .art-ic{width:136px;top:21px}
+    .art-h.tematska .art-ic{width:136px;top:21px}
     /* mobitel: slika od ruba do ruba, bez preklapanja sa zaglavljem */
     .article{--prekl:0px}
     .art-lead{padding:0}

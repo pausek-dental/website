@@ -4,7 +4,8 @@ import { getCollection, render } from 'astro:content';
 import { formatDate } from '../../lib/date';
 import kontakt from '../../data/kontakt.json';
 import { telHref } from '../../lib/tel.js';
-import BlagdanskePlocice from '../../components/BlagdanskePlocice.astro';
+import TemaPlocice from '../../components/TemaPlocice.astro';
+import { izgledNovosti } from '../../lib/teme.js';
 
 export async function getStaticPaths() {
   const novosti = await getCollection('novosti');
@@ -13,7 +14,7 @@ export async function getStaticPaths() {
 const { n } = Astro.props;
 const { Content } = await render(n);
 const tel = telHref(kontakt.telefon);
-const blagdani = n.data.tema === 'blagdani';
+const iz = izgledNovosti(n.data);
 
 // Datum u zaglavlju članka ispisuje se riječima („16. prosinca 2026."), kao u tiskanom časopisu.
 const datumDugi = (d: Date) =>
@@ -33,8 +34,9 @@ const inicijal = (prviTekst.length < 170 ? 'ini-2' : 'ini-3')
   + (/^[„“”"'‘’«»([–—-]/.test(prviTekst) ? ' ini-navod' : '');
 ---
 <Base title={`${n.data.title} — Paušek Dental`} description={n.data.summary || n.data.title} current="novosti">
+{n.data.coverImage && <link slot="head" rel="preload" as="image" href={n.data.coverImage} fetchpriority="high" />}
 <article class="article">
-  <header class={`art-h${blagdani ? ' blagdani' : ''}${n.data.coverImage ? ' ima-sliku' : ''}`}>
+  <header class={`art-h ${iz.klase}${n.data.coverImage ? ' ima-sliku' : ''}`}>
     <div class="wrap">
       <div class="art-col">
         <p class="crumb"><a href="/novosti/">← Sve novosti</a></p>
@@ -44,20 +46,20 @@ const inicijal = (prviTekst.length < 170 ? 'ini-2' : 'ini-3')
           <p class="art-datum"><time datetime={n.data.date.toISOString().slice(0, 10)} title={formatDate(n.data.date)}>{datumDugi(n.data.date)}</time></p>
         )}
       </div>
-      {blagdani
-        ? <BlagdanskePlocice class="art-ic art-bp" />
+      {iz.tema
+        ? <TemaPlocice plocice={iz.plocice} class="art-ic art-bp" />
         : <div class="art-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><use href={`#i-${n.data.ikona}`} /></svg></div>}
     </div>
   </header>
   {n.data.coverImage && (
     <figure class="wrap art-lead">
-      <img src={n.data.coverImage} alt="" />
+      <img src={n.data.coverImage} alt="" fetchpriority="high" decoding="async" />
       {n.data.coverPotpis && <figcaption>{n.data.coverPotpis}</figcaption>}
     </figure>
   )}
   <div class="wrap art-body">
     <div class="art-col">
-      <div class={`prose clanak ${inicijal}${blagdani ? ' blagdani' : ''}`}><Content /></div>
+      <div class={`prose clanak ${inicijal}`} style={iz.naglasak || undefined}><Content /></div>
     </div>
   </div>
 </article>

@@ -1,18 +1,19 @@
 ---
 // Najnovija novost odmah ispod naslova naslovnice (uključuje se u CMS-u: Naslovnica → „Prikaži najnoviju novost").
 // Isti jezik kao mozaik zubi u zaglavlju: obojene pločice bez razmaka, jedan veliki ravni crtež po pločici.
-// Tema „blagdani": jelka, poklon, kutnjak s Djedovom kapom, zvijezda. Inače: ikona usluge (ili slika novosti).
+// Tematska novost (blagdani, Uskrs, popust, ljeto — src/lib/teme.js): četiri pločice teme. Inače: ikona usluge (ili slika novosti).
+// Boja tekstualne pločice: polje „Boja" ili boja teme; inače koraljna.
 import { formatDate } from '../lib/date';
-import { BLAGDANSKE_PLOCICE } from '../lib/blagdani.js';
+import { izgledNovosti } from '../lib/teme.js';
 
 interface Props { n: any }
 const { n } = Astro.props;
-const blagdani = n.data.tema === 'blagdani';
-const oznaka = n.data.kategorija || (blagdani ? 'Čestitka' : 'Novo iz ordinacije');
-
-const PLOCICE = blagdani ? BLAGDANSKE_PLOCICE : [];
+const iz = izgledNovosti(n.data);
+const tematska = !!iz.tema;
+const oznaka = n.data.kategorija || iz.tema?.oznaka || 'Novo iz ordinacije';
+const PLOCICE = iz.plocice;
 ---
-<section class={`nb${blagdani ? ' blagdani' : ''}`} id="najnovije" aria-label="Najnovija novost">
+<section class={`nb ${iz.klase}`} id="najnovije" aria-label="Najnovija novost">
   <a class="wrap nb-in" href={`/novosti/${n.id}/`}>
     <div class="nb-txt">
       <p class="nb-k"><span>{oznaka}</span>{n.data.date && <time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time>}</p>
@@ -25,7 +26,7 @@ const PLOCICE = blagdani ? BLAGDANSKE_PLOCICE : [];
           <svg viewBox="0 0 100 100"><use href={`#${sym}`} /></svg>
         </div>
       ))}
-      {!blagdani && (
+      {!tematska && (
         <div class="nb-t" style="background:var(--cobalt)">
           {n.data.coverImage
             ? <img src={n.data.coverImage} alt="" loading="lazy" />
@@ -48,7 +49,7 @@ const PLOCICE = blagdani ? BLAGDANSKE_PLOCICE : [];
   .nb h2{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:.14em;transition:text-decoration-color .25s}
   .nb-in:hover h2,.nb-in:focus-visible h2{text-decoration-color:currentColor}
   .nb-tiles{display:grid;grid-template-columns:repeat(2,var(--ts));align-content:start}
-  .nb:not(.blagdani) .nb-t{grid-column:span 2;width:calc(2 * var(--ts))}
+  .nb:not(.tematska) .nb-t{grid-column:span 2;width:calc(2 * var(--ts))}
   .nb-t{width:var(--ts);aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
   .nb-t svg{width:70%;height:70%;overflow:visible;transition:transform .6s var(--ease)}
   .nb-t img{width:100%;height:100%;object-fit:cover}
@@ -57,14 +58,14 @@ const PLOCICE = blagdani ? BLAGDANSKE_PLOCICE : [];
   /* velika zvijezda lagano „sja" */
   .nb-t.b-zvijezda svg{animation:nb-sjaj 3.6s ease-in-out infinite}
   @keyframes nb-sjaj{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.08) rotate(8deg)}}
-  /* blagdani: crvena podloga, bijeli tekst */
-  .nb.blagdani .nb-txt{background:var(--b-crvena);color:var(--paper)}
-  .nb.blagdani .nb-sum{color:rgba(255,253,248,.86)}
+  /* odabrana boja (polje „Boja" ili boja teme) — varijable --tb/--tf/--tf2 su u style.css (.boja-…) */
+  .nb.boja .nb-txt{background:var(--tb);color:var(--tf)}
+  .nb.boja .nb-sum{color:var(--tf2)}
   @media (max-width:760px){
     .nb-in{grid-template-columns:1fr}
     .nb-tiles{order:-1;grid-template-columns:repeat(4,1fr)}
-    .nb-t,.nb:not(.blagdani) .nb-t{width:auto}
-    .nb:not(.blagdani) .nb-t{grid-column:1/-1;aspect-ratio:3/1}
+    .nb-t,.nb:not(.tematska) .nb-t{width:auto}
+    .nb:not(.tematska) .nb-t{grid-column:1/-1;aspect-ratio:3/1}
     .nb-txt{min-height:0}
     .nb h2{font-size:28px}
     .nb-sum{-webkit-line-clamp:3}

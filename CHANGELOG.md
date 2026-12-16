@@ -7,6 +7,15 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Teme i boje novosti; glatki scroll na Safariju; slika odmah
+- **Teme (predlošci) novosti u CMS-u:** uz standardnu sada Božić i Nova godina, Uskrs, Popust / akcija i Ljeto / godišnji odmor. Svaka ima svoju boju podloge, boju inicijala i navodnika te četiri pločice u stilu mozaika zubi (Uskrs: pisanica, kutnjak-zeko, tulipan, pile; Popust: posto, etiketa, blistavi kutnjak, značka; Ljeto: sunce, valovi, suncobran, sladoled).
+- **Novo polje Boja:** automatska (prema temi) ili žuta, koraljna, mint, ružičasta, lila, plava, crvena, zelena, tamnoplava; vrijedi za zaglavlje objave, karticu u Novostima i traku na naslovnici. Na tamnim bojama tekst je bijeli.
+- Kod se sveo na jedno mjesto: `src/lib/teme.js` (umjesto `blagdani.js`) i `TemaPlocice.astro` (umjesto `BlagdanskePlocice.astro`).
+- **Safari, scroll:** uklonjen zamućeni (blur) prozirni izbornik koji je Safari preračunavao pri svakom pomaku; blokovi usluga se sada samo glatko pretope (bez pomaka), a ostale sekcije imaju manji pomak i unaprijed pripremljen sloj. Klasa izbornika pri scrollu mijenja se samo kad se stanje stvarno promijeni.
+- **Slika u objavi:** naslovna slika učitava se odmah s prioritetom (`preload` + `fetchpriority=high`), pa se pojavljuje zajedno sa stranicom umjesto naknadno.
+- Novosti: kartice se više ne mogu proširiti izvan okvira (dugi naslovi u dva stupca); na mobitelu pločice teme stoje u retku iznad naslova, a sličica u kutu više ne prekriva naslov.
+- Upute za uređivanje (HTML + PDF) i tehnička dokumentacija ažurirane.
+
 ## 2026-12-16 — Naslovna slika članka kao u novinama
 - Naslovna slika novosti sada je „lead" fotografija po uzoru na velike novine i magazine: šira od stupca teksta, u omjeru 16 : 9, donjim dijelom ulazi u obojeno zaglavlje; na mobitelu ide od ruba do ruba (3 : 2).
 - Novo polje u CMS-u **Potpis slike** (`coverPotpis`): sitni potpis ispod slike (npr. „Foto: Ingmar / Unsplash"). Upute i tehnička dokumentacija ažurirane.
