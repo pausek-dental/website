@@ -7,6 +7,12 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Revizija, krug 3 (završni)
+- Pravna provjera: svaki navod na obje pravne stranice potvrđen doslovnim citatom iz primarnog izvora — **bez pogrešaka**.
+- Pristupačnost (WCAG AA): oznake „E-mail“ i „Adresa“ u mobilnom izborniku dovoljno kontrastne; poveznice u okviru s podacima o ordinaciji podcrtane (ne razlikuju se samo bojom); naziv poveznice adrese u izborniku podudara se s vidljivim tekstom.
+- `robots.txt` se gradi kao `sitemap.xml` (ispravne putanje i na probnoj adresi).
+- Dokumentacija: README (oznaka „Novo“ i traka na naslovnici, putanja za /admin) i infrastruktura (zaštita od prikaza u tuđem okviru) usklađeni s kodom.
+
 ## 2026-12-16 — Revizija, krug 2 (dva nova nezavisna recenzenta, nalazi provjereni u izvorima)
 - Pravila privatnosti: rok čuvanja dentalne dokumentacije 10 godina i pravo na uvid (čl. 29. Zakona o dentalnoj medicini); GitHubov rok čuvanja opisan njegovim kriterijima; razdvojeno što je naša pravna osnova (objava stranice) od GitHubovog bilježenja; „drugi izvršitelj obrade“ (pojam iz GDPR-a); osnove za pacijente uključuju i skrb na teret HZZO-a; klik na kartu otvara Google Karte; precizni navodi (čl. 12. st. 6., čl. 17. st. 3. t. (b) i (c), čl. 77.); jezični ispravci.
 - Impressum: „ministarstva nadležnog za zdravstvo“ (ordinacija radi od 1994.), jezični ispravci.

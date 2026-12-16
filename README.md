@@ -13,7 +13,7 @@ Web stranica Ordinacije dentalne medicine dr. med. dent. Đurđica Paušek. Stat
 
 1. Otvori `/admin` i prijavi se GitHub računom koji ima pristup repozitoriju.
 2. Uredi što treba:
-   - **Novosti** — dodaj, uredi ili obriši objavu; „Istakni na naslovnici" prikazuje je u tamnoj traci
+   - **Novosti** — dodaj, uredi ili obriši objavu; „Oznaka „Novo“" dodaje oznaku na kartici; traku s najnovijom novošću na naslovnici uključuje „Naslovnica → Prikaži najnoviju novost ispod naslova"
    - **Naslovnica** — glavni naslov i tekst ispod njega
    - **Usluge** — kategorije, usluge, ikona uz svaku uslugu, oznaka „Novo"
    - **Tim** — članovi i fotografije (uspravne, npr. 1200×1500)
@@ -51,4 +51,4 @@ npm run build     # izlaz u dist/
 
 `.github/workflows/deploy-pages.yml` gradi i objavljuje svaki commit na `main` (Settings → Pages → Source: GitHub Actions), uz repo varijable `ENABLE_GITHUB_PAGES=true`, `PAGES_BASE_PATH` (npr. `website` za staging na pausek-dental.github.io/website, prazno za vlastitu domenu) i `PAGES_SITE_URL`.
 
-Nakon prijenosa repozitorija na organizaciju ordinacije promijeniti putanju u `src/pages/admin.astro`.
+Ako se repozitorij ikad preimenuje ili premjesti, promijeniti putanju u `src/pages/admin.astro`.

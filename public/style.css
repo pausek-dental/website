@@ -201,7 +201,7 @@
     .mk-ic{width:56px;height:56px;display:grid;place-items:center}
     .mk-ic svg{width:28px;height:28px}
     .mk-t{display:grid;gap:3px;min-width:0;font-weight:600;font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}
-    .mk-t small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    .mk-t small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
     .mk i{font-style:normal;font-weight:600;color:var(--muted)}
     html.menu-open{overflow:hidden}
     .hero .wrap{grid-template-columns:1fr}
@@ -633,7 +633,8 @@
   .pp-vod{border-top:3px solid var(--cobalt);border-bottom:1px solid rgba(20,20,40,.14);padding:18px 0 20px;margin-bottom:clamp(32px,4vw,48px);font-size:16px;line-height:1.55}
   .pp-vod .caps{color:var(--cobalt-deep);margin-bottom:8px}
   .pp-vod .pp-naziv{font-family:var(--serif);font-weight:700;font-size:clamp(20px,1.6vw,23px);line-height:1.2;margin-bottom:6px}
-  .pp-vod a{color:var(--cobalt);text-underline-offset:.17em}
+  .pp-vod a{color:var(--cobalt);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.17em;text-decoration-color:rgba(35,71,176,.45)}
+  .pp-vod a:hover{text-decoration-color:currentColor}
   .clanak.pravno{font-size:clamp(17px,.4vw + 13.5px,19px)}
   :is(.clanak.pravno,.clanak.pravno > article) > p:first-of-type:not(:has(img))::first-letter{float:none;font:inherit;color:inherit;margin:0;-webkit-initial-letter:normal;initial-letter:normal}
   :is(.clanak.pravno,.clanak.pravno > article) > p:last-child:not(:has(img))::after{content:none}
