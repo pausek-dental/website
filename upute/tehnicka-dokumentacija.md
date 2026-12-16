@@ -68,7 +68,7 @@ Pregled bez poslužitelja: `BASE_PATH="<apsolutna putanja do dist>" npm run buil
 
 | U CMS-u | Datoteka | Koristi se na |
 |---|---|---|
-| Novosti | `src/content/novosti/*.mdoc` (`title`, `date`, `kategorija`, `summary`, `istaknuto`, `tema` = `standardna`/`blagdani`/`uskrs`/`popust`/`ljeto`/`obavijest`, `boja` = `automatska`/`zuta`/`koraljna`/`mint`/`ruzicasta`/`lila`/`plava`/`crvena`/`zelena`/`tamna`, `ikona`, `coverImage`, `coverPotpis`) | `/novosti` (`istaknuto` = oznaka „Novo" na kartici; tema = boja + pločice teme; `boja` nadjačava boju teme ili uobičajenu boju kartice), najnovija i u traci na naslovnici |
+| Novosti | `src/content/novosti/*.mdoc` (`title`, `date`, `summary`, `istaknuto`, `tema` = `standardna`/`blagdani`/`uskrs`/`popust`/`ljeto`/`obavijest`, `boja` = `automatska`/`zuta`/`koraljna`/`mint`/`ruzicasta`/`lila`/`plava`/`crvena`/`zelena`/`tamna`, `ikona`, `coverImage`, `coverPotpis`) | `/novosti` (`istaknuto` = oznaka „Novo" na kartici; tema = boja + pločice teme; `boja` nadjačava boju teme ili uobičajenu boju kartice), najnovija i u traci na naslovnici |
 | Naslovnica (naslov) | `src/data/naslovnica.json` (`naslov`, `podnaslov`, `prikaziNovost`) | vrh naslovnice; `prikaziNovost` = traka s najnovijom novošću |
 | Usluge | `src/data/usluge.json` (`kategorije[].stavke[]` s `ikona` i `novo`) | naslovnica, `#usluge` |
 | Tim | `src/data/tim.json` (`uvod`, `okviriBezFotografije`, `clanovi[]`) | naslovnica, `#tim`; `okviriBezFotografije: true` = obojeni okvir s inicijalima i bez fotografije (zadano uključeno, kao i `prikaziNovost`) |
@@ -147,7 +147,9 @@ Ovaj odjeljak se pri završetku projekta zamjenjuje konačnim stanjem.
 
 ### Robusnost unosa (novosti)
 
-Shema u `src/content.config.ts` prihvaća sve što Pages CMS može spremiti: prazni ili izostavljeni `date`, `kategorija`, `summary`, `istaknuto`, `ikona`, `coverImage`, `coverPotpis` vraćaju se na zadano; nepoznata ili prazna `tema`/`boja` (`.catch`) postaju `standardna`/`automatska`, pa stari ili ručno pokvaren unos ne ruši izgradnju. Provjereno probnim objavama: bez datuma i sažetka, tijelo koje počinje podnaslovom, slikom, popisom ili citatom, tablica, prazno tijelo, emoji, `&`/`<`/navodnici u naslovu, neprelomiva duga riječ (naslovi imaju `hyphens:auto` + `overflow-wrap:break-word`). Kartice u Novostima: u dva stupca sličica stoji gore desno, a naslov ide ispod nje punom širinom (stupci `minmax(0,1fr)` — ništa ne izlazi iz okvira).
+Polje `kategorija` više se ne prikazuje ni ne nudi u CMS-u (na karticama i u traci stoji samo datum); stari unosi s njim i dalje prolaze (shema ga prihvaća i zanemaruje).
+
+Shema u `src/content.config.ts` prihvaća sve što Pages CMS može spremiti: prazni ili izostavljeni `date`, `summary`, `istaknuto`, `ikona`, `coverImage`, `coverPotpis` vraćaju se na zadano; nepoznata ili prazna `tema`/`boja` (`.catch`) postaju `standardna`/`automatska`, pa stari ili ručno pokvaren unos ne ruši izgradnju. Provjereno probnim objavama: bez datuma i sažetka, tijelo koje počinje podnaslovom, slikom, popisom ili citatom, tablica, prazno tijelo, emoji, `&`/`<`/navodnici u naslovu, neprelomiva duga riječ (naslovi imaju `hyphens:auto` + `overflow-wrap:break-word`). Kartice u Novostima: u dva stupca sličica stoji gore desno, a naslov ide ispod nje punom širinom (stupci `minmax(0,1fr)` — ništa ne izlazi iz okvira).
 
 ### Izgled članka (novosti)
 

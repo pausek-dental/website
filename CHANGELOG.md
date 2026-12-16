@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Bez oznake kategorije na karticama
+- Traka na naslovnici i kartice u Novostima više ne prikazuju oznaku („Čestitka", „Restaurativna stomatologija…"); u tom redu stoji samo datum. Polje **Kategorija** uklonjeno je iz obrasca u CMS-u (stari unosi i dalje rade). Upute i tehnička dokumentacija ažurirane.
+
 ## 2026-12-16 — Glatkiji scroll na iPhoneu; naslovnica preko cijelog ekrana u Safariju
 - **Naslovnica na mobitelu** sada zauzima cijeli prvi ekran i u Safariju (`100lvh`): u novom iOS-u donja traka pluta preko stranice, pa je prije ispod naslova virila traka s novošću. Zadnji redak teksta ima razmak visine te trake.
 - **Uređaji na dodir:** bez beskonačnih animacija (lebdenje i nasumično poskakivanje zubi u mozaiku, zvjezdica, značka); „osmijeh" sa zubima jednom prođe valom kad dođe na ekran; otkrivanje sekcija je samo kratko pretapanje. Uklonjeni unaprijed pripremljeni slojevi (`will-change`) koji su na iPhoneu trošili memoriju. Safarijeva prozirna traka zamućuje sve ispod sebe u svakom kadru, pa je mirna stranica preduvjet glatkog scrolla. Na računalu (miš) animacije ostaju.

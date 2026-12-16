@@ -1,11 +1,11 @@
 // Teme novosti (polje „Tema" u CMS-u) i boje (polje „Boja").
 // Tema = gotov predložak: boja podloge (zaglavlje članka, kartica u Novostima, traka na naslovnici),
-// naglasak u tekstu (inicijal, pločica navodnika), zadana oznaka i četiri pločice u stilu mozaika zubi.
+// naglasak u tekstu (inicijal, pločica navodnika) i četiri pločice u stilu mozaika zubi.
 // Pločica: [simbol iz Sprite.astro, podloga, crtež (currentColor), --ib, --id] — sve su imena CSS varijabli.
 
 export const TEME = {
   blagdani: {
-    naziv: 'Božić i Nova godina', boja: 'crvena', inicijal: 'b-crvena', navodnik: 'b-jela', oznaka: 'Čestitka',
+    naziv: 'Božić i Nova godina', boja: 'crvena', inicijal: 'b-crvena', navodnik: 'b-jela',
     plocice: [
       ['b-jelka', 'paper', 'b-zelena', 'b-crvena', 'b-medenjak'],
       ['b-kapa', 'b-zelena', 'paper', 'b-crvena', 'paper'],
@@ -14,7 +14,7 @@ export const TEME = {
     ],
   },
   uskrs: {
-    naziv: 'Uskrs', boja: 'lila', inicijal: 'coral', navodnik: 'b-zelena', oznaka: 'Čestitka',
+    naziv: 'Uskrs', boja: 'lila', inicijal: 'coral', navodnik: 'b-zelena',
     plocice: [
       ['u-jaje', 'butter', 'blush', 'cobalt', 'paper'],
       ['u-zec', 'mint', 'paper', 'blush', 'ink'],
@@ -23,7 +23,7 @@ export const TEME = {
     ],
   },
   popust: {
-    naziv: 'Popust / akcija', boja: 'tamna', inicijal: 'coral', navodnik: 'coral', oznaka: 'Akcija',
+    naziv: 'Popust / akcija', boja: 'tamna', inicijal: 'coral', navodnik: 'coral',
     plocice: [
       ['p-postotak', 'butter', 'ink', 'ink', 'ink'],
       ['p-etiketa', 'paper', 'coral', 'paper', 'ink'],
@@ -32,7 +32,7 @@ export const TEME = {
     ],
   },
   obavijest: {
-    naziv: 'Obavijest (radno vrijeme, zatvoreno)', boja: 'mint', inicijal: 'cobalt', navodnik: 'cobalt', oznaka: 'Obavijest',
+    naziv: 'Obavijest (radno vrijeme, zatvoreno)', boja: 'mint', inicijal: 'cobalt', navodnik: 'cobalt',
     plocice: [
       ['o-sat', 'cobalt', 'paper', 'butter', 'ink'],
       ['o-kalendar', 'butter', 'paper', 'coral', 'ink'],
@@ -41,7 +41,7 @@ export const TEME = {
     ],
   },
   ljeto: {
-    naziv: 'Ljeto / godišnji odmor', boja: 'plava', inicijal: 'coral', navodnik: 'cobalt', oznaka: 'Obavijest',
+    naziv: 'Ljeto / godišnji odmor', boja: 'plava', inicijal: 'coral', navodnik: 'cobalt',
     plocice: [
       ['l-sunce', 'butter', 'coral', 'coral', 'coral'],
       ['l-val', 'mint', 'cobalt', 'cobalt', 'cobalt'],

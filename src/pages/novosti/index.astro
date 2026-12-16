@@ -48,7 +48,6 @@ const PLOCICE = [
               {n.data.istaknuto && <span class="tag">Novo</span>}
               {n.data.date && <time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time>}
             </div>
-            {n.data.kategorija && <p class="caps card-kat">{n.data.kategorija}</p>}
             <h2 class="serif">{n.data.title}</h2>
             {n.data.summary && <p class="card-sum">{n.data.summary}</p>}
             <span class="card-more">Pročitajte više <i aria-hidden="true">→</i></span>

@@ -31,10 +31,6 @@ content:
         description: Ako se ne upiše, datum se na stranici ne prikazuje i novost ide na kraj popisa. Novosti s datumom poredane su od najnovije.
         options:
           format: yyyy-MM-dd
-      - name: kategorija
-        label: Kategorija (opcionalno)
-        type: string
-        description: Npr. „Restaurativna stomatologija i endodoncija" ili „Obavijest".
       - name: summary
         label: Kratki sažetak
         type: text
