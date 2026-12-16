@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Novi naslov naslovnice (sa sastanka)
+- Naslov naslovnice: „Ordinacija dentalne medicine" → **„Dentalna skrb kojoj se vraćate"** (polje Naslov u CMS-u, `src/data/naslovnica.json`). Naslov kartice preglednika i opis za Google ostaju „Ordinacija dentalne medicine, Zagreb" (pretraživanje).
+
 ## 2026-12-15 — Novosti na desktopu
 - Kartica novosti: sažetak i naslov više nisu stisnuti u uski stupac (razmak za ikonu sada je na kartici, ne na tekstu) — naslov u jednom retku, sažetak normalne širine.
 - Kratka stranica na visokom ekranu: višak visine ide u popis novosti, a ne kao krem praznina između narančaste trake i footera.
