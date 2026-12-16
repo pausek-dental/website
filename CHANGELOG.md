@@ -7,6 +7,10 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Novosti: bez „Iz ordinacije"; fotografija na mobilnoj kartici
+- Zaglavlje stranice Novosti više nema natpis „Iz ordinacije".
+- Na mobitelu kartica s naslovnom fotografijom prikazuje fotografiju preko cijele širine na vrhu kartice (16 : 9), umjesto male sličice u kutu pored naslova. Fotografija se na prijelaz mišem više ne naginje (ikone i pločice i dalje da).
+
 ## 2026-12-16 — Naslovnica preko cijelog ekrana i na iOS-u 26
 - `viewport-fit=cover`: na iOS-u 26 Safari zonu ispod plutajuće donje trake nije računao u visinu stranice, pa je ispod naslovnice virila traka s novošću. Sada stranica ide preko cijelog ekrana; vodoravni razmaci poštuju izrez kamere u položenom telefonu (`env(safe-area-inset-*)`), a tekst naslovnice ima donji razmak da ne ostane ispod trake.
 

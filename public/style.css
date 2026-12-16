@@ -383,6 +383,7 @@
   .card-in:hover .card-more i{transform:translateX(6px)}
   .card-art{position:absolute;right:clamp(24px,3.6vw,52px);top:clamp(24px,3.6vw,52px);width:var(--aw);aspect-ratio:1;--ib:var(--paper);--id:var(--ink);transition:transform .9s var(--ease)}
   .card-in:hover .card-art{transform:translateY(-8px) rotate(-6deg)}
+  .card-in:hover .card-art.foto{transform:none} /* fotografija se ne naginje */
   .card-art svg,.card-art img{width:100%;height:100%;display:block;object-fit:cover}
   .card:first-child{--aw:clamp(110px,20vw,280px)}
   /* manje kartice (dva stupca): sličica gore desno, a naslov i sažetak ispod nje punom širinom — bez uskog stupca */
@@ -427,6 +428,9 @@
     /* tematska kartica: četiri pločice u retku iznad teksta, ne u kutu */
     .card.tematska .card-art.bp{position:static;order:-1;width:152px;aspect-ratio:4/1;grid-template-columns:repeat(4,1fr);margin-bottom:18px}
     .card.tematska:has(.bp) .card-top{min-height:0;padding-right:0!important}
+    /* kartica s fotografijom: fotografija preko cijele širine na vrhu kartice (ne sličica u kutu) */
+    .card-art.foto{position:static;order:-1;width:auto;aspect-ratio:16/9;margin:-26px -22px 20px}
+    .card:has(.card-art.foto) .card-top{min-height:0;padding-right:0!important}
     .card h2{font-size:38px}
   }
   @media (prefers-reduced-motion:reduce){.nh-tiles .t{opacity:1;transform:none}}

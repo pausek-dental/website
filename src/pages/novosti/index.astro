@@ -24,7 +24,6 @@ const PLOCICE = [
 <section class="nh">
   <div class="wrap">
     <div class="nh-txt">
-      <p class="caps">Iz ordinacije</p>
       <h1 class="serif">Novosti</h1>
       <p class="nh-lead">Novo u ordinaciji: zahvati, oprema i obavijesti o radnom vremenu.</p>
     </div>
@@ -53,7 +52,7 @@ const PLOCICE = [
             <span class="card-more">Pročitajte više <i aria-hidden="true">→</i></span>
             {iz.tema && !n.data.coverImage
               ? <TemaPlocice plocice={iz.plocice} class="card-art" />
-              : <div class="card-art" aria-hidden="true">
+              : <div class={`card-art${n.data.coverImage ? ' foto' : ''}`} aria-hidden="true">
                   {n.data.coverImage
                     ? <img src={n.data.coverImage} alt="" loading="lazy" />
                     : <svg viewBox="0 0 48 48"><use href={`#i-${n.data.ikona}`} /></svg>}
