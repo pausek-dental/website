@@ -17,7 +17,7 @@
     if (t[0]==='word'){ el.innerHTML = '<span>' + t[3] + '</span>'; }
     else {
       el.style.color = 'var(--' + t[1] + ')';
-      el.innerHTML = '<em>' + t[3] + '</em><svg viewBox="0 0 100 100"><use href="#t-' + t[0] + '" fill="currentColor"/></svg>';
+      el.innerHTML = '<svg viewBox="0 0 100 100"><use href="#t-' + t[0] + '" fill="currentColor"/></svg>';
     }
     m.appendChild(el);
   });

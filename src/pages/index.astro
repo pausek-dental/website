@@ -8,10 +8,8 @@ import onama from '../data/o-ordinaciji.json';
 import kontakt from '../data/kontakt.json';
 import { telHref } from '../lib/tel.js';
 import { fmtInline, paras } from '../lib/richtext.js';
-import { sveNovosti } from '../lib/novosti.js';
 
 const tel = telHref(kontakt.telefon);
-const istaknuta = (await sveNovosti()).find((n) => n.data.istaknuto);
 
 // Veliki zub u kutu svake kategorije (vrijednost iz CMS-a -> simbol + detalj).
 const ZUB = {
@@ -31,7 +29,7 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
   <div class="wrap">
     <div class="hero-txt">
       <h1 class="serif">{naslovnica.naslov}</h1>
-      <p class="lead">{naslovnica.podnaslov.split(/(\S*-\S+)/).map((d, i) => (i % 2 ? <span class="nw">{d}</span> : d))}</p>
+      <p class="lead">{naslovnica.podnaslov.replace(/\b(dr|med|dent)\.\s+/g, '$1.\u00a0').split(/(\S*-\S+)/).map((d, i) => (i % 2 ? <span class="nw">{d}</span> : d))}</p>
       <div class="acts">
         <a class="btn" href={`tel:${tel}`}>{kontakt.telefon}</a>
         <a class="btn btn-line" href="#usluge">Usluge</a>
@@ -45,7 +43,7 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
   <div class="wrap">
     <div class="sec-h rv">
       <h2 class="serif">Usluge</h2>
-      <p>{usluge.uvod}</p>
+      {usluge.uvod && <p>{usluge.uvod}</p>}
     </div>
   </div>
   <div class="svc">
@@ -72,21 +70,6 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
     })}
   </div>
 </section>
-
-{istaknuta && (
-  <section class="news">
-    <div class="wrap rv">
-      <div class="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-molar" fill="currentColor" /></svg><b>Novo</b></div>
-      <div>
-        <p class="caps">Novost u ordinaciji</p>
-        <h2 class="serif">{istaknuta.data.title}</h2>
-        {istaknuta.data.summary && <p>{istaknuta.data.summary}</p>}
-        <a class="more" href="/novosti/">Sve novosti →</a>
-      </div>
-      <a class="btn" href={`tel:${tel}`}>{kontakt.telefon}</a>
-    </div>
-  </section>
-)}
 
 <section class="sec" id="tim">
   <div class="wrap">

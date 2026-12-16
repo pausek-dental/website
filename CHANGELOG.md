@@ -7,6 +7,15 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Naslovnica bez trake novosti; Usluge bez uvoda o HZZO-u (sa sastanka)
+- Maknuta tamna traka „Novost u ordinaciji" s naslovnice (novosti su i dalje na stranici Novosti).
+- Usluge: maknuta rečenica „Dio usluga pokriva HZZO. Vanstandardne usluge naplaćuju se po posebnom cjeniku…" (polje Uvodni tekst u CMS-u sada je opcionalno i prazno).
+- CMS: kvačica kod novosti preimenovana iz „Istakni na naslovnici" u **Oznaka „Novo"** (to je sad jedino što radi). Upute (HTML + PDF) i tehnička dokumentacija usklađene.
+
+## 2026-12-16 — Novi podnaslov; zubi bez brojeva (sa sastanka)
+- Podnaslov naslovnice: **„Povjerenje građeno 3 desetljeća. Ordinacija dentalne medicine dr. Đurđica Paušek uspješno posluje od 1994. godine."** (polje Podnaslov u CMS-u). „dr." se ne odvaja od imena na kraju retka.
+- Mozaik zubi u zaglavlju: maknuti brojevi zuba (11, 13, 14…) s pločica.
+
 ## 2026-12-16 — Novi naslov naslovnice (sa sastanka)
 - Naslov naslovnice: „Ordinacija dentalne medicine" → **„Dentalna skrb kojoj se vraćate"** (polje Naslov u CMS-u, `src/data/naslovnica.json`). Naslov kartice preglednika i opis za Google ostaju „Ordinacija dentalne medicine, Zagreb" (pretraživanje).
 

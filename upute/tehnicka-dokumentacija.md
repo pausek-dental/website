@@ -65,7 +65,7 @@ Pregled bez poslužitelja: `BASE_PATH="<apsolutna putanja do dist>" npm run buil
 
 | U CMS-u | Datoteka | Koristi se na |
 |---|---|---|
-| Novosti | `src/content/novosti/*.mdoc` (`title`, `date`, `kategorija`, `summary`, `istaknuto`, `ikona`, `coverImage`) | `/novosti`, tamna traka na naslovnici (najnovija `istaknuto`) |
+| Novosti | `src/content/novosti/*.mdoc` (`title`, `date`, `kategorija`, `summary`, `istaknuto`, `ikona`, `coverImage`) | `/novosti` (`istaknuto` = oznaka „Novo" na kartici) |
 | Naslovnica (naslov) | `src/data/naslovnica.json` | vrh naslovnice |
 | Usluge | `src/data/usluge.json` (`kategorije[].stavke[]` s `ikona` i `novo`) | naslovnica, `#usluge` |
 | Tim | `src/data/tim.json` | naslovnica, `#tim` |

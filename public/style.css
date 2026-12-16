@@ -64,7 +64,6 @@
   .mosaic .t:hover svg,.mosaic .t.bump svg{transform:translateY(-7%) rotate(-8deg)}
   .mosaic .t.flip svg{transform:rotate(180deg)}
   .mosaic .t.flip:hover svg,.mosaic .t.flip.bump svg{transform:translateY(7%) rotate(172deg)}
-  .mosaic .t em{position:absolute;left:10px;top:8px;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.08em;opacity:.7}
   @keyframes pop{to{opacity:1;transform:none}}
   .mosaic .t.word{display:flex;align-items:flex-end;padding:14px;cursor:default}
   .mosaic .t.word span{position:relative;font-family:var(--serif);font-weight:700;font-size:clamp(26px,3vw,46px);line-height:.9;letter-spacing:-.03em;color:var(--cream)}
@@ -199,8 +198,7 @@
     .mosaic .t.word{padding:10px}
     .mosaic .t.word span{font-size:clamp(24px,8vw,34px)}
     .hero-txt{flex:none;padding:26px var(--pad) 30px}
-    .mosaic .t em{left:7px;top:5px;font-size:10px}
-    .hero h1{font-size:clamp(44px,13.4vw,60px);line-height:.95;margin:0 0 18px}
+      .hero h1{font-size:clamp(44px,13.4vw,60px);line-height:.95;margin:0 0 18px}
     .hero .acts{display:none}
     .sec{padding:64px 0}
     .sec-h{margin-bottom:28px}

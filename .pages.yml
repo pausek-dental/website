@@ -38,13 +38,13 @@ content:
       - name: summary
         label: Kratki sažetak
         type: text
-        description: Prikazuje se na popisu novosti i u istaknutoj traci na naslovnici.
+        description: Prikazuje se na popisu novosti.
         options:
           maxlength: 300
       - name: istaknuto
-        label: Istakni na naslovnici
+        label: Oznaka „Novo"
         type: boolean
-        description: Najnovija istaknuta novost prikazuje se u tamnoj traci na naslovnici.
+        description: Uz novost na stranici Novosti prikazuje se oznaka „Novo".
       - name: ikona
         label: Ikona (ako nema slike)
         type: select
@@ -91,8 +91,9 @@ content:
     format: json
     fields:
       - name: uvod
-        label: Uvodni tekst
+        label: Uvodni tekst (opcionalno)
         type: text
+        description: Kratki tekst uz naslov „Usluge". Može ostati prazno.
       - name: kategorije
         label: Kategorije usluga (prikazuju se kao obojeni blokovi)
         type: object
