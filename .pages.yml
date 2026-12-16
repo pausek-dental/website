@@ -177,12 +177,6 @@ content:
         label: Tekst
         type: text
         description: "Odlomci se odvajaju praznim redom. Podebljano: **tekst**."
-      - name: hzzoPokriva
-        label: Što pokriva HZZO
-        type: text
-      - name: vanstandardne
-        label: Vanstandardne usluge
-        type: text
 
   - name: kontakt
     label: Kontakt i radno vrijeme

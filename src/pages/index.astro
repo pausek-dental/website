@@ -23,7 +23,7 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
 ---
 <Base
   title="Paušek Dental — Ordinacija dentalne medicine, Zagreb"
-  description="Ordinacija dentalne medicine dr. med. dent. Đurđica Paušek, Božidarevićeva ul. 7, Zagreb. Ordinacija posluje od 1994. Ugovorna ordinacija HZZO-a. Restaurativna stomatologija, endodoncija, parodontologija, protetika i oralna kirurgija."
+  description="Ordinacija dentalne medicine Đurđica Paušek, dr. med. dent., Božidarevićeva ul. 7, Zagreb. Ordinacija posluje od 1994. Ugovorna ordinacija HZZO-a. Restaurativna stomatologija, endodoncija, parodontologija, protetika i oralna kirurgija."
 >
 <section class="hero">
   <div class="wrap">
@@ -77,15 +77,13 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
       <h2 class="serif">Tim</h2>
       <p>{tim.uvod}</p>
     </div>
-    <div class="team">
+    <div class={`team${tim.clanovi.some((c) => c.slika) ? '' : ' bez-foto'}`}>
       {tim.clanovi.map((c) => {
         // „Ime Prezime, titula" → ime kao naslov, titula manjim slovima ispod
         const [ime, titula] = c.ime.split(/,\s*(.+)/);
         return (
-          <article class="p rv">
-            <div class="ph">
-              {c.slika ? <img src={c.slika} alt={c.ime} loading="lazy" /> : <span>Fotografija</span>}
-            </div>
+          <article class={`p rv${c.slika ? '' : ' nofoto'}`}>
+            {c.slika && <div class="ph"><img src={c.slika} alt={c.ime} loading="lazy" /></div>}
             <h3>{ime}{titula && <small>{titula}</small>}</h3>
             <p>{c.uloga}</p>
           </article>
@@ -105,10 +103,6 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
     <div class="txt rv">
       <h2 class="serif">O ordinaciji</h2>
       {paras(onama.tekst).map((p) => <p set:html={p} />)}
-      <div class="hzzo">
-        <div><h3>Pokriva HZZO</h3><p>{onama.hzzoPokriva}</p></div>
-        <div><h3>Vanstandardne usluge</h3><p>{onama.vanstandardne}</p></div>
-      </div>
     </div>
   </div>
 </section>

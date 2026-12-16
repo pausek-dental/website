@@ -7,6 +7,11 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Točan naziv ordinacije; O ordinaciji bez okvira HZZO; tim bez praznih okvira (sa sastanka)
+- Naziv provjeren (stara stranica, registri): riječ je o **ordinaciji**, ne poliklinici. Svugdje ujednačeno: **„Ordinacija dentalne medicine Đurđica Paušek, dr. med. dent."** (podnaslov naslovnice, footer, O ordinaciji, opisi za Google, schema).
+- O ordinaciji: maknuti okviri „Pokriva HZZO" i „Vanstandardne usluge"; umjesto njih odlomak „Pružamo širok spektar privatnih dentalnih usluga… prema važećem cjeniku ordinacije.", a „Zahvaljujemo vam na dugogodišnjem povjerenju." je na kraju. Polja okvira maknuta iz CMS-a.
+- Tim: dok član nema fotografiju, nema ni obojenog okvira — samo ime, titula i uloga (na mobitelu kao uredan popis). Okvir se pojavi čim se doda fotografija. Upute (HTML + PDF) usklađene.
+
 ## 2026-12-16 — Tim: novi sastav, ime ispred titule (sa sastanka)
 - Tim sada: **Đurđica Paušek, dr. med. dent.**; **Marija Đurić, dr. med. dent.** (ranije Topić); **Ivona Barišić, dr. med. dent.** (nova); **Ines Ćibarić**, dentalna asistentica; **Jakica Lozančić**, dentalna asistentica. Daria Havoić Korpar maknuta (više ne radi u ordinaciji).
 - Prvo ime i prezime, pa titula: u CMS-u se upisuje „Ime Prezime, titula"; na stranici je titula manjim slovima ispod imena.

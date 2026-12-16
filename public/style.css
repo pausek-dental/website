@@ -138,11 +138,6 @@
   .arch figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:clamp(22px,2.6vw,34px);padding-top:16px;border-top:1px solid rgba(255,253,248,.25);font-family:var(--serif);font-weight:700;font-size:clamp(22px,2vw,28px);letter-spacing:-.015em}
   .about h2{font-size:clamp(36px,4.2vw,58px);margin-bottom:26px}
   .about .txt p{color:var(--ink-2);margin-bottom:16px;max-width:36em}
-  .hzzo{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;border-top:2px solid var(--ink)}
-  .hzzo div{padding:20px 22px 4px 0}
-  .hzzo div+div{padding-left:22px;border-left:1px solid var(--line)}
-  .hzzo h3{font-size:15px;font-weight:600;margin-bottom:8px}
-  .hzzo p{font-size:15px!important;margin:0!important}
 
   /* kontakt */
   .contact{background:var(--coral);color:var(--ink)}
@@ -229,9 +224,6 @@
     .p h3{font-size:22px;margin-top:16px}
     .about .wrap{gap:36px}
     .about h2{font-size:38px;margin-bottom:18px}
-    .hzzo{grid-template-columns:1fr}
-    .hzzo div{padding-right:0}
-    .hzzo div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
     .contact .wrap{gap:36px;padding-top:64px;padding-bottom:64px}
     .contact h2{font-size:52px}
     .contact .big{font-size:36px;margin-top:18px}
@@ -415,3 +407,13 @@
     .art-ic{width:64px;top:30px;bottom:auto}
   }
   @media (prefers-reduced-motion:reduce){.nh-tiles .t{opacity:1;transform:none}}
+
+  /* tim bez fotografije: nema okvira, samo ime / titula / uloga */
+  .p.nofoto{border-top:2px solid var(--ink);padding-top:18px}
+  .p.nofoto h3{margin-top:0}
+  .team.bez-foto{row-gap:clamp(28px,3vw,44px)}
+  @media (max-width:960px){.team.bez-foto{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){
+    .team.bez-foto{display:grid;grid-template-columns:1fr;gap:22px;overflow:visible;margin:0;padding:0}
+    .team.bez-foto .p{flex:none}
+  }
