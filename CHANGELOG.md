@@ -7,6 +7,12 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Treća revizija (vlastita + nezavisni recenzent)
+- Pravila privatnosti prerađena: GitHub kao samostalni voditelj obrade i CDN Fastly; za prijenos izvan EU-a navedene odluke Komisije (2023/1795 i 2021/914) i gdje su objavljene; za podatke pacijenata dodane osnove iz čl. 6. (b) i (c) uz čl. 9., profesionalna tajna (čl. 27. Zakona o dentalnoj medicini); točni nazivi iz hrvatskog teksta GDPR-a („prije sklapanja ugovora“, „zdravstvene skrbi“, „treće strane“, „pritužba“); odvojene osnove za dogovor termina i ostale upite; Google Ireland Limited i ostale vanjske poveznice; adresa /admin; besplatnost prava i rok „od zaprimanja zahtjeva“; jezični ispravci (npr. „IP-adresa“, „o pojedinostima je najbolje razgovarati“).
+- Impressum: pojam iz zakona („davatelj usluga informacijskog društva“), država odobrenja profesionalnog naziva, nadzor HZZO-a nad ugovornim obvezama, ispravljena rečenica o OpenStreetMapu.
+- Sigurnost: slike se smiju učitavati samo s iste stranice (CSP), pa obećanje „bez vanjskih poslužitelja“ ne može slučajno postati netočno.
+- Upute za uređivanje: slike samo učitavati, pravila Komore za oglašavanje, popusti (uvjeti; ne ispod najniže cijene Komore), pristanak djelatnika.
+
 ## 2026-12-16 — Druga, potpuna provjera usklađenosti (primarni izvori)
 - **Ispravljeno:** adresa AZOP-a (Ulica Metela Ožegovića 16 — prema službenoj stranici azop.hr; dodan i telefon) i naziv zakona u Impressumu (Zakon o dentalnoj medicini).
 - Pravila privatnosti: navedeni točni mehanizmi prijenosa podataka koje GitHub koristi (standardne ugovorne klauzule EK i Okvir za privatnost podataka EU–SAD).
