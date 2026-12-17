@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-17 — Revizija, krug 8 (završni)
+- Nezavisna provjera bez ijedne pogreške: službeni hrvatski tekst GDPR-a (Ured za publikacije EU), Pravilnik HKDM o oglašavanju (čl. 8.–10.) i Kodeks dentalne etike (čl. 45.–47.), svi citirani zakoni, AZOP, Ministarstvo zdravstva, izvori GitHuba; konfiguracija, poveznice, SEO, pristupačnost (axe-core WCAG 2.1 A/AA na 1400 i 390 px bez grešaka, kontrast svih kombinacija, tipkovnica, animacije < 5 s).
+
 ## 2026-12-17 — Revizija, krug 7
 - Animacije zubi sada sigurno završe unutar 5 s (prije ~5,5 s s povratkom u položaj): mozaik u zaglavlju 3 skoka, val u plavom luku 3,6 s; niz se ne nastavlja ako se stranica pomakne pa vrati.
 - Ostalo (pravni tekstovi, svi citirani članci, poveznice, konfiguracija, kontrast svih kombinacija) bez pogrešaka.
