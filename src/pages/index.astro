@@ -119,7 +119,7 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
 </section>
 
 <section class="mapsec" id="karta" aria-label={`Karta: ${kontakt.adresa}`}>
-  <a class="map" href={mapsUrl} target="_blank" rel="noopener" aria-label={`Paušek Dental: upute do ordinacije, ${kontakt.adresa} (otvara Google Karte)`}>
+  <a class="map" href={mapsUrl} target="_blank" rel="noopener" aria-label={`Paušek Dental, ${kontakt.adresa} – upute do ordinacije (otvara Google Karte)`}>
     <Fragment set:html={kartaSvg} />
     <span class="pin" aria-hidden="true"></span>
     <span class="lbl">Paušek Dental<small>{kontakt.adresa.replace(', Zagreb', '')}</small></span>

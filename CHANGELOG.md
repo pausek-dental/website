@@ -7,6 +7,11 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-17 — Revizija, krug 9
+- Ponovna nezavisna provjera bez pogrešaka (uz axe-core na 1280/390/320 px i probnu izgradnju sa svih 6 tema i 9 boja).
+- Upute za urednike (pravila Komore): tekst usklađen s doslovnim Kodeksom (NN 67/2019) — čl. 47. zabranjuje prezentacije pacijenata (make over, nagradne igre) kojima se medicinska dokumentacija iznosi u javnost radi promocije, čl. 18. marketinško iznošenje profesionalne tajne ni uz pristanak; „bez prije/poslije“ sada je jasno navedeno kao preporuka koja iz toga slijedi.
+- Poveznica na karti: naziv za čitače zaslona istim redom kao vidljivi tekst.
+
 ## 2026-12-17 — Revizija, krug 8 (završni)
 - Nezavisna provjera bez ijedne pogreške: službeni hrvatski tekst GDPR-a (Ured za publikacije EU), Pravilnik HKDM o oglašavanju (čl. 8.–10.) i Kodeks dentalne etike (čl. 45.–47.), svi citirani zakoni, AZOP, Ministarstvo zdravstva, izvori GitHuba; konfiguracija, poveznice, SEO, pristupačnost (axe-core WCAG 2.1 A/AA na 1400 i 390 px bez grešaka, kontrast svih kombinacija, tipkovnica, animacije < 5 s).
 
