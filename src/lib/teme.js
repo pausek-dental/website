@@ -14,7 +14,7 @@ export const TEME = {
     ],
   },
   uskrs: {
-    naziv: 'Uskrs', boja: 'lila', inicijal: 'coral', navodnik: 'b-zelena',
+    naziv: 'Uskrs', boja: 'lila', inicijal: 'b-zelena', navodnik: 'b-zelena',
     plocice: [
       ['u-jaje', 'butter', 'blush', 'cobalt', 'paper'],
       ['u-zec', 'mint', 'paper', 'blush', 'ink'],
@@ -23,7 +23,7 @@ export const TEME = {
     ],
   },
   popust: {
-    naziv: 'Popust / akcija', boja: 'tamna', inicijal: 'coral', navodnik: 'coral',
+    naziv: 'Popust / akcija', boja: 'tamna', inicijal: 'b-crvena', navodnik: 'coral',
     plocice: [
       ['p-postotak', 'butter', 'ink', 'ink', 'ink'],
       ['p-etiketa', 'paper', 'coral', 'paper', 'ink'],
@@ -41,7 +41,7 @@ export const TEME = {
     ],
   },
   ljeto: {
-    naziv: 'Ljeto / godišnji odmor', boja: 'plava', inicijal: 'coral', navodnik: 'cobalt',
+    naziv: 'Ljeto / godišnji odmor', boja: 'plava', inicijal: 'cobalt', navodnik: 'cobalt',
     plocice: [
       ['l-sunce', 'butter', 'coral', 'coral', 'coral'],
       ['l-val', 'mint', 'cobalt', 'cobalt', 'cobalt'],

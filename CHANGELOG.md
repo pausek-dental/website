@@ -7,6 +7,13 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-17 — Revizija, krug 6
+- Pristupačnost: animacije više ne traju beskonačno (WCAG 2.2.2) — zubi u zaglavlju i u plavom luku te blagdanska zvijezda pokrenu se jednom (do 5 s), poslije reagiraju samo na prijelaz mišem.
+- Inicijal članka za teme Uskrs (zelena), Popust (crvena) i Ljeto (plava) — koraljna je na krem podlozi imala premalen kontrast.
+- Prijelaz mišem na „← Sve novosti“ u obojenom zaglavlju i na velikom broju telefona u Kontaktu više ne mijenja boju teksta (kontrast), nego podcrta / obrub.
+- Poveznica na karti: naziv za čitače zaslona sadrži vidljivi tekst „Paušek Dental“.
+- Dokumentacija: kolačići su ZEK čl. 43. st. 4. (ne čl. 100.); teme nemaju više polje „oznaka“; pločica citata je u boji teme.
+
 ## 2026-12-17 — Revizija, krug 5
 - **CMS: `.pages.yml` nije bio ispravan YAML** (od 16. 12. u 21:01, polje „Potpis slike“: „Foto: …“ bez navodnika) — popravljeno. Build sada prvo provjerava `.pages.yml` (`scripts/provjeri-pages-yml.mjs`) i staje ako je neispravan.
 - Pristupačnost (WCAG AA, kontrast ≥ 4,5 : 1) za boje novosti koje se još ne vide, ali se mogu odabrati: sažetak i datum na koraljnoj i lila podlozi tamniji, na zelenoj puna bijela; kategorija na kartici bez prozirnosti; brojevi zuba u ilustraciji „Ordinacija od 1994.“ svjetliji.

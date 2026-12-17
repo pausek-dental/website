@@ -25,9 +25,11 @@
   // vidljivost se prati samo u skripti (svojstvo _vid), bez klasa na stranici: promjena klase usred scrolla
   // tjera Safari da preračuna cijeli dio stranice, što je stvaralo trzaj kod usluga
   var vidljivo = function(el){ return el && el._vid !== false && !document.hidden; };
+  // poskakivanje samo prvih ~5 s vidljivosti (WCAG 2.2.2), poslije samo na prijelaz mišem / dodir
   if (m && !reduce){
-    setInterval(function(){
+    var nm = 0, im = setInterval(function(){
       if (!vidljivo(m)) return;
+      if (++nm > 4) { clearInterval(im); return; }
       var c = m.querySelectorAll('.t:not(.word)'), el = c[Math.floor(Math.random()*c.length)];
       el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 900);
     }, 1000);
@@ -50,7 +52,8 @@
   if (all.length && !reduce){
     var k = 0;
     var smile = document.getElementById('smile-u');
-    setInterval(function(){ if (!vidljivo(smile && smile.closest('section'))) return; var el = all[k++ % all.length]; el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 450); }, 220);
+    // jedan val preko svih zubi (24 × 190 ms ≈ 4,8 s), pa mirno — WCAG 2.2.2
+    var iz = setInterval(function(){ if (!vidljivo(smile && smile.closest('section'))) return; if (k >= all.length) { clearInterval(iz); return; } var el = all[k++]; el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 450); }, 190);
   }
 
   // --- radno vrijeme uživo (Europe/Zagreb) ---
