@@ -14,7 +14,7 @@
     --coral:#EE7A58; --butter:#F4CD4C; --mint:#92D2B5; --blush:#F2B8A6;
     --ink:#161D33;
     /* paleta tema novosti (src/lib/teme.js): lila (Uskrs); blagdanska crvena, zelena, jela, medenjak, zlatna */
-    --t-lila:#C3B1E6; --b-crvena:#B3262C; --b-zelena:#2C7A4B; --b-jela:#123F2B; --b-medenjak:#B5753F; --b-zlatna:#F2C14E; --ink-2:#454B5E; --muted:#787C88; --line:#D9D1BF;
+    --t-lila:#C3B1E6; --b-crvena:#B3262C; --b-zelena:#2C7A4B; --b-jela:#123F2B; --b-medenjak:#B5753F; --b-zlatna:#F2C14E; --ink-2:#454B5E; --muted:#5F6370; --line:#D9D1BF;
     --serif:Playfair,Georgia,serif; --sans:Schibsted,system-ui,sans-serif;
     --pad:clamp(20px,4.5vw,64px); --ease:cubic-bezier(.2,.75,.15,1);
   }
@@ -30,6 +30,10 @@
   h1,h2,h3,p,ul{margin:0}
   ul{padding:0;list-style:none}
   :focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+  /* fokus vidljiv i na obojenim podlogama (WCAG 2.4.7 / 1.4.11) */
+  footer :focus-visible{outline-color:var(--paper)}
+  .contact :focus-visible,.ncta :focus-visible{outline-color:var(--ink)}
+  .art-h :focus-visible,.nb :focus-visible{outline-color:currentColor}
   /* dodir/klik: bez sivog „bljeska" preglednika; umjesto njega naš odziv (logo i gumb izbornika) */
   html{-webkit-tap-highlight-color:transparent}
   .mark,.menu-btn{-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -306,8 +310,8 @@
   .map .pin{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 6px rgba(35,71,176,.22),0 0 0 14px rgba(35,71,176,.10)}
   .map .lbl{position:absolute;left:50%;top:50%;transform:translate(26px,-50%);background:var(--ink);color:var(--cream);padding:12px 16px;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.15;white-space:nowrap}
   .map .lbl small{display:block;font-family:var(--sans);font-weight:400;color:#B8B6AE;font-size:13px;margin-top:3px}
-  .mapsec .osm{position:absolute;left:8px;bottom:6px;z-index:2;font-size:11px;color:var(--ink-2);opacity:.75;text-decoration:none}
-  .mapsec .osm:hover{opacity:1;text-decoration:underline}
+  .mapsec .osm{position:absolute;left:8px;bottom:6px;z-index:2;font-size:11px;color:var(--ink-2);text-decoration:none}
+  .mapsec .osm:hover{text-decoration:underline}
   .map .go{position:absolute;right:var(--pad);bottom:24px;background:var(--cobalt);color:#fff;font-weight:600;font-size:14px;padding:13px 20px;border-radius:4px;transition:background .2s,transform .25s var(--ease)}
   .map:hover .go{background:var(--cobalt-deep);transform:translateY(-2px)}
 

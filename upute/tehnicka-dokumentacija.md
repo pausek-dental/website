@@ -87,7 +87,7 @@ Popisi u CMS-u (`kategorije`, `stavke`, `clanovi`, `radnoVrijeme`) su sklopljeni
 
 **Nova ikona usluge:** dodati simbol `i-<ključ>` u `Sprite.astro` i ključ u obje liste `values` u `.pages.yml` (novosti → `ikona`, usluge → `stavke` → `ikona`).
 
-`radnoVrijeme[].dan` mora biti puni naziv dana (Ponedjeljak…Nedjelja) — po njemu `site.js` ističe današnji dan, a `Base.astro` gradi `openingHours` za schema.org (vrijeme se čita regexom `HH:MM … HH:MM`, dodatak „h" ne smeta).
+`radnoVrijeme[].dan` mora biti puni naziv dana (Ponedjeljak…Nedjelja) — po njemu `site.js` ističe današnji dan, a `Base.astro` gradi `openingHours` za schema.org (vrijeme se čita regexom `HH:MM … HH:MM`, dodatak „h" ne smeta). Adresa za schema.org također se uzima iz `adresa`: dio prije prvog zareza je `streetAddress`, ostatak `addressLocality` (zadano „Zagreb“) — zato `adresa` treba ostati u obliku „Ulica i broj, Grad“.
 
 Adresa novosti nastaje iz imena datoteke. Preimenovanje datoteke mijenja adresu i ruši stare poveznice.
 

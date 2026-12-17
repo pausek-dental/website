@@ -43,8 +43,9 @@ const schema = {
   image: `${siteUrl}/og-image.png`,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Božidarevićeva ulica 7',
-    addressLocality: 'Zagreb',
+    // iz kontakt.json („Ulica br., Grad“), da se uz CMS mijenja i u podacima za tražilice
+    streetAddress: kontakt.adresa.split(',')[0].trim(),
+    addressLocality: kontakt.adresa.split(',').slice(1).join(',').trim() || 'Zagreb',
     addressCountry: 'HR',
   },
   openingHours: kontakt.radnoVrijeme

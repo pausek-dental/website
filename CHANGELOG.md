@@ -7,6 +7,12 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-16 — Revizija, krug 4
+- Pravna provjera ponovno bez pogrešaka.
+- Pristupačnost (WCAG AA): sivi tekst (uloge u timu, potpis slike, opisi) tamniji — kontrast ≥ 4,5 : 1; oznaka „© OpenStreetMap“ bez prozirnosti; okvir fokusa vidljiv i na obojenim podlogama (podnožje, Kontakt, zaglavlja novosti, traka s novošću); vodoravni popis tima na mobitelu dostupan i tipkovnicom.
+- Adresa u podacima za tražilice (schema.org) sada se uzima iz Kontakta u CMS-u, kako upute i navode.
+- Novost „Trideset i dvije godine…“: hrvatski navodnici („…“).
+
 ## 2026-12-16 — Revizija, krug 3 (završni)
 - Pravna provjera: svaki navod na obje pravne stranice potvrđen doslovnim citatom iz primarnog izvora — **bez pogrešaka**.
 - Pristupačnost (WCAG AA): oznake „E-mail“ i „Adresa“ u mobilnom izborniku dovoljno kontrastne; poveznice u okviru s podacima o ordinaciji podcrtane (ne razlikuju se samo bojom); naziv poveznice adrese u izborniku podudara se s vidljivim tekstom.
