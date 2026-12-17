@@ -7,6 +7,10 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-17 — Revizija, krug 7
+- Animacije zubi sada sigurno završe unutar 5 s (prije ~5,5 s s povratkom u položaj): mozaik u zaglavlju 3 skoka, val u plavom luku 3,6 s; niz se ne nastavlja ako se stranica pomakne pa vrati.
+- Ostalo (pravni tekstovi, svi citirani članci, poveznice, konfiguracija, kontrast svih kombinacija) bez pogrešaka.
+
 ## 2026-12-17 — Revizija, krug 6
 - Pristupačnost: animacije više ne traju beskonačno (WCAG 2.2.2) — zubi u zaglavlju i u plavom luku te blagdanska zvijezda pokrenu se jednom (do 5 s), poslije reagiraju samo na prijelaz mišem.
 - Inicijal članka za teme Uskrs (zelena), Popust (crvena) i Ljeto (plava) — koraljna je na krem podlozi imala premalen kontrast.

@@ -25,11 +25,14 @@
   // vidljivost se prati samo u skripti (svojstvo _vid), bez klasa na stranici: promjena klase usred scrolla
   // tjera Safari da preračuna cijeli dio stranice, što je stvaralo trzaj kod usluga
   var vidljivo = function(el){ return el && el._vid !== false && !document.hidden; };
-  // poskakivanje samo prvih ~5 s vidljivosti (WCAG 2.2.2), poslije samo na prijelaz mišem / dodir
+  // WCAG 2.2.2: samopokretni pokret mora stati unutar 5 s. Tri skoka (1., 2., 3. s; zadnji se vrati do ~4,5 s),
+  // a niz se ne nastavlja kasnije: računa se stvarno vrijeme od prvog skoka. Poslije samo prijelaz mišem / dodir.
   if (m && !reduce){
-    var nm = 0, im = setInterval(function(){
+    var nm = 0, tm = 0, im = setInterval(function(){
+      if (tm && Date.now() - tm > 2500) { clearInterval(im); return; }
       if (!vidljivo(m)) return;
-      if (++nm > 4) { clearInterval(im); return; }
+      if (!tm) tm = Date.now();
+      if (++nm > 3) { clearInterval(im); return; }
       var c = m.querySelectorAll('.t:not(.word)'), el = c[Math.floor(Math.random()*c.length)];
       el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 900);
     }, 1000);
@@ -52,8 +55,9 @@
   if (all.length && !reduce){
     var k = 0;
     var smile = document.getElementById('smile-u');
-    // jedan val preko svih zubi (24 × 190 ms ≈ 4,8 s), pa mirno — WCAG 2.2.2
-    var iz = setInterval(function(){ if (!vidljivo(smile && smile.closest('section'))) return; if (k >= all.length) { clearInterval(iz); return; } var el = all[k++]; el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 450); }, 190);
+    // jedan val preko svih zubi: 24 × 150 ms = 3,6 s, zadnji se vrati do ~4,6 s — WCAG 2.2.2 (< 5 s);
+    // ako sekcija izađe iz prikaza usred vala, val se ne nastavlja (stvarno vrijeme od prvog zuba)
+    var tz = 0, iz = setInterval(function(){ if (k >= all.length || (tz && Date.now() - tz > 3500)) { clearInterval(iz); return; } if (!vidljivo(smile && smile.closest('section'))) return; if (!tz) tz = Date.now(); var el = all[k++]; el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 450); }, 150);
   }
 
   // --- radno vrijeme uživo (Europe/Zagreb) ---
