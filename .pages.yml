@@ -38,9 +38,9 @@ content:
         options:
           maxlength: 300
       - name: istaknuto
-        label: Oznaka „Novo"
+        label: Oznaka „Novo“
         type: boolean
-        description: Uz novost na stranici Novosti prikazuje se oznaka „Novo".
+        description: Uz novost na stranici Novosti prikazuje se oznaka „Novo“.
       - name: tema
         label: Tema
         type: select
@@ -64,7 +64,7 @@ content:
         label: Boja
         type: select
         default: automatska
-        description: Boja podloge zaglavlja, kartice i trake na naslovnici. „Automatska" = boja teme (kod standardne teme uobičajene boje stranice).
+        description: Boja podloge zaglavlja, kartice i trake na naslovnici. „Automatska“ = boja teme (kod standardne teme uobičajene boje stranice).
         options:
           values:
             - value: automatska
@@ -103,7 +103,7 @@ content:
       - name: coverPotpis
         label: Potpis slike (opcionalno)
         type: string
-        description: Kratko ispod slike, npr. „Foto: Ivan Horvat" ili „Foto: Unsplash". Ostavite prazno ako nije potrebno.
+        description: 'Kratko ispod slike, npr. „Foto: Ivan Horvat“ ili „Foto: Unsplash“. Ostavite prazno ako nije potrebno.'
       - name: body
         label: Sadržaj
         type: rich-text
@@ -192,7 +192,7 @@ content:
       - name: uvod
         label: Uvodni tekst (opcionalno)
         type: text
-        description: Kratki tekst uz naslov „Usluge". Može ostati prazno.
+        description: Kratki tekst uz naslov „Usluge“. Može ostati prazno.
       - name: kategorije
         label: Kategorije usluga (prikazuju se kao obojeni blokovi)
         type: object
@@ -229,7 +229,7 @@ content:
                 options:
                   values: [ispun, hzzo, endodoncija, kamenac, poliranje, pjeskarenje, most, proteza, materijali, ekstrakcija, sivanje, implantat]
               - name: novo
-                label: Oznaka „Novo"
+                label: Oznaka „Novo“
                 type: boolean
 
   - name: tim
@@ -258,7 +258,7 @@ content:
             label: Ime i prezime, titula
             type: string
             required: true
-            description: Prvo ime i prezime, pa titula iza zareza, npr. „Marija Đurić, dr. med. dent." Titula se prikazuje manjim slovima ispod imena.
+            description: Prvo ime i prezime, pa titula iza zareza, npr. „Marija Đurić, dr. med. dent.“ Titula se prikazuje manjim slovima ispod imena.
           - name: uloga
             label: Uloga
             type: string

@@ -15,7 +15,7 @@ const novosti = defineCollection({
     boja: z.enum(['automatska', 'zuta', 'koraljna', 'mint', 'ruzicasta', 'lila', 'plava', 'crvena', 'zelena', 'tamna']).catch('automatska'),
     ikona: z.string().nullish().transform((v) => v || 'endodoncija'),
     coverImage: z.string().nullish().transform((v) => v || null),
-    // Potpis ispod naslovne slike (npr. „Foto: Ivan Horvat"); opcionalno.
+    // Potpis ispod naslovne slike (npr. „Foto: Ivan Horvat“); opcionalno.
     coverPotpis: z.string().nullish().transform((v) => v ?? ''),
   }),
 });

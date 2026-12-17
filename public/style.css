@@ -150,7 +150,7 @@
   .smile.u .tooth svg{transform:rotate(180deg)}
   .smile.u .tooth:hover svg,.smile.u .tooth.bump svg{transform:rotate(180deg) translateY(-5%)}
   .smile.l .tooth:hover svg,.smile.l .tooth.bump svg{transform:translateY(-5%)}
-  .smile .tooth b{font-size:clamp(9px,1.9cqw,11px);font-weight:600;letter-spacing:.02em;color:rgba(255,253,248,.62)}
+  .smile .tooth b{font-size:clamp(9px,1.9cqw,11px);font-weight:600;letter-spacing:.02em;color:rgba(255,253,248,.8)} /* 62 % = 4,1 : 1 na kobaltnoj */
   .arch figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:clamp(22px,2.6vw,34px);padding-top:16px;border-top:1px solid rgba(255,253,248,.25);font-family:var(--serif);font-weight:700;font-size:clamp(22px,2vw,28px);letter-spacing:-.015em}
   .about h2{font-size:clamp(36px,4.2vw,58px);margin-bottom:26px}
   .about .txt p{color:var(--ink-2);margin-bottom:16px;max-width:36em}
@@ -387,9 +387,10 @@
   .card-in{padding-right:calc(var(--aw) + clamp(56px,7vw,104px))}
   .card-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;font-weight:600;letter-spacing:.04em;min-height:24px}
   .card .tag,.art-rubrika .tag{background:var(--ink);color:var(--butter);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:3px}
-  .card-kat{margin-top:22px;opacity:.72}
+  .card-kat{margin-top:22px}
   .card h2{font-size:clamp(38px,4.8vw,74px);margin:14px 0 18px;max-width:12em}
   .card-sum{max-width:36em;color:var(--ink-2)}
+  .card:nth-child(4n) .card-sum{color:var(--ink)} /* --ink-2 na koraljnoj = 3,1 : 1 */
   .card-more{align-self:flex-start;margin-top:auto;padding-top:30px;font-weight:600;display:inline-flex;gap:8px}
   .card-more i{font-style:normal;transition:transform .35s var(--ease)}
   .card-in:hover .card-more i{transform:translateX(6px)}
@@ -474,7 +475,9 @@
   .boja{--tf:var(--ink);--tf2:var(--ink-2);--tl:rgba(22,29,51,.3);--tk:var(--cobalt-deep)}
   .boja.na-tamnom{--tf:var(--paper);--tf2:rgba(255,253,248,.86);--tl:rgba(255,253,248,.4);--tk:var(--butter)}
   .boja-zuta{--tb:var(--butter)} .boja-koraljna{--tb:var(--coral)} .boja-mint{--tb:var(--mint)} .boja-ruzicasta{--tb:var(--blush)} .boja-lila{--tb:var(--t-lila)}
+  .boja-koraljna,.boja-lila{--tf2:var(--ink)} /* --ink-2 na koraljnoj 3,1 : 1, na lila 4,4 : 1 */
   .boja-plava{--tb:var(--cobalt)} .boja-crvena{--tb:var(--b-crvena)} .boja-zelena{--tb:var(--b-zelena)} .boja-tamna{--tb:var(--ink)}
+  .boja-zelena.na-tamnom{--tf2:var(--paper)} /* 86 % papira na zelenoj = 4,3 : 1 */
   .card.boja .card-in,.card.boja:nth-child(n) .card-in{background:var(--tb);color:var(--tf)}
   .card.boja .card-sum{color:var(--tf2)}
   .card.na-tamnom .tag{background:var(--paper);color:var(--ink)}

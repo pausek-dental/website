@@ -1,4 +1,4 @@
-// Teme novosti (polje „Tema" u CMS-u) i boje (polje „Boja").
+// Teme novosti (polje „Tema“ u CMS-u) i boje (polje „Boja“).
 // Tema = gotov predložak: boja podloge (zaglavlje članka, kartica u Novostima, traka na naslovnici),
 // naglasak u tekstu (inicijal, pločica navodnika) i četiri pločice u stilu mozaika zubi.
 // Pločica: [simbol iz Sprite.astro, podloga, crtež (currentColor), --ib, --id] — sve su imena CSS varijabli.

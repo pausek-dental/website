@@ -16,7 +16,7 @@ const { Content } = await render(n);
 const tel = telHref(kontakt.telefon);
 const iz = izgledNovosti(n.data);
 
-// Datum u zaglavlju članka ispisuje se riječima („16. prosinca 2026."), kao u tiskanom časopisu.
+// Datum u zaglavlju članka ispisuje se riječima („16. prosinca 2026.“), kao u tiskanom časopisu.
 const datumDugi = (d: Date) =>
   new Intl.DateTimeFormat('hr-HR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
 
@@ -29,7 +29,7 @@ const prviTekst = golo(prviOdlomak);
 // Sažetak se prikazuje kao podnaslov (standfirst) samo ako ne ponavlja prvi odlomak doslovno.
 const norm = (s: string) => golo(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const standfirst = n.data.summary && !norm(prviTekst).startsWith(norm(n.data.summary)) ? n.data.summary : '';
-// Kratak prvi odlomak dobiva inicijal od dva retka (inače četiri), da ne „visi" ispod teksta.
+// Kratak prvi odlomak dobiva inicijal od dva retka (inače četiri), da ne „visi“ ispod teksta.
 const inicijal = (prviTekst.length < 170 ? 'ini-2' : 'ini-3')
   + (/^[„“”"'‘’«»([–—-]/.test(prviTekst) ? ' ini-navod' : '');
 ---

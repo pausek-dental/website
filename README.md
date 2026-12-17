@@ -13,9 +13,9 @@ Web stranica Ordinacije dentalne medicine dr. med. dent. Đurđica Paušek. Stat
 
 1. Otvori `/admin` i prijavi se GitHub računom koji ima pristup repozitoriju.
 2. Uredi što treba:
-   - **Novosti** — dodaj, uredi ili obriši objavu; „Oznaka „Novo“" dodaje oznaku na kartici; traku s najnovijom novošću na naslovnici uključuje „Naslovnica → Prikaži najnoviju novost ispod naslova"
+   - **Novosti** — dodaj, uredi ili obriši objavu; polje Oznaka „Novo“ dodaje oznaku na kartici; traku s najnovijom novošću na naslovnici uključuje „Naslovnica → Prikaži najnoviju novost ispod naslova“
    - **Naslovnica** — glavni naslov i tekst ispod njega
-   - **Usluge** — kategorije, usluge, ikona uz svaku uslugu, oznaka „Novo"
+   - **Usluge** — kategorije, usluge, ikona uz svaku uslugu, oznaka „Novo“
    - **Tim** — članovi i fotografije (uspravne, npr. 1200×1500)
    - **O ordinaciji** — tekst, što pokriva HZZO, vanstandardne usluge
    - **Kontakt i radno vrijeme**

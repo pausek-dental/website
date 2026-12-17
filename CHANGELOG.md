@@ -7,6 +7,12 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-17 — Revizija, krug 5
+- **CMS: `.pages.yml` nije bio ispravan YAML** (od 16. 12. u 21:01, polje „Potpis slike“: „Foto: …“ bez navodnika) — popravljeno. Build sada prvo provjerava `.pages.yml` (`scripts/provjeri-pages-yml.mjs`) i staje ako je neispravan.
+- Pristupačnost (WCAG AA, kontrast ≥ 4,5 : 1) za boje novosti koje se još ne vide, ali se mogu odabrati: sažetak i datum na koraljnoj i lila podlozi tamniji, na zelenoj puna bijela; kategorija na kartici bez prozirnosti; brojevi zuba u ilustraciji „Ordinacija od 1994.“ svjetliji.
+- Upute: jedinstveno pravilo za veličinu fotografija (naslovna slika novosti 2000 px, ostale 1600 px).
+- Hrvatski navodnici („…“) u uputama, README-u, CMS-u i komentarima.
+
 ## 2026-12-16 — Revizija, krug 4
 - Pravna provjera ponovno bez pogrešaka.
 - Pristupačnost (WCAG AA): sivi tekst (uloge u timu, potpis slike, opisi) tamniji — kontrast ≥ 4,5 : 1; oznaka „© OpenStreetMap“ bez prozirnosti; okvir fokusa vidljiv i na obojenim podlogama (podnožje, Kontakt, zaglavlja novosti, traka s novošću); vodoravni popis tima na mobitelu dostupan i tipkovnicom.
@@ -46,7 +52,7 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 - Provjereno i bez potrebe za izmjenom: zakon o pristupačnosti (ne primjenjuje se), kolačići, oglašavanje. Tablica s izvorima u tehničkoj dokumentaciji.
 
 ## 2026-12-16 — Karta: XV. gimnazija na stvarnom mjestu
-- Ilustracija kalkulatora s natpisom „XV. gimnazija" na karti stajala je oko 80 m zapadno od škole (na ulici Jordanovac); sada stoji na samoj školi (Jordanovac 8, prema OpenStreetMapu). Pin, natpisi ulica i žirafa su nepromijenjeni.
+- Ilustracija kalkulatora s natpisom „XV. gimnazija“ na karti stajala je oko 80 m zapadno od škole (na ulici Jordanovac); sada stoji na samoj školi (Jordanovac 8, prema OpenStreetMapu). Pin, natpisi ulica i žirafa su nepromijenjeni.
 
 ## 2026-12-16 — Provjera usklađenosti; Impressum
 - Pravila privatnosti dopunjena prema čl. 12. i 13. GDPR-a: GitHub ne navodi rok čuvanja zapisa, e-pošta se čuva kod pružatelja usluge e-pošte, davanje podataka nije obveza (ali bez njih nema odgovora), rok odgovora može se produljiti za dva mjeseca, moguća potvrda identiteta.
@@ -61,10 +67,10 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 - Na iPhoneu su se blokovi usluga (osim Protetike) pojavljivali naglo: dok stranica nakon zamaha klizi, iOS kasni s javljanjem skripti da je blok ušao na ekran, pa je blok bio proziran i onda iskočio. Sada je pojavljivanje CSS animacija vezana uz položaj scrolla (`animation-timeline: view()`, Safari iOS 26+ i Chrome): blok se pretapa i podiže točno koliko je ušao na ekran, bez čekanja na skriptu. Stariji preglednici koriste dosadašnji način.
 
 ## 2026-12-16 — Bez rastavljanja riječi u naslovima
-- Naslovi i podnaslovi više ne rastavljaju riječi crticom (npr. „go-dine"): cijela riječ uvijek ide u novi red. Samo riječ koja je sama šira od cijelog reda (npr. dugi link) prelomi se da ne izađe iz okvira. Vrijedi za sve naslove na stranici.
+- Naslovi i podnaslovi više ne rastavljaju riječi crticom (npr. „go-dine“): cijela riječ uvijek ide u novi red. Samo riječ koja je sama šira od cijelog reda (npr. dugi link) prelomi se da ne izađe iz okvira. Vrijedi za sve naslove na stranici.
 
 ## 2026-12-16 — Usluge: uklonjen pravi uzrok trzaja (Parodontologija, Oralna kirurgija)
-- Trzale su točno ta dva bloka jer su se pojavljivali u istom trenutku kad je stranica mijenjala oznaku „izvan ekrana" (`.van`) na drugom dijelu: traka s novošću izlazila je s vrha dok ulazi Parodontologija, a odjeljak „O ordinaciji" (osmijeh s 24 zuba) ulazio dok ulazi Oralna kirurgija. Svaka takva promjena tjerala je Safari da preračuna cijeli taj dio usred scrolla. Protetika se pojavljuje kad se ništa od toga ne događa, zato je bila glatka.
+- Trzale su točno ta dva bloka jer su se pojavljivali u istom trenutku kad je stranica mijenjala oznaku „izvan ekrana“ (`.van`) na drugom dijelu: traka s novošću izlazila je s vrha dok ulazi Parodontologija, a odjeljak „O ordinaciji“ (osmijeh s 24 zuba) ulazio dok ulazi Oralna kirurgija. Svaka takva promjena tjerala je Safari da preračuna cijeli taj dio usred scrolla. Protetika se pojavljuje kad se ništa od toga ne događa, zato je bila glatka.
 - Oznaka `.van` i pravilo koje je pauziralo CSS animacije uklonjeni; vidljivost se prati samo u skripti (bez promjena na stranici), a intervali mozaika i osmijeha i dalje rade samo dok su na ekranu. Osmijeh kreće tek kad je dobrim dijelom vidljiv.
 
 ## 2026-12-16 — Glatko pojavljivanje blokova usluga u Safariju
@@ -73,26 +79,26 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 ## 2026-12-16 — Vraćena animacija blokova usluga
 - Blokovi usluga opet se pri scrollu lagano pojavljuju (pretapanje + mali pomak). Bila je privremeno isključena dok se tražio uzrok trzanja u Safariju (uzrok su bile ugniježđene ikone, riješeno u `src/lib/ikone.js`).
 
-## 2026-12-16 — Novosti: bez „Iz ordinacije"; fotografija na mobilnoj kartici
-- Zaglavlje stranice Novosti više nema natpis „Iz ordinacije".
+## 2026-12-16 — Novosti: bez „Iz ordinacije“; fotografija na mobilnoj kartici
+- Zaglavlje stranice Novosti više nema natpis „Iz ordinacije“.
 - Na mobitelu kartica s naslovnom fotografijom prikazuje fotografiju preko cijele širine na vrhu kartice (16 : 9), umjesto male sličice u kutu pored naslova. Fotografija se na prijelaz mišem više ne naginje (ikone i pločice i dalje da).
 
 ## 2026-12-16 — Naslovnica preko cijelog ekrana i na iOS-u 26
 - `viewport-fit=cover`: na iOS-u 26 Safari zonu ispod plutajuće donje trake nije računao u visinu stranice, pa je ispod naslovnice virila traka s novošću. Sada stranica ide preko cijelog ekrana; vodoravni razmaci poštuju izrez kamere u položenom telefonu (`env(safe-area-inset-*)`), a tekst naslovnice ima donji razmak da ne ostane ispod trake.
 
 ## 2026-12-16 — Safari: usluge bez trzaja; animacije vraćene
-- Vraćene animacije na mobitelu (lebdenje i poskakivanje zubi, zvjezdica, „osmijeh") — uklonjene u prethodnom koraku, ali nisu bile uzrok.
+- Vraćene animacije na mobitelu (lebdenje i poskakivanje zubi, zvjezdica, „osmijeh“) — uklonjene u prethodnom koraku, ali nisu bile uzrok.
 - Pravi uzrok trzaja kad blok usluge uđe na ekran u Safariju: ikone su bile `<use>` simbola koji i sam sadrži `<use>` (zub), što Safari sporo iscrtava. Ikone i veliki zubi u uslugama sada se ugrađuju izravno pri izgradnji (`src/lib/ikone.js`); izgled je identičan.
 
 ## 2026-12-16 — Bez oznake kategorije na karticama
-- Traka na naslovnici i kartice u Novostima više ne prikazuju oznaku („Čestitka", „Restaurativna stomatologija…"); u tom redu stoji samo datum. Polje **Kategorija** uklonjeno je iz obrasca u CMS-u (stari unosi i dalje rade). Upute i tehnička dokumentacija ažurirane.
+- Traka na naslovnici i kartice u Novostima više ne prikazuju oznaku („Čestitka“, „Restaurativna stomatologija…“); u tom redu stoji samo datum. Polje **Kategorija** uklonjeno je iz obrasca u CMS-u (stari unosi i dalje rade). Upute i tehnička dokumentacija ažurirane.
 
 ## 2026-12-16 — Glatkiji scroll na iPhoneu; naslovnica preko cijelog ekrana u Safariju
 - **Naslovnica na mobitelu** sada zauzima cijeli prvi ekran i u Safariju (`100lvh`): u novom iOS-u donja traka pluta preko stranice, pa je prije ispod naslova virila traka s novošću. Zadnji redak teksta ima razmak visine te trake.
-- **Uređaji na dodir:** bez beskonačnih animacija (lebdenje i nasumično poskakivanje zubi u mozaiku, zvjezdica, značka); „osmijeh" sa zubima jednom prođe valom kad dođe na ekran; otkrivanje sekcija je samo kratko pretapanje. Uklonjeni unaprijed pripremljeni slojevi (`will-change`) koji su na iPhoneu trošili memoriju. Safarijeva prozirna traka zamućuje sve ispod sebe u svakom kadru, pa je mirna stranica preduvjet glatkog scrolla. Na računalu (miš) animacije ostaju.
+- **Uređaji na dodir:** bez beskonačnih animacija (lebdenje i nasumično poskakivanje zubi u mozaiku, zvjezdica, značka); „osmijeh“ sa zubima jednom prođe valom kad dođe na ekran; otkrivanje sekcija je samo kratko pretapanje. Uklonjeni unaprijed pripremljeni slojevi (`will-change`) koji su na iPhoneu trošili memoriju. Safarijeva prozirna traka zamućuje sve ispod sebe u svakom kadru, pa je mirna stranica preduvjet glatkog scrolla. Na računalu (miš) animacije ostaju.
 
 ## 2026-12-16 — Safari bez trzanja; kontakt u izborniku; tema Obavijest; robusnost
-- **Safari, scroll kod usluga:** pravi uzrok bile su animacije koje su radile i izvan ekrana (mozaik zubi u naslovu, „osmijeh" sa zubima koji je titrao svakih 0,22 s, zvjezdica u traci). Sada stoje čim nisu vidljive, a blokovi usluga se više ne animiraju pri ulasku.
+- **Safari, scroll kod usluga:** pravi uzrok bile su animacije koje su radile i izvan ekrana (mozaik zubi u naslovu, „osmijeh“ sa zubima koji je titrao svakih 0,22 s, zvjezdica u traci). Sada stoje čim nisu vidljive, a blokovi usluga se više ne animiraju pri ulasku.
 - **Boje nakon objave:** `style.css` i `site.js` dobivaju oznaku verzije, pa preglednik nakon izmjene uvijek učita novu datoteku. Prije se mogao dobiti novi HTML sa starim CSS-om (zato se Božić na trenutak prikazao žuto umjesto crveno).
 - **Mobilni izbornik:** e-mail i adresa više nisu goli tekst nego pločice s obojenom ikonom (omotnica, oznaka lokacije), oznakom i podatkom; adresa otvara upute u Google Kartama.
 - **Nova tema Obavijest** (radno vrijeme, zatvoreno): mint, pločice sat, kalendar, znak informacije i kutnjak s kvačicom.
@@ -109,89 +115,89 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 - Upute za uređivanje (HTML + PDF) i tehnička dokumentacija ažurirane.
 
 ## 2026-12-16 — Naslovna slika članka kao u novinama
-- Naslovna slika novosti sada je „lead" fotografija po uzoru na velike novine i magazine: šira od stupca teksta, u omjeru 16 : 9, donjim dijelom ulazi u obojeno zaglavlje; na mobitelu ide od ruba do ruba (3 : 2).
-- Novo polje u CMS-u **Potpis slike** (`coverPotpis`): sitni potpis ispod slike (npr. „Foto: Ingmar / Unsplash"). Upute i tehnička dokumentacija ažurirane.
+- Naslovna slika novosti sada je „lead“ fotografija po uzoru na velike novine i magazine: šira od stupca teksta, u omjeru 16 : 9, donjim dijelom ulazi u obojeno zaglavlje; na mobitelu ide od ruba do ruba (3 : 2).
+- Novo polje u CMS-u **Potpis slike** (`coverPotpis`): sitni potpis ispod slike (npr. „Foto: Ingmar / Unsplash“). Upute i tehnička dokumentacija ažurirane.
 
 ## 2026-12-16 — Odziv na klik i dodir (logo, izbornik)
-- Uklonjen sivi/plavi „bljesak" preglednika pri dodiru na mobitelu. Umjesto njega: logo se pri kliku/dodiru lagano smanji i nagne, a naziv zaplavi; gumb izbornika na dodir dobije okruglu svijetlu podlogu i lagano se „utisne". Mišem: logo se nagne na prijelaz. Okvir fokusa ostaje samo za tipkovnicu (pristupačnost).
+- Uklonjen sivi/plavi „bljesak“ preglednika pri dodiru na mobitelu. Umjesto njega: logo se pri kliku/dodiru lagano smanji i nagne, a naziv zaplavi; gumb izbornika na dodir dobije okruglu svijetlu podlogu i lagano se „utisne“. Mišem: logo se nagne na prijelaz. Okvir fokusa ostaje samo za tipkovnicu (pristupačnost).
 
 ## 2026-12-16 — Blagdanske boje; dorađena čestitka; upute
-- Tema „blagdani" sada je u božićnim bojama: crvena podloga s bijelim tekstom (traka na naslovnici, kartica u Novostima, zaglavlje članka), pločice u crvenoj, zelenoj, bijeloj, boji medenjaka i zlatnoj; u članku crveni inicijal i zelena pločica navodnika. Boje su CSS varijable `--b-*` u `public/style.css`.
-- Čestitka: jezično dotjerane dvije rečenice („…šalama koje i nama i vama olakšaju posjet", „jednu malu, stručnu molbu").
-- Naslovnica: „Povjerenje građeno tri desetljeća" (broj riječima).
-- Upute za uređivanje: opis boja teme „blagdani", gdje se prikazuje kategorija, napomena da traka za blagdane zadržava pločice i savjet za istaknuti citat (`>` na početku retka). PDF-ovi ponovno generirani.
+- Tema „blagdani“ sada je u božićnim bojama: crvena podloga s bijelim tekstom (traka na naslovnici, kartica u Novostima, zaglavlje članka), pločice u crvenoj, zelenoj, bijeloj, boji medenjaka i zlatnoj; u članku crveni inicijal i zelena pločica navodnika. Boje su CSS varijable `--b-*` u `public/style.css`.
+- Čestitka: jezično dotjerane dvije rečenice („…šalama koje i nama i vama olakšaju posjet“, „jednu malu, stručnu molbu“).
+- Naslovnica: „Povjerenje građeno tri desetljeća“ (broj riječima).
+- Upute za uređivanje: opis boja teme „blagdani“, gdje se prikazuje kategorija, napomena da traka za blagdane zadržava pločice i savjet za istaknuti citat (`>` na početku retka). PDF-ovi ponovno generirani.
 
 ## 2026-12-16 — Novi izgled citata; veći inicijal
 - Citat u članku: žuta pločica koja izlazi iz stupca teksta, krupan Playfair, a u kutu plava kvadratna pločica s navodnikom (u jeziku mozaika zubi).
 - Inicijal prvog odlomka preko 4 retka (kratak prvi odlomak: 2 retka, da ne gura sljedeći odlomak).
 
 ## 2026-12-16 — Članak: vraćen prethodni izgled uz ispravke; fotografija u čestitci
-- Centrirani „dugo čitanje" izgled vraćen na prethodni (obojeno zaglavlje, tekst kao u tjedniku), uz ispravke: maknuta rubrika „Čestitka" iznad naslova; blagdanske pločice desno okomito centrirane i izvan stupca teksta (na manjim ekranima red od četiri pločice uz „← Sve novosti"); veći razmak između inicijala i teksta.
+- Centrirani „dugo čitanje“ izgled vraćen na prethodni (obojeno zaglavlje, tekst kao u tjedniku), uz ispravke: maknuta rubrika „Čestitka“ iznad naslova; blagdanske pločice desno okomito centrirane i izvan stupca teksta (na manjim ekranima red od četiri pločice uz „← Sve novosti“); veći razmak između inicijala i teksta.
 - Čestitka dobila naslovnu fotografiju (božićno drvce, Unsplash, besplatna licenca) u `public/images/novosti/bozicno-drvce.jpg`; navodnici u tekstu “…”.
-- Traka najnovije novosti na naslovnici: maknut tekst „Pročitajte čestitku →"; cijela traka je poveznica (na prijelaz mišem naslov se podcrta).
+- Traka najnovije novosti na naslovnici: maknut tekst „Pročitajte čestitku →“; cijela traka je poveznica (na prijelaz mišem naslov se podcrta).
 
-## 2026-12-16 — Članak kao premium novinski tekst („dugo čitanje")
-- Zaglavlje članka više nije obojeni blok s tekstom uz rub: sve je centrirano na krem podlozi — amblem (blagdanske pločice / ikona usluge), rubrika, velik naslov, kurzivni uvod, potpis između linija („Ordinacija Paušek Dental · 16. prosinca 2026. · 1 min čitanja").
-- Tekst u užem stupcu, veći i prozračniji; **inicijal preko 4 retka** i prvi redak verzalom; citat velik i centriran s koraljnim navodnikom; „---" u tekstu postaje ukrasni razdjelnik u bojama logotipa.
+## 2026-12-16 — Članak kao premium novinski tekst („dugo čitanje“)
+- Zaglavlje članka više nije obojeni blok s tekstom uz rub: sve je centrirano na krem podlozi — amblem (blagdanske pločice / ikona usluge), rubrika, velik naslov, kurzivni uvod, potpis između linija („Ordinacija Paušek Dental · 16. prosinca 2026. · 1 min čitanja“).
+- Tekst u užem stupcu, veći i prozračniji; **inicijal preko 4 retka** i prvi redak verzalom; citat velik i centriran s koraljnim navodnikom; „---“ u tekstu postaje ukrasni razdjelnik u bojama logotipa.
 
 ## 2026-12-16 — Novosti kao članak iz časopisa; blagdanske pločice umjesto pahulja
-- **Izgled objavljene novosti** po uzoru na tipografiju tjednika The Economist (njihovi fontovi nisu slobodni pa je uzet najbliži slobodni): tekst u fontu **Source Serif 4** (SIL OFL, lokalno, s hrvatskim znakovima), naslov ostaje Playfair. Rubrika (kategorija), velik naslov, sažetak kao kurzivni podnaslov, datum riječima („16. prosinca 2026."), **veliko početno slovo** (inicijal), istaknuti citat, uredni podnaslovi, popisi, slike s potpisom i kvadratić na kraju teksta. Isti serif i u sažecima na karticama i u traci.
+- **Izgled objavljene novosti** po uzoru na tipografiju tjednika The Economist (njihovi fontovi nisu slobodni pa je uzet najbliži slobodni): tekst u fontu **Source Serif 4** (SIL OFL, lokalno, s hrvatskim znakovima), naslov ostaje Playfair. Rubrika (kategorija), velik naslov, sažetak kao kurzivni podnaslov, datum riječima („16. prosinca 2026.“), **veliko početno slovo** (inicijal), istaknuti citat, uredni podnaslovi, popisi, slike s potpisom i kvadratić na kraju teksta. Isti serif i u sažecima na karticama i u traci.
 - **Blagdanski izgled preuređen** (stari tamnoplavi gradijent s pahuljama izbačen): sada koraljna podloga i četiri pločice u istom stilu kao zubi u zaglavlju naslovnice — jelka, kutnjak s Djedovom kapom, poklon i zvijezda. Vrijedi za traku na naslovnici (na računalu tekst + pločice 2×2, na mobitelu pločice u redu iznad teksta), karticu u Novostima i zaglavlje članka.
 - Čestitka: hrvatski zatvarajući navodnici („…”).
 
 ## 2026-12-16 — Nova čestitka; žirafa u parku na mobilnoj karti
-- Karta na mobitelu: maknut natpis „ZOO →", žirafa premještena gore u zeleni dio parka Maksimir (malo manja, da cijela stane).
-- Blagdanska čestitka prepisana toplije i osobnije: „Trideset i dvije godine vaših osmijeha" (zahvala, blagdanske želje, savjet o četkici nakon kolača, potpis cijelog tima).
+- Karta na mobitelu: maknut natpis „ZOO →“, žirafa premještena gore u zeleni dio parka Maksimir (malo manja, da cijela stane).
+- Blagdanska čestitka prepisana toplije i osobnije: „Trideset i dvije godine vaših osmijeha“ (zahvala, blagdanske želje, savjet o četkici nakon kolača, potpis cijelog tima).
 - Provjera bilješki sa sastanka: sve stavke provedene.
 
 ## 2026-12-16 — Zadane postavke, bez ponavljanja, kontakt s dvotočkom
-- Uključeno po zadanom: traka s najnovijom novošću ispod naslova i obojeni okviri za tim (s inicijalima dok nema fotografije); u CMS-u oba prekidača imaju zadanu vrijednost „uključeno".
-- Provjera ponavljanja teksta: rečenica „Ordinacija dentalne medicine Đurđica Paušek, dr. med. dent., uspješno posluje od 1994. godine." bila je i u podnaslovu i u O ordinaciji — iz O ordinaciji maknuta (ostaje u podnaslovu).
-- Kontakt: „Adresa:" i „E-mail:" s dvotočkom.
-- Karta na mobitelu: maknut natpis „© OpenStreetMap" (na računalu ostaje).
+- Uključeno po zadanom: traka s najnovijom novošću ispod naslova i obojeni okviri za tim (s inicijalima dok nema fotografije); u CMS-u oba prekidača imaju zadanu vrijednost „uključeno“.
+- Provjera ponavljanja teksta: rečenica „Ordinacija dentalne medicine Đurđica Paušek, dr. med. dent., uspješno posluje od 1994. godine.“ bila je i u podnaslovu i u O ordinaciji — iz O ordinaciji maknuta (ostaje u podnaslovu).
+- Kontakt: „Adresa:“ i „E-mail:“ s dvotočkom.
+- Karta na mobitelu: maknut natpis „© OpenStreetMap“ (na računalu ostaje).
 
 ## 2026-12-16 — Novi logo; najnovija novost ispod naslova; blagdanska čestitka; karta na mobitelu
-- **Novi logo „Kruna i korijen"**: kruna cobalt (na tamnom krem), korijeni coral i žuti — umjesto crnog zuba. U zaglavlju, footeru i uputama (HTML + PDF). Dodani favicon (SVG + ICO), ikona za iPhone/Android, `site.webmanifest`, slika za dijeljenje na društvenim mrežama (`og-image.png`, 1200×630) te logo i slika u schema.org podacima.
-- **Najnovija novost odmah ispod naslova naslovnice**: plava traka s medaljonom, naslovom, sažetkom i strelicom. U CMS-u: Naslovnica → „Prikaži najnoviju novost ispod naslova" (uključeno).
-- **Tema novosti „blagdani"** (CMS polje „Tema"): tamnoplava podloga s blagdanskim uzorkom — pahulje složene od sjekutića, zvjezdice i kuglice-kutnjaci (lagano se vrte, trepere i njišu; bez animacije ako je korisnik to isključio). Vrijedi za traku na naslovnici, karticu u Novostima i zaglavlje članka.
-- **Nova novost: blagdanska čestitka** „Mirne i vesele blagdane" (16. 12. 2026.).
-- **Tim — prekidač u CMS-u** „Obojeni okviri i bez fotografije": uključen = svaki član ima obojeni okvir (bez fotografije s inicijalima); isključen (zadano) = okvir se pojavi tek s fotografijom.
+- **Novi logo „Kruna i korijen“**: kruna cobalt (na tamnom krem), korijeni coral i žuti — umjesto crnog zuba. U zaglavlju, footeru i uputama (HTML + PDF). Dodani favicon (SVG + ICO), ikona za iPhone/Android, `site.webmanifest`, slika za dijeljenje na društvenim mrežama (`og-image.png`, 1200×630) te logo i slika u schema.org podacima.
+- **Najnovija novost odmah ispod naslova naslovnice**: plava traka s medaljonom, naslovom, sažetkom i strelicom. U CMS-u: Naslovnica → „Prikaži najnoviju novost ispod naslova“ (uključeno).
+- **Tema novosti „blagdani“** (CMS polje „Tema“): tamnoplava podloga s blagdanskim uzorkom — pahulje složene od sjekutića, zvjezdice i kuglice-kutnjaci (lagano se vrte, trepere i njišu; bez animacije ako je korisnik to isključio). Vrijedi za traku na naslovnici, karticu u Novostima i zaglavlje članka.
+- **Nova novost: blagdanska čestitka** „Mirne i vesele blagdane“ (16. 12. 2026.).
+- **Tim — prekidač u CMS-u** „Obojeni okviri i bez fotografije“: uključen = svaki član ima obojeni okvir (bez fotografije s inicijalima); isključen (zadano) = okvir se pojavi tek s fotografijom.
 - Novosti: naslovna slika (`Slika`) prikazuje se i umjesto ikone na kartici i u traci; slike u tekstu kao i dosad.
-- **Karta**: MIOC je sada kalkulator s π i natpis „XV. gimnazija" (umjesto ploče); na mobitelu se vide obje ilustracije (dodana žirafa s natpisom „ZOO →" unutar vidljivog dijela); na mobitelu maknut gumb „Upute do ordinacije" (cijela karta i dalje vodi na upute).
+- **Karta**: MIOC je sada kalkulator s π i natpis „XV. gimnazija“ (umjesto ploče); na mobitelu se vide obje ilustracije (dodana žirafa s natpisom „ZOO →“ unutar vidljivog dijela); na mobitelu maknut gumb „Upute do ordinacije“ (cijela karta i dalje vodi na upute).
 - Upute za uređivanje (HTML + PDF) i tehnička dokumentacija dopunjene.
 
 ## 2026-12-16 — Nova karta; tekst Tima; usluge kompaktnije
 - **Nova karta** okolice (odzumirano, ≈ 2,4 km): prirodni natpisi uz ceste (Petrova ulica, Jordanovac, Bukovačka cesta, Klovićeva, Maksimirska cesta), Božidarevićeva istaknuta, Park Maksimir s jezerima. Ilustracije: žirafa u Maksimiru (zoološki vrt) i ploča s π / ∫ / x² uz MIOC (XV. gimnazija). Generira se skriptom `scripts/karta/generiraj.py` (upute u `scripts/karta/README.md`). Na mobitelu je natpis ordinacije iznad pina.
-- Tim — uvodni tekst: „Svakom pacijentu pristupamo individualno, uvažavajući njegove potrebe, želje i osobnosti."
+- Tim — uvodni tekst: „Svakom pacijentu pristupamo individualno, uvažavajući njegove potrebe, želje i osobnosti.“
 - Usluge: blokovi niži (sada po dvije stavke), manje praznog prostora.
 
 ## 2026-12-16 — Točan naziv ordinacije; O ordinaciji bez okvira HZZO; tim bez praznih okvira (sa sastanka)
-- Naziv provjeren (stara stranica, registri): riječ je o **ordinaciji**, ne poliklinici. Svugdje ujednačeno: **„Ordinacija dentalne medicine Đurđica Paušek, dr. med. dent."** (podnaslov naslovnice, footer, O ordinaciji, opisi za Google, schema).
-- O ordinaciji: maknuti okviri „Pokriva HZZO" i „Vanstandardne usluge"; umjesto njih odlomak „Pružamo širok spektar privatnih dentalnih usluga… prema važećem cjeniku ordinacije.", a „Zahvaljujemo vam na dugogodišnjem povjerenju." je na kraju. Polja okvira maknuta iz CMS-a.
+- Naziv provjeren (stara stranica, registri): riječ je o **ordinaciji**, ne poliklinici. Svugdje ujednačeno: **„Ordinacija dentalne medicine Đurđica Paušek, dr. med. dent.“** (podnaslov naslovnice, footer, O ordinaciji, opisi za Google, schema).
+- O ordinaciji: maknuti okviri „Pokriva HZZO“ i „Vanstandardne usluge“; umjesto njih odlomak „Pružamo širok spektar privatnih dentalnih usluga… prema važećem cjeniku ordinacije.“, a „Zahvaljujemo vam na dugogodišnjem povjerenju.“ je na kraju. Polja okvira maknuta iz CMS-a.
 - Tim: dok član nema fotografiju, nema ni obojenog okvira — samo ime, titula i uloga (na mobitelu kao uredan popis). Okvir se pojavi čim se doda fotografija. Upute (HTML + PDF) usklađene.
 
 ## 2026-12-16 — Tim: novi sastav, ime ispred titule (sa sastanka)
 - Tim sada: **Đurđica Paušek, dr. med. dent.**; **Marija Đurić, dr. med. dent.** (ranije Topić); **Ivona Barišić, dr. med. dent.** (nova); **Ines Ćibarić**, dentalna asistentica; **Jakica Lozančić**, dentalna asistentica. Daria Havoić Korpar maknuta (više ne radi u ordinaciji).
-- Prvo ime i prezime, pa titula: u CMS-u se upisuje „Ime Prezime, titula"; na stranici je titula manjim slovima ispod imena.
+- Prvo ime i prezime, pa titula: u CMS-u se upisuje „Ime Prezime, titula“; na stranici je titula manjim slovima ispod imena.
 - Raspored: na širokom ekranu 5 u redu, na srednjem 3 + 2, na mobitelu vodoravno listanje; dodane boje za 4. i 5. člana. Upute (HTML + PDF) dopunjene.
 
 ## 2026-12-16 — Usluge preuređene (sa sastanka)
-- Restaurativna stomatologija i endodoncija: maknuto „Ispuni u sklopu HZZO-a".
-- Parodontologija: „Skidanje…" → „Uklanjanje mekih i tvrdih naslaga"; maknuto „Poliranje zuba".
-- Protetika: „Krunice i mostovi (metal-keramika, puna keramika, cirkon-keramika) te krunice na implantatima"; proteze i materijali spojeni u „Djelomične i totalne proteze (akrilat, wironit, bezmetalna thermopress)".
-- Oralna kirurgija: „Dentalne ekstrakcije i manji kirurški zahvati" i „Konzultacije o implantološkoj terapiji" (umjesto ekstrakcija/šivanja/konzultacija za implantate).
+- Restaurativna stomatologija i endodoncija: maknuto „Ispuni u sklopu HZZO-a“.
+- Parodontologija: „Skidanje…“ → „Uklanjanje mekih i tvrdih naslaga“; maknuto „Poliranje zuba“.
+- Protetika: „Krunice i mostovi (metal-keramika, puna keramika, cirkon-keramika) te krunice na implantatima“; proteze i materijali spojeni u „Djelomične i totalne proteze (akrilat, wironit, bezmetalna thermopress)“.
+- Oralna kirurgija: „Dentalne ekstrakcije i manji kirurški zahvati“ i „Konzultacije o implantološkoj terapiji“ (umjesto ekstrakcija/šivanja/konzultacija za implantate).
 
 ## 2026-12-16 — Naslovnica bez trake novosti; Usluge bez uvoda o HZZO-u (sa sastanka)
-- Maknuta tamna traka „Novost u ordinaciji" s naslovnice (novosti su i dalje na stranici Novosti).
-- Usluge: maknuta rečenica „Dio usluga pokriva HZZO. Vanstandardne usluge naplaćuju se po posebnom cjeniku…" (polje Uvodni tekst u CMS-u sada je opcionalno i prazno).
-- CMS: kvačica kod novosti preimenovana iz „Istakni na naslovnici" u **Oznaka „Novo"** (to je sad jedino što radi). Upute (HTML + PDF) i tehnička dokumentacija usklađene.
+- Maknuta tamna traka „Novost u ordinaciji“ s naslovnice (novosti su i dalje na stranici Novosti).
+- Usluge: maknuta rečenica „Dio usluga pokriva HZZO. Vanstandardne usluge naplaćuju se po posebnom cjeniku…“ (polje Uvodni tekst u CMS-u sada je opcionalno i prazno).
+- CMS: kvačica kod novosti preimenovana iz „Istakni na naslovnici“ u **Oznaka „Novo“** (to je sad jedino što radi). Upute (HTML + PDF) i tehnička dokumentacija usklađene.
 
 ## 2026-12-16 — Novi podnaslov; zubi bez brojeva (sa sastanka)
-- Podnaslov naslovnice: **„Povjerenje građeno 3 desetljeća. Ordinacija dentalne medicine dr. Đurđica Paušek uspješno posluje od 1994. godine."** (polje Podnaslov u CMS-u). „dr." se ne odvaja od imena na kraju retka.
+- Podnaslov naslovnice: **„Povjerenje građeno 3 desetljeća. Ordinacija dentalne medicine dr. Đurđica Paušek uspješno posluje od 1994. godine.“** (polje Podnaslov u CMS-u). „dr.“ se ne odvaja od imena na kraju retka.
 - Mozaik zubi u zaglavlju: maknuti brojevi zuba (11, 13, 14…) s pločica.
 
 ## 2026-12-16 — Novi naslov naslovnice (sa sastanka)
-- Naslov naslovnice: „Ordinacija dentalne medicine" → **„Dentalna skrb kojoj se vraćate"** (polje Naslov u CMS-u, `src/data/naslovnica.json`). Naslov kartice preglednika i opis za Google ostaju „Ordinacija dentalne medicine, Zagreb" (pretraživanje).
+- Naslov naslovnice: „Ordinacija dentalne medicine“ → **„Dentalna skrb kojoj se vraćate“** (polje Naslov u CMS-u, `src/data/naslovnica.json`). Naslov kartice preglednika i opis za Google ostaju „Ordinacija dentalne medicine, Zagreb“ (pretraživanje).
 
 ## 2026-12-15 — Novosti na desktopu
 - Kartica novosti: sažetak i naslov više nisu stisnuti u uski stupac (razmak za ikonu sada je na kartici, ne na tekstu) — naslov u jednom retku, sažetak normalne širine.
@@ -200,34 +206,34 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 ## 2026-12-15 — Footer kao zasebna komponenta
 - Footer izdvojen u `src/components/Footer.astro` (uključuje ga `Base.astro`) — jedan izvor za sve stranice; provjereno da je identičan na naslovnoj, Novostima, članku i 404.
 
-## 2026-12-15 — Mobilni izbornik bez „štucanja"
-- Klik na „Novosti" (ili drugu stranicu) u mobilnom izborniku više ne zatvara izbornik prije prelaska — prije se na trenutak vidjela naslovna. Izbornik se zatvara samo za skokove unutar iste stranice (Usluge, Tim…), a i pri povratku tipkom Natrag.
+## 2026-12-15 — Mobilni izbornik bez „štucanja“
+- Klik na „Novosti“ (ili drugu stranicu) u mobilnom izborniku više ne zatvara izbornik prije prelaska — prije se na trenutak vidjela naslovna. Izbornik se zatvara samo za skokove unutar iste stranice (Usluge, Tim…), a i pri povratku tipkom Natrag.
 
 ## 2026-12-15 — Tamno ispod footera (Safari), atribucija karte na karti
 - Područje ispod footera u Safariju (iOS 26 ga boji prema boji pozadine stranice) sada je tamno kao footer: pozadinska boja `body` je tamna, a krem se crta kao slika preko svega osim dna.
-- „Karta © OpenStreetMap suradnici" maknuto iz footera; mala oznaka „© OpenStreetMap" sada je u kutu same karte (licenca OSM podataka traži atribuciju uz kartu).
+- „Karta © OpenStreetMap suradnici“ maknuto iz footera; mala oznaka „© OpenStreetMap“ sada je u kutu same karte (licenca OSM podataka traži atribuciju uz kartu).
 
-## 2026-12-15 — Mobilna naslovna bez strelice; „Novo" maknut s usluge
-- Naslovna na mobitelu: maknuta traka „Usluge ↓". Mozaik sada ima svih 12 pločica (3 reda, s „Od 1994.") i raste da s naslovom ispuni cijeli prvi ekran; zubi lagano lebde, a „poskakuju" češće.
-- Usluge: maknuta oznaka „Novo" sa „Ručna i strojna endodoncija" (u CMS-u je kvačica „Novo" i dalje dostupna).
+## 2026-12-15 — Mobilna naslovna bez strelice; „Novo“ maknut s usluge
+- Naslovna na mobitelu: maknuta traka „Usluge ↓“. Mozaik sada ima svih 12 pločica (3 reda, s „Od 1994.“) i raste da s naslovom ispuni cijeli prvi ekran; zubi lagano lebde, a „poskakuju“ češće.
+- Usluge: maknuta oznaka „Novo“ sa „Ručna i strojna endodoncija“ (u CMS-u je kvačica „Novo“ i dalje dostupna).
 
 ## 2026-12-15 — Mobilna naslovna, novi footer, redizajn Novosti
-- **Naslovna na mobitelu** sada ispunjava točno prvi ekran (Safari i Chrome, `100svh`): mozaik zuba + naslov + podnaslov, a na dnu traka „Usluge ↓". Sekcija Usluge se više ne vidi dok se ne scrolla. „HZZO-a" se više ne lomi na crtici.
-- **Footer** preuređen: logo i puni naziv ordinacije, stupci Adresa i Kontakt (klikabilni telefon i e-mail), donja linija s © i atribucijom karte. Prostor ispod footera (iOS „bounce") sada je iste tamne boje, ne svijetle.
-- **Novosti** redizajnirane u stilu ostatka stranice: plavo zaglavlje s pločicama zuba, novosti kao obojeni blokovi (kao Usluge), koraljna traka „Imate pitanje?" s telefonom. Članak: žuto zaglavlje s ikonom, čitljiviji tekst.
+- **Naslovna na mobitelu** sada ispunjava točno prvi ekran (Safari i Chrome, `100svh`): mozaik zuba + naslov + podnaslov, a na dnu traka „Usluge ↓“. Sekcija Usluge se više ne vidi dok se ne scrolla. „HZZO-a“ se više ne lomi na crtici.
+- **Footer** preuređen: logo i puni naziv ordinacije, stupci Adresa i Kontakt (klikabilni telefon i e-mail), donja linija s © i atribucijom karte. Prostor ispod footera (iOS „bounce“) sada je iste tamne boje, ne svijetle.
+- **Novosti** redizajnirane u stilu ostatka stranice: plavo zaglavlje s pločicama zuba, novosti kao obojeni blokovi (kao Usluge), koraljna traka „Imate pitanje?“ s telefonom. Članak: žuto zaglavlje s ikonom, čitljiviji tekst.
 
 ## 2026-12-15 — Organizacija: 2FA i prava članova
-- Organizacija `pausek-dental`: obavezna dvostruka provjera (2FA) — bez „Only allow secure methods" (Drago ima SMS kao rezervu); članovi više ne mogu brisati/prenositi repozitorije ni mijenjati vidljivost. Postavljeno kroz GitHub sučelje, provjereno API-jem; oba člana ostala.
+- Organizacija `pausek-dental`: obavezna dvostruka provjera (2FA) — bez „Only allow secure methods“ (Drago ima SMS kao rezervu); članovi više ne mogu brisati/prenositi repozitorije ni mijenjati vidljivost. Postavljeno kroz GitHub sučelje, provjereno API-jem; oba člana ostala.
 
 ## 2026-12-15 — Prva izmjena kroz Pages CMS; upute
-- Podnaslov naslovnice promijenjen **kroz Pages CMS** (commit `8a4ed3e`, „via Pages CMS"): „…Ordinacija posluje od 1994. Ugovorna ordinacija HZZO-a." — prva potvrda da spremanje iz CMS-a radi i objavljuje se.
-- Provjereno u CMS-u: nova novost počinje bez datuma; postojeća „Strojna endodoncija" otvara se s praznim datumom.
+- Podnaslov naslovnice promijenjen **kroz Pages CMS** (commit `8a4ed3e`, „via Pages CMS“): „…Ordinacija posluje od 1994. Ugovorna ordinacija HZZO-a.“ — prva potvrda da spremanje iz CMS-a radi i objavljuje se.
+- Provjereno u CMS-u: nova novost počinje bez datuma; postojeća „Strojna endodoncija“ otvara se s praznim datumom.
 - `upute/slike/nova-novost.jpg` ponovno snimljena (datum opcionalan), `upute-za-uredjivanje.pdf` obnovljen.
 
 ## 2026-12-15 — Ispravci sadržaja prema staroj stranici
-- Opis stranice za tražilice: „Ugovorna ordinacija HZZO-a od 1994." → „Ordinacija posluje od 1994. Ugovorna ordinacija HZZO-a." (stara stranica: posluje od 1994.; ugovor s HZZO-om bez godine). Podnaslov naslovnice mijenja se kroz CMS.
-- Usluge: „Konzultacije za implantate i implanto-protetika u dogovoru s vanjskim suradnicima" (kako piše na staroj stranici).
-- Novosti: datum opet opcionalan (CMS `default: ""` — nove i postojeće novosti ne dobivaju sam od sebe današnji datum); „Strojna endodoncija" bez datuma, kao na staroj stranici. Upute za urednike usklađene.
+- Opis stranice za tražilice: „Ugovorna ordinacija HZZO-a od 1994.“ → „Ordinacija posluje od 1994. Ugovorna ordinacija HZZO-a.“ (stara stranica: posluje od 1994.; ugovor s HZZO-om bez godine). Podnaslov naslovnice mijenja se kroz CMS.
+- Usluge: „Konzultacije za implantate i implanto-protetika u dogovoru s vanjskim suradnicima“ (kako piše na staroj stranici).
+- Novosti: datum opet opcionalan (CMS `default: ""` — nove i postojeće novosti ne dobivaju sam od sebe današnji datum); „Strojna endodoncija“ bez datuma, kao na staroj stranici. Upute za urednike usklađene.
 
 ## 2026-12-15 — Hardening: usklađivanje s AUDIO/Rotary stanjem nakon 8.12.
 - GitHub (API): okruženje `github-pages` — administratori više ne mogu zaobići pravilo grane; grane spojenih PR-ova brišu se same; organizacija — novi repozitoriji automatski dobivaju Dependabot, graf ovisnosti i secret scanning s blokadom.
@@ -251,10 +257,10 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 - `upute/`: `upute-za-uredjivanje` (HTML + PDF, sa snimkama zaslona CMS-a), `infrastruktura` (HTML + PDF), `tehnicka-dokumentacija.md`, `README.md`; `scripts/upute-pdf.bat` obnavlja PDF-ove.
 - `HANDOVER.md`: vlasništvo, dijelovi sustava, održavanje, vraćanje, incidenti, predaja.
 - GitHub (API): zaštita grane `main` (bez brisanja i prepisivanja, vrijedi i za administratore), secret scanning + blokada pri pushu, Dependabot upozorenja i sigurnosna ažuriranja, privatno prijavljivanje ranjivosti, Actions samo odobrene akcije vezane na SHA, zadana prava workflowa `read`, isključeni Issues/Projects/Wiki, članovima organizacije zabranjeno stvaranje repozitorija.
-- Ručno ostaje (API ne prima): organizacija → „Require 2FA", zabrana brisanja repozitorija i promjene vidljivosti za članove.
+- Ručno ostaje (API ne prima): organizacija → „Require 2FA“, zabrana brisanja repozitorija i promjene vidljivosti za članove.
 
 ## 2026-12-04 — Hardening i CMS (prema AUDIO/Rotary standardu)
-- CMS: stavke popisa (kategorije, usluge, tim, radno vrijeme) prikazuju pravi naziv umjesto „Item #1" i otvaraju se sklopljene.
+- CMS: stavke popisa (kategorije, usluge, tim, radno vrijeme) prikazuju pravi naziv umjesto „Item #1“ i otvaraju se sklopljene.
 - CMS + shema: datum novosti obavezan (kao AUDIO); postojećoj novosti upisan 2026-12-04 (stara stranica datum nema).
 - Sigurnost: CSP preko `<meta>` (bez inline skripti; podaci se ne šalju nikamo), referrer politika, zaštita od prikaza u tuđem okviru (`public/frame-guard.js`).
 - `public/.well-known/security.txt`, `public/_headers` (zaglavlja za budući Cloudflare Pages), `.github/dependabot.yml` (tjedno npm + Actions).
@@ -266,23 +272,23 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 - Staging: https://pausek-dental.github.io/website/ (`PAGES_BASE_PATH=website`, `PAGES_SITE_URL=https://pausek-dental.github.io`).
 - `/admin` vodi na Pages CMS za `pausek-dental/website`.
 
-## 2026-12-04 — Radno vrijeme s oznakom „h"
-- Uz sate radnog vremena dodano „h" (npr. 13:00 – 20:30 h).
+## 2026-12-04 — Radno vrijeme s oznakom „h“
+- Uz sate radnog vremena dodano „h“ (npr. 13:00 – 20:30 h).
 
 ## 2026-12-04 — Uklonjena donja traka na mobitelu
-- Maknuta fiksna traka „Nazovite / E-mail" na dnu ekrana na mobitelu (telefon ostaje u zaglavlju izbornika, naslovnici i kontaktu).
+- Maknuta fiksna traka „Nazovite / E-mail“ na dnu ekrana na mobitelu (telefon ostaje u zaglavlju izbornika, naslovnici i kontaktu).
 
 ## 2026-12-04 — Popravak: footer uvijek na dnu
 - Na kratkim stranicama (npr. pojedinačna novost) footer se dizao i ispod njega ostajao prazan prostor; sada je stranica najmanje visine ekrana.
 
 ## 2026-12-04 — Popravak: donja traka skrivena dok je izbornik otvoren
-- Gumb „Nazovite" pojavljivao se dvaput (u izborniku i u donjoj traci) kad je mobilni izbornik otvoren.
+- Gumb „Nazovite“ pojavljivao se dvaput (u izborniku i u donjoj traci) kad je mobilni izbornik otvoren.
 
 ## 2026-12-04 — Prva verzija (Astro + Pages CMS)
-- Dizajn „Živo" (odobren u showcaseu, dizajn 6) prenesen u Astro: krem podloga, kobalt/koralj/maslac/menta, Playfair Display + Schibsted Grotesk, motiv zubi (mozaik s FDI oznakama, zubni status, ikona za svaku uslugu).
+- Dizajn „Živo“ (odobren u showcaseu, dizajn 6) prenesen u Astro: krem podloga, kobalt/koralj/maslac/menta, Playfair Display + Schibsted Grotesk, motiv zubi (mozaik s FDI oznakama, zubni status, ikona za svaku uslugu).
 - Stranice: naslovnica (usluge, istaknuta novost, tim, o ordinaciji, karta, kontakt), Novosti (popis + pojedinačna novost), 404, `/admin`, `sitemap.xml`, `robots.txt`.
 - Vlastita karta okolice (SVG iz OpenStreetMap podataka), bez ugrađenih vanjskih karata i kolačića.
-- CMS (`.pages.yml`): novosti, naslovnica, usluge (s ikonama i oznakom „Novo"), tim (s fotografijama), o ordinaciji, kontakt i radno vrijeme.
+- CMS (`.pages.yml`): novosti, naslovnica, usluge (s ikonama i oznakom „Novo“), tim (s fotografijama), o ordinaciji, kontakt i radno vrijeme.
 - Mobilno: izbornik preko cijelog ekrana, donja traka za poziv, vodoravni karusel tima.
 - Sadržaj preuzet sa sadašnje stranice; ništa nije izmišljeno. Datum novosti o strojnoj endodonciji nije poznat pa nije unesen.
 - **Otvoreno:** fotografije tima, točan položaj kućnog broja 7 na karti, pravila privatnosti, domena/hosting.

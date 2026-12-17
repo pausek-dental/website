@@ -88,7 +88,7 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
     </div>
     <div class={`team${tim.okviriBezFotografije || tim.clanovi.some((c) => c.slika) ? '' : ' bez-foto'}`} tabindex="0" role="region" aria-label="Tim">
       {tim.clanovi.map((c) => {
-        // „Ime Prezime, titula" → ime kao naslov, titula manjim slovima ispod
+        // „Ime Prezime, titula“ → ime kao naslov, titula manjim slovima ispod
         const [ime, titula] = c.ime.split(/,\s*(.+)/);
         return (
           <article class={`p rv${c.slika || tim.okviriBezFotografije ? '' : ' nofoto'}`}>
