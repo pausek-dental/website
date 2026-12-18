@@ -7,6 +7,9 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-18 — Grana `pastelna-verzija`: isti raspored, pastelna paleta (zamjenjuje unos ispod)
+- Na Rokov zahtjev: **raspored ostaje isti kao na izvornoj stranici**, mijenja se samo paleta. Naslovnica vraćena na izvorni raspored; `public/pastel.css` sada samo zamjenjuje boje: kobaltna → pastelno plava, koraljna → pastelno roza, žuta → bež, mint → pastelno zelena, krem/bijela podloga. Boje su zasićene (ne izblijeđene), a tamnoplava i dalje nosi tekst, gumbe, podnožje i tamne pločice. Na plavoj je tekst taman; poveznice tamnija plava (6,4 : 1). Logo u pastelnim tonovima.
+
 ## 2026-12-18 — Grana `pastelna-verzija`: nova pastelna verzija (nije spojeno u `main`)
 - Pastel je na ovoj grani glavni dizajn (više nema kopije na `/pastel/`). Novi vizualni jezik, ne izblijeđene boje: pastelno **zelena** (vodeća), **plava**, **roza**, **bež** i **bijela** kao pune plohe; lukovi, krugovi i zaobljene kartice; naslovi u Source Serifu 4 (tanji, mekši) umjesto Playfaira; logo u pastelnim tonovima.
 - Čestitka: nova naslovna fotografija `public/images/novosti/bozicne-kuglice.jpg` (ručno oslikane kuglice, Beč; Alisa Anton, Unsplash — preuzeto s Wikimedia Commonsa, licenca **CC0**, 1920 × 1280). Potpis „Foto: Alisa Anton / Unsplash“.

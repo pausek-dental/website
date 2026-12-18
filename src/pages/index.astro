@@ -35,18 +35,12 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
 <section class="hero">
   <div class="wrap">
     <div class="hero-txt">
-      <p class="eyebrow">Ordinacija dentalne medicine · Zagreb</p>
       <h1 class="serif">{naslovnica.naslov}</h1>
       <p class="lead">{(naslovnica.podnaslov ?? '').replace(/\b(dr|med|dent)\.\s+/g, '$1.\u00a0').split(/(\S*-\S+)/).map((d, i) => (i % 2 ? <span class="nw">{d}</span> : d))}</p>
       <div class="acts">
         <a class="btn" href={`tel:${tel}`}>{kontakt.telefon}</a>
         <a class="btn btn-line" href="#usluge">Usluge</a>
       </div>
-      <ul class="cinjenice">
-        <li><b>1994.</b><span>ordinacija posluje od</span></li>
-        <li><b>HZZO</b><span>ugovorna ordinacija</span></li>
-        <li><b>{kontakt.adresa.split(',')[0]}</b><span>{kontakt.adresa.split(',').slice(1).join(',').trim() || 'Zagreb'}</span></li>
-      </ul>
     </div>
     <div class="mosaic" id="mosaic" aria-hidden="true"></div>
   </div>
@@ -124,8 +118,18 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
   </div>
 </section>
 
+<section class="mapsec" id="karta" aria-label={`Karta: ${kontakt.adresa}`}>
+  <a class="map" href={mapsUrl} target="_blank" rel="noopener" aria-label={`Paušek Dental, ${kontakt.adresa} – upute do ordinacije (otvara Google Karte)`}>
+    <Fragment set:html={kartaSvg} />
+    <span class="pin" aria-hidden="true"></span>
+    <span class="lbl">Paušek Dental<small>{kontakt.adresa.replace(', Zagreb', '')}</small></span>
+    <span class="go">Upute do ordinacije ↗</span>
+  </a>
+  <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+</section>
+
 <section class="contact" id="kontakt">
-  <div class="wrap kontakt-grid">
+  <div class="wrap">
     <div class="rv">
       <h2 class="serif">Kontakt</h2>
       <a class="big" href={`tel:${tel}`}>{kontakt.telefon}</a>
@@ -140,15 +144,6 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
           <div data-d={DANI.indexOf(r.dan)}><span>{r.dan}</span><span>{r.vrijeme}</span></div>
         ))}
       </div>
-    </div>
-    <div class="k-karta rv" id="karta" aria-label={`Karta: ${kontakt.adresa}`} role="region">
-      <a class="map" href={mapsUrl} target="_blank" rel="noopener" aria-label={`Paušek Dental, ${kontakt.adresa} – upute do ordinacije (otvara Google Karte)`}>
-        <Fragment set:html={kartaSvg} />
-        <span class="pin" aria-hidden="true"></span>
-        <span class="lbl">Paušek Dental<small>{kontakt.adresa.replace(', Zagreb', '')}</small></span>
-        <span class="go">Upute do ordinacije ↗</span>
-      </a>
-      <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
     </div>
   </div>
 </section>
