@@ -65,5 +65,32 @@
   </g>
   <text x="0" y="72" text-anchor="middle" class="lmioc">XV. gimnazija</text>
 </g>
+  <g class="m-ill ill-d" transform="translate(1116 429)">
+  <title>Stadion Maksimir</title>
+  <ellipse cx="6" cy="50" rx="34" ry="5" fill="#161D33" opacity=".12"/>
+  <g stroke="#161D33" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M1 -26 L-5 3" stroke-width="15"/>
+    <path d="M-1 -23 L-15 -31 L-27 -24 M3 -21 L15 -12 L25 -18" stroke-width="6"/>
+    <path d="M-6 4 L-12 25 L-7 46 L2 47" stroke-width="8"/>
+    <path d="M-3 4 L13 22 L29 15 L34 12" stroke-width="8"/>
+  </g>
+  <circle cx="4" cy="-41" r="9.5" fill="#161D33"/>
+  <path d="M37 10 L42 8 M37 17 L43 18" stroke="#EE7A58" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="51" cy="10" r="7.5" fill="#FFFDF8" stroke="#161D33" stroke-width="2"/>
+  <path d="M51 7 L53.9 9.1 L52.8 12.4 L49.2 12.4 L48.1 9.1Z" fill="#161D33"/>
+</g><g class="m-ill ill-m" transform="translate(905 430) scale(0.9)">
+  <title>Stadion Maksimir</title>
+  <ellipse cx="6" cy="50" rx="34" ry="5" fill="#161D33" opacity=".12"/>
+  <g stroke="#161D33" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M1 -26 L-5 3" stroke-width="15"/>
+    <path d="M-1 -23 L-15 -31 L-27 -24 M3 -21 L15 -12 L25 -18" stroke-width="6"/>
+    <path d="M-6 4 L-12 25 L-7 46 L2 47" stroke-width="8"/>
+    <path d="M-3 4 L13 22 L29 15 L34 12" stroke-width="8"/>
+  </g>
+  <circle cx="4" cy="-41" r="9.5" fill="#161D33"/>
+  <path d="M37 10 L42 8 M37 17 L43 18" stroke="#EE7A58" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="51" cy="10" r="7.5" fill="#FFFDF8" stroke="#161D33" stroke-width="2"/>
+  <path d="M51 7 L53.9 9.1 L52.8 12.4 L49.2 12.4 L48.1 9.1Z" fill="#161D33"/>
+</g>
   <g class="m-txt"><text class="lmaj" dy="0.36em"><textPath href="#ml0" startOffset="50%" text-anchor="middle">Petrova ulica</textPath></text><text class="lmaj" dy="0.36em"><textPath href="#ml1" startOffset="50%" text-anchor="middle">Jordanovac</textPath></text><text class="lmaj" dy="0.36em"><textPath href="#ml2" startOffset="50%" text-anchor="middle">Bukovačka cesta</textPath></text><text class="lmaj" dy="0.36em"><textPath href="#ml3" startOffset="50%" text-anchor="middle">Maksimirska cesta</textPath></text><text class="lmin" dy="0.36em"><textPath href="#ml4" startOffset="50%" text-anchor="middle">Klovićeva</textPath></text><text class="lpark" x="1057" y="146" text-anchor="middle">Park Maksimir</text></g>
 </svg>

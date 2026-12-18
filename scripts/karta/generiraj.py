@@ -249,8 +249,13 @@ mioc = find_center(lambda t: t.get('amenity') == 'school' and t.get('name', '').
 GX, GY = min(zoo[0], W - 80), max(min(zoo[1] - 115, H - 140), 40)   # žirafa stoji u parku, iznad Maksimirske
 MX, MY = mioc[0], mioc[1] + 10   # kalkulator (π) stoji na školi (+10 ≈ 17 m južnije, na zgradama, da ruka ne dira pin); natpis odmah ispod
 GMX, GMY, GMS = 924, 228, .85   # druga žirafa samo za mobitel: zapadni rub Maksimira (zeleno) unutar vidljivog pojasa (≈ x 412–988 na 390 px)
+# Stadion Maksimir = glavni teren (OSM way 29574648, leisure=pitch, sport=soccer), rezervna točka 45.8188, 16.0179
+stadion = find_center(lambda t: t.get('leisure') == 'pitch' and t.get('sport') == 'soccer' and t.get('access') == 'private' and t.get('surface') == 'grass', area=True) or P(45.8188, 16.0179)
+SX, SY = stadion   # nogometaš stoji na terenu stadiona (iznad gumba „Upute do ordinacije")
+SMX, SMY = 905, 430   # nogometaš za mobitel: stadion je izvan vidljivog pojasa (x ≈ 412–988), pa stoji na istočnom rubu, prema stadionu
 ILL_BOXES += [(GX - 55, GY - 20, GX + 60, GY + 130), (MX - 50, MY - 52, MX + 50, MY + 66),
-              (GMX - 50, GMY - 42, GMX + 55, GMY + 112)]
+              (GMX - 50, GMY - 42, GMX + 55, GMY + 112),
+              (SX - 40, SY - 55, SX + 62, SY + 56), (SMX - 40, SMY - 55, SMX + 60, SMY + 54)]
 
 LABELS = [  # naziv u OSM-u, prikaz, veličina, preferirano mjesto
     ('Petrova ulica', 'Petrova ulica', 15, (520, 300)),
@@ -318,6 +323,25 @@ mathg = f'''<g class="m-ill" transform="translate({MX:.0f} {MY:.0f})">
   <text x="0" y="72" text-anchor="middle" class="lmioc">XV. gimnazija</text>
 </g>'''
 
+def nogometas(x, y, cls, sc=1):
+    """Silueta nogometaša u udarcu (plosnata, jednobojna), okrenut prema istoku; bijela lopta pred nogom."""
+    tr = f'translate({x:.0f} {y:.0f})' + (f' scale({sc})' if sc != 1 else '')
+    return f'''<g class="m-ill {cls}" transform="{tr}">
+  <title>Stadion Maksimir</title>
+  <ellipse cx="6" cy="50" rx="34" ry="5" fill="#161D33" opacity=".12"/>
+  <g stroke="#161D33" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M1 -26 L-5 3" stroke-width="15"/>
+    <path d="M-1 -23 L-15 -31 L-27 -24 M3 -21 L15 -12 L25 -18" stroke-width="6"/>
+    <path d="M-6 4 L-12 25 L-7 46 L2 47" stroke-width="8"/>
+    <path d="M-3 4 L13 22 L29 15 L34 12" stroke-width="8"/>
+  </g>
+  <circle cx="4" cy="-41" r="9.5" fill="#161D33"/>
+  <path d="M37 10 L42 8 M37 17 L43 18" stroke="#EE7A58" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="51" cy="10" r="7.5" fill="#FFFDF8" stroke="#161D33" stroke-width="2"/>
+  <path d="M51 7 L53.9 9.1 L52.8 12.4 L49.2 12.4 L48.1 9.1Z" fill="#161D33"/>
+</g>'''
+stadiong = nogometas(SX, SY, 'ill-d') + nogometas(SMX, SMY, 'ill-m', sc=.9)
+
 svg = f'''<svg class="mapsvg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>{''.join(defs)}</defs>
   <rect width="{W}" height="{H}" class="m-bg"/>
@@ -336,6 +360,7 @@ svg = f'''<svg class="mapsvg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMi
   <g class="m-bz">{''.join(f'<path d="{p}"/>' for p in roads['bz'])}</g>
   {giraffe}
   {mathg}
+  {stadiong}
   <g class="m-txt">{''.join(texts)}{park_lbl}</g>
 </svg>
 '''
