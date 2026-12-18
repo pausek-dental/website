@@ -20,7 +20,7 @@
   --plava-tekst:#2D5C9A;                     /* plava za poveznice i velika slova (6,4 : 1 na bijelom) */
   --logo-crown:#5A95D8; --logo-root1:#EF8FAE; --logo-root2:#78C99F;
 }
-.hdr{background:rgba(247,240,228,.97)}
+.hdr{background:var(--cream)} /* neprozirno: kroz zaglavlje se ne nazire sadržaj */
 :focus-visible{outline-color:var(--ink)}
 
 /* gumbi: tamni (sidro palete), ne pastelni */
