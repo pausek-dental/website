@@ -548,6 +548,14 @@
   .art-lead img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--cream-2)}
   .art-lead figcaption{margin-top:10px;font-size:12.5px;line-height:1.4;letter-spacing:.02em;color:var(--muted);text-align:right}
   .art-lead + .art-body{padding-top:clamp(36px,4.4vw,64px)}
+  /* jedan lijevi rub: naslov, fotografija i tekst poravnati s logom (rub .wrap), fotografija punom širinom stranice,
+     pločice/ikona gore desno u ravnini s „← Sve novosti“ — bez trećeg, centriranog poravnanja */
+  @media (min-width:601px){
+    .art-col{margin:0}
+    .art-lead{max-width:1320px}
+    .art-lead img{aspect-ratio:2/1}
+    .art-h .art-ic,.art-h.tematska .art-ic,.art-h.ima-sliku .art-ic,.art-h.tematska.ima-sliku .art-ic{top:clamp(28px,4vw,56px);bottom:auto;transform:none}
+  }
   .clanak{font-family:var(--text-serif);font-size:clamp(18px,.55vw + 13px,20.5px);line-height:1.6;color:var(--ink);font-kerning:normal;font-variant-ligatures:common-ligatures;hanging-punctuation:first allow-end;text-wrap:pretty;overflow-wrap:break-word}
   .clanak ::selection{background:var(--butter);color:var(--ink)}
   :where(.clanak,.clanak > article) > *{margin:0}

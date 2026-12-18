@@ -8,6 +8,7 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 ---
 
 ## 2026-12-18 — Grana `pastelna-verzija`: isti raspored, pastelna paleta (zamjenjuje unos ispod)
+- **Članak na računalu (Rokova primjedba „loše formatirano“):** prije su postojala tri poravnanja (logo na rubu, naslov i tekst u centriranom stupcu, fotografija treće širine) i pločice „u zraku“. Sada su naslov, fotografija i tekst poravnati s logom (rub stranice), fotografija ide punom širinom stupca stranice (omjer 2 : 1), a pločice/ikona stoje gore desno u ravnini s „← Sve novosti“ (`style.css`, min-width 601 px; mobitel nepromijenjen).
 - Na Rokov zahtjev: **raspored ostaje isti kao na izvornoj stranici**, mijenja se samo paleta. Naslovnica vraćena na izvorni raspored; `public/pastel.css` sada samo zamjenjuje boje: kobaltna → pastelno plava, koraljna → pastelno roza, žuta → bež, mint → pastelno zelena, krem/bijela podloga. Boje su zasićene (ne izblijeđene), a tamnoplava i dalje nosi tekst, gumbe, podnožje i tamne pločice. Na plavoj je tekst taman; poveznice tamnija plava (6,4 : 1). Logo u pastelnim tonovima.
 
 ## 2026-12-18 — Grana `pastelna-verzija`: nova pastelna verzija (nije spojeno u `main`)
