@@ -7,6 +7,13 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-18 — Izmjene na zahtjev ordinacije (e-mail nakon sastanka)
+- **O ordinaciji / Tim:** zamijenjene rečenice. „Svakom pacijentu pristupamo individualno…“ sada je prva rečenica odjeljka O ordinaciji, a „Naš dentalni tim kontinuirano se usavršava…“ uvod je odjeljka Tim.
+- **Čestitka** (`novosti/sretni-blagdani`): novi tekst ordinacije, potpis „Ordinacija Đurđica Paušek“, naslov „Sretni blagdani“, sažetak „Božićna i novogodišnja čestitka naše ordinacije.“ (stari sažetak ponavljao bi tekst). Nakon pozdrava s zarezom tekst se nastavlja malim slovom (pravopis).
+- **Članak:** prvi odlomak koji je samo kratak pozdrav („Dragi pacijenti,“) ne dobiva veliki inicijal (klasa `ini-bez`).
+- **Popis novosti:** zadnja kartica koja bi ostala sama u retku sada ide punom širinom (klasa `siroka`), bez prazne rupe desno i praznine unutar kartice.
+- **Zaglavlje:** potpuno neprozirno (prije 97 %, pa se pri pomicanju kroz njega nazirao sadržaj).
+
 ## 2026-12-18 — Revizija, krug 10 (dvije neovisne provjere)
 - **CMS: brisanje neobaveznog polja rušilo je objavu.** Pages CMS prazna polja ne sprema, a kod ih je očekivao (tekst ispod naslova, usluge u kategoriji, članovi tima, radno vrijeme…). Kod sada podnosi prazna polja (provjereno izgradnjom bez svakog od njih); kontakt podaci i redci radnog vremena u CMS-u su obavezni.
 - **Gumb „Underline“ u uređivaču** ispisivao je na stranici `<u>…</u>`; sada se podcrta uklanja, tekst ostaje (`markdoc.config.mjs`). Isto za oznake okvira `[!NOTE]` i sl.

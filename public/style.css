@@ -50,7 +50,7 @@
 
 
   /* ---------- header ---------- */
-  .hdr{position:sticky;top:0;z-index:50;background:rgba(244,239,228,.97);border-bottom:1px solid transparent;transition:border-color .3s}
+  .hdr{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid transparent;transition:border-color .3s}
   .hdr.scrolled{border-color:var(--line)}
   .hdr .wrap{display:flex;align-items:center;gap:32px;height:78px}
   .mark{display:flex;align-items:center;gap:12px;line-height:1}
@@ -381,7 +381,7 @@
   .nh-tiles .flip svg{transform:rotate(180deg)}
   .nl{padding:clamp(40px,5vw,80px) 0 clamp(72px,9vw,128px)}
   .cards{--aw:clamp(110px,14vw,210px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-  .card:first-child{grid-column:1/-1}
+  .card.siroka{grid-column:1/-1}
   .card-in{position:relative;overflow:hidden;display:flex;flex-direction:column;height:100%;min-height:clamp(300px,30vw,420px);padding:clamp(28px,3.6vw,52px);background:var(--mint);color:var(--ink)}
   .card:nth-child(4n+2) .card-in{background:var(--butter)}
   .card:nth-child(4n+3) .card-in{background:var(--blush)}
@@ -401,13 +401,13 @@
   .card-in:hover .card-art{transform:translateY(-8px) rotate(-6deg)}
   .card-in:hover .card-art.foto{transform:none} /* fotografija se ne naginje */
   .card-art svg,.card-art img{width:100%;height:100%;display:block;object-fit:cover}
-  .card:first-child{--aw:clamp(110px,20vw,280px)}
+  .card.siroka{--aw:clamp(110px,20vw,280px)}
   /* manje kartice (dva stupca): sličica gore desno, a naslov i sažetak ispod nje punom širinom — bez uskog stupca */
   @media (min-width:601px){
-    .card:not(:first-child) .card-in{padding-right:clamp(28px,3.6vw,52px)}
-    .card:not(:first-child) .card-top{min-height:calc(var(--aw) + 4px);padding-right:calc(var(--aw) + 24px);align-items:flex-start}
-    .card:not(:first-child) .card-kat{margin-top:18px}
-    .card:not(:first-child) h2{font-size:clamp(32px,3.3vw,54px);max-width:none}
+    .card:not(.siroka) .card-in{padding-right:clamp(28px,3.6vw,52px)}
+    .card:not(.siroka) .card-top{min-height:calc(var(--aw) + 4px);padding-right:calc(var(--aw) + 24px);align-items:flex-start}
+    .card:not(.siroka) .card-kat{margin-top:18px}
+    .card:not(.siroka) h2{font-size:clamp(32px,3.3vw,54px);max-width:none}
   }
   .ncta{background:var(--coral);color:var(--ink)}
   .ncta .wrap{grid-template-columns:1fr auto}
@@ -433,7 +433,7 @@
     .nh .wrap{gap:28px;padding-top:36px;padding-bottom:40px}
     .nh-tiles{grid-template-columns:repeat(3,52px)}
     .nh h1{font-size:64px;margin:10px 0 16px}
-    .cards,.card:first-child{--aw:76px}
+    .cards,.card.siroka{--aw:76px}
     .cards{grid-template-columns:1fr}
     .card-in{min-height:0;padding:26px 22px 24px}
     .card-in>:not(.card-art){padding-right:0}
@@ -646,6 +646,6 @@
   .pp-vod a{color:var(--cobalt);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.17em;text-decoration-color:rgba(35,71,176,.45)}
   .pp-vod a:hover{text-decoration-color:currentColor}
   .clanak.pravno{font-size:clamp(17px,.4vw + 13.5px,19px)}
-  :is(.clanak.pravno,.clanak.pravno > article) > p:first-of-type:not(:has(img))::first-letter{float:none;font:inherit;color:inherit;margin:0;-webkit-initial-letter:normal;initial-letter:normal}
+  :is(.clanak.pravno,.clanak.pravno > article,.clanak.ini-bez,.clanak.ini-bez > article) > p:first-of-type:not(:has(img))::first-letter{float:none;font:inherit;color:inherit;margin:0;-webkit-initial-letter:normal;initial-letter:normal}
   :is(.clanak.pravno,.clanak.pravno > article) > p:last-child:not(:has(img))::after{content:none}
   .clanak.pravno h2{font-size:clamp(23px,1.9vw,28px)}
