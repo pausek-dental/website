@@ -40,11 +40,8 @@ const PLOCICE = [
 <section class="nl">
   <div class="wrap">
     <div class="cards">
-      {novosti.map((n, i) => { const iz = izgledNovosti(n.data);
-        // široka kartica: prva, i zadnja ako bi inače ostala sama u retku (bez prazne rupe desno)
-        const siroka = i === 0 || (i === novosti.length - 1 && i % 2 === 1);
-        return (
-        <article class={`card rv ${siroka ? 'siroka ' : ''}${iz.klase}`}>
+      {novosti.map((n) => { const iz = izgledNovosti(n.data); return (
+        <article class={`card rv ${iz.klase}`}>
           <a class="card-in" href={`/novosti/${n.id}/`}>
             <div class="card-top">
               {n.data.istaknuto && <span class="tag">Novo</span>}

@@ -19,12 +19,7 @@ interface Props {
   noindex?: boolean;
   current?: 'novosti' | '';
 }
-const { title, description = '', noindex: noindexProp = false, current = '' } = Astro.props;
-// Pastelna kopija za usporedbu (PALETA=pastel, gradi je scripts/pastel-build.mjs u /pastel/): uvijek noindex,
-// učitava pastel.css i prikazuje oznaku s poveznicom na istu stranicu u izvornim bojama.
-const pastel = process.env.PALETA === 'pastel';
-const noindex = noindexProp || pastel;
-const vPastel = pastel ? verzija('pastel.css') : '';
+const { title, description = '', noindex = false, current = '' } = Astro.props;
 
 const tel = telHref(kontakt.telefon);
 // apsolutni URL slike za dijeljenje (og:image); BASE_PATH je postavljen samo na stagingu (/website)
@@ -33,8 +28,6 @@ const siteUrl = (Astro.site?.href ?? 'https://pausekdental.hr/').replace(/\/$/, 
 const ogImage = `${siteUrl}/og-image.png`;
 // kanonski URL uključuje BASE_PATH (na stagingu /website), inače bi vodio na nepostojeću adresu
 const canonical = siteUrl + Astro.url.pathname;
-// pastelna kopija: ista stranica u izvornim bojama (apsolutni URL, da ga prefix-base-path ne dira)
-const izvornaUrl = (Astro.site?.href ?? 'https://pausekdental.hr/').replace(/\/$/, '') + (process.env.IZVORNI_BASE_PATH ? `/${process.env.IZVORNI_BASE_PATH}` : '') + Astro.url.pathname;
 
 const DANI = ['Nedjelja', 'Ponedjeljak', 'Utorak', 'Srijeda', 'Četvrtak', 'Petak', 'Subota'];
 const KRATICE = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
@@ -98,7 +91,7 @@ const csp = [
 {description && <meta name="description" content={description} />}
 {noindex && <meta name="robots" content="noindex" />}
 {!noindex && <link rel="canonical" href={canonical} />}
-<meta name="theme-color" content={pastel ? '#FBF8F3' : '#2347B0'} />
+<meta name="theme-color" content="#2347B0" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Paušek Dental" />
 <meta property="og:title" content={title} />
@@ -116,9 +109,8 @@ const csp = [
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="preload" href="/fonts/playfair-latin-700.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href={`/style.css?v=${vCss}`} />
-{pastel && <link rel="stylesheet" href={`/pastel.css?v=${vPastel}`} />}
 <slot name="head" />
-{!pastel && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </head>
 <body>
 <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
@@ -156,7 +148,6 @@ const csp = [
 <main id="sadrzaj"><slot /></main>
 
 <Footer />
-{pastel && <div class="pastel-oznaka">Prijedlog: pastelne boje <a href={izvornaUrl}>Usporedi s izvornom</a></div>}
 
 <script is:inline src={`/site.js?v=${vJs}`}></script>
 </body>

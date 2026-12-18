@@ -30,9 +30,7 @@ const prviTekst = golo(prviOdlomak);
 const norm = (s: string) => golo(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const standfirst = n.data.summary && !norm(prviTekst).startsWith(norm(n.data.summary)) ? n.data.summary : '';
 // Kratak prvi odlomak dobiva inicijal od dva retka (inače četiri), da ne „visi“ ispod teksta.
-// Pozdrav na početku (npr. „Dragi pacijenti,“) ne dobiva inicijal: jedna kratka riječ s velikim slovom izgleda kao greška.
-const pozdrav = prviTekst.length < 45 && /,$/.test(prviTekst);
-const inicijal = pozdrav ? 'ini-bez' : (prviTekst.length < 170 ? 'ini-2' : 'ini-3')
+const inicijal = (prviTekst.length < 170 ? 'ini-2' : 'ini-3')
   + (/^[„“”"'‘’«»([–—-]/.test(prviTekst) ? ' ini-navod' : '');
 ---
 <Base title={`${n.data.title} — Paušek Dental`} description={n.data.summary || n.data.title} current="novosti">
