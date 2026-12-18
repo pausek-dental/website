@@ -48,10 +48,10 @@ const schema = {
     addressLocality: kontakt.adresa.split(',').slice(1).join(',').trim() || 'Zagreb',
     addressCountry: 'HR',
   },
-  openingHours: kontakt.radnoVrijeme
+  openingHours: (kontakt.radnoVrijeme ?? [])
     .map((r) => {
       const i = DANI.indexOf(r.dan);
-      const m = r.vrijeme.match(/(\d{1,2}:\d{2}).*?(\d{1,2}:\d{2})/);
+      const m = (r.vrijeme ?? '').match(/(\d{1,2}:\d{2}).*?(\d{1,2}:\d{2})/);
       return i >= 0 && m ? `${KRATICE[i]} ${m[1].padStart(5, '0')}-${m[2].padStart(5, '0')}` : null;
     })
     .filter(Boolean),

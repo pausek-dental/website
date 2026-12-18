@@ -7,6 +7,15 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-18 — Revizija, krug 10 (dvije neovisne provjere)
+- **CMS: brisanje neobaveznog polja rušilo je objavu.** Pages CMS prazna polja ne sprema, a kod ih je očekivao (tekst ispod naslova, usluge u kategoriji, članovi tima, radno vrijeme…). Kod sada podnosi prazna polja (provjereno izgradnjom bez svakog od njih); kontakt podaci i redci radnog vremena u CMS-u su obavezni.
+- **Gumb „Underline“ u uređivaču** ispisivao je na stranici `<u>…</u>`; sada se podcrta uklanja, tekst ostaje (`markdoc.config.mjs`). Isto za oznake okvira `[!NOTE]` i sl.
+- **Bez JavaScripta** je velik dio naslovnice bio nevidljiv (usluge, tim, kontakt); sada se sadržaj skriva radi animacije pojavljivanja samo kad JavaScript radi.
+- Pravila privatnosti (izmjena 18. 12. 2026.): zaseban, istaknut odjeljak „Pravo na prigovor“ (GDPR čl. 21. st. 4.); za pacijente izjava je li davanje podataka uvjet (čl. 13. st. 2. t. (e)).
+- Novo polje u CMS-u: **Opis slike za slijepe** (za naslovnu sliku koja nosi informaciju).
+- Skok na odjeljak (npr. `#pravo-na-prigovor`) više ne skriva naslov ispod zaglavlja; glatko pomicanje isključeno uz postavku „smanji pokrete“.
+- Upute i dokumentacija: ZET čl. 7. traži jasne uvjete akcije (trajanje je preporuka); pravila Komore u tehničkoj dokumentaciji točno prema izvorima; ponašanje adrese novosti pri promjeni naslova; naziv ordinacije u README-u.
+
 ## 2026-12-17 — Revizija, krug 9
 - Ponovna nezavisna provjera bez pogrešaka (uz axe-core na 1280/390/320 px i probnu izgradnju sa svih 6 tema i 9 boja).
 - Upute za urednike (pravila Komore): tekst usklađen s doslovnim Kodeksom (NN 67/2019) — čl. 47. zabranjuje prezentacije pacijenata (make over, nagradne igre) kojima se medicinska dokumentacija iznosi u javnost radi promocije, čl. 18. marketinško iznošenje profesionalne tajne ni uz pristanak; „bez prije/poslije“ sada je jasno navedeno kao preporuka koja iz toga slijedi.

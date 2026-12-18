@@ -104,6 +104,10 @@ content:
         label: Potpis slike (opcionalno)
         type: string
         description: 'Kratko ispod slike, npr. „Foto: Ivan Horvat“ ili „Foto: Unsplash“. Ostavite prazno ako nije potrebno.'
+      - name: coverAlt
+        label: Opis slike za slijepe (opcionalno)
+        type: string
+        description: 'Samo ako slika nosi informaciju koje nema u tekstu (npr. plakat s radnim vremenom) — tada je ovdje prepišite. Za ukrasnu fotografiju ostavite prazno.'
       - name: body
         label: Sadržaj
         type: rich-text
@@ -291,16 +295,21 @@ content:
       - name: nazivOrdinacije
         label: Puni naziv ordinacije
         type: string
+        required: true
       - name: adresa
         label: Adresa
         type: string
+        required: true
+        description: 'Oblik „Ulica i broj, Grad“, npr. Božidarevićeva ul. 7, Zagreb'
       - name: telefon
         label: Telefon
         type: string
+        required: true
         description: Npr. 01/2332-377
       - name: email
         label: E-mail
         type: string
+        required: true
       - name: radnoVrijeme
         label: Radno vrijeme
         type: object
@@ -312,8 +321,10 @@ content:
           - name: dan
             label: Dan
             type: string
+            required: true
             description: Puni naziv dana, npr. Ponedjeljak (tada se današnji dan ističe).
           - name: vrijeme
             label: Vrijeme
             type: string
+            required: true
             description: Npr. 13:00 – 20:30

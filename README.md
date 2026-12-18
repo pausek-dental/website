@@ -2,7 +2,7 @@
 
 > Dokumentacija: [`upute/`](upute/) (urednici, pregled sustava, tehnička dokumentacija) · [`HANDOVER.md`](HANDOVER.md) (primopredaja, incidenti) · [`CHANGELOG.md`](CHANGELOG.md).
 
-Web stranica Ordinacije dentalne medicine dr. med. dent. Đurđica Paušek. Statična stranica izgrađena u Astro frameworku; sadržaj (novosti, naslov naslovnice, usluge, tim, o ordinaciji, kontakt i radno vrijeme) uređuje se kroz Pages CMS i sprema u ovaj repozitorij.
+Web stranica: Ordinacija dentalne medicine Đurđica Paušek, dr. med. dent. Statična stranica izgrađena u Astro frameworku; sadržaj (novosti, naslov naslovnice, usluge, tim, o ordinaciji, kontakt i radno vrijeme) uređuje se kroz Pages CMS i sprema u ovaj repozitorij.
 
 - **Domena:** https://pausekdental.hr (prelazak s postojeće stranice tek nakon odobrenja)
 - **Hosting:** GitHub Pages (objava preko GitHub Actions); planirano Cloudflare Pages

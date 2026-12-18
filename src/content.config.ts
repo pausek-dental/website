@@ -17,6 +17,7 @@ const novosti = defineCollection({
     coverImage: z.string().nullish().transform((v) => v || null),
     // Potpis ispod naslovne slike (npr. „Foto: Ivan Horvat“); opcionalno.
     coverPotpis: z.string().nullish().transform((v) => v ?? ''),
+    coverAlt: z.string().nullish().transform((v) => v ?? ''),
   }),
 });
 

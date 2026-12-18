@@ -36,7 +36,7 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
   <div class="wrap">
     <div class="hero-txt">
       <h1 class="serif">{naslovnica.naslov}</h1>
-      <p class="lead">{naslovnica.podnaslov.replace(/\b(dr|med|dent)\.\s+/g, '$1.\u00a0').split(/(\S*-\S+)/).map((d, i) => (i % 2 ? <span class="nw">{d}</span> : d))}</p>
+      <p class="lead">{(naslovnica.podnaslov ?? '').replace(/\b(dr|med|dent)\.\s+/g, '$1.\u00a0').split(/(\S*-\S+)/).map((d, i) => (i % 2 ? <span class="nw">{d}</span> : d))}</p>
       <div class="acts">
         <a class="btn" href={`tel:${tel}`}>{kontakt.telefon}</a>
         <a class="btn btn-line" href="#usluge">Usluge</a>
@@ -56,7 +56,7 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
     </div>
   </div>
   <div class="svc">
-    {usluge.kategorije.map((k, i) => {
+    {(usluge.kategorije ?? []).map((k, i) => {
       const z = ZUB[k.zub] ?? ZUB.ispun;
       return (
         <article class="s rv">
@@ -67,7 +67,7 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
           <span class="n">{String(i + 1).padStart(2, '0')}</span>
           <h3>{k.naslov}</h3>
           <ul>
-            {k.stavke.map((s) => (
+            {(k.stavke ?? []).map((s) => (
               <li>
                 <svg class="ic" viewBox={viewBox(`i-${s.ikona}`)} aria-hidden="true" set:html={ikona(`i-${s.ikona}`)} />
                 <span><Fragment set:html={fmtInline(s.tekst)} />{s.novo && <span class="tag">Novo</span>}</span>
@@ -86,8 +86,8 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
       <h2 class="serif">Tim</h2>
       <p>{tim.uvod}</p>
     </div>
-    <div class={`team${tim.okviriBezFotografije || tim.clanovi.some((c) => c.slika) ? '' : ' bez-foto'}`} tabindex="0" role="region" aria-label="Tim">
-      {tim.clanovi.map((c) => {
+    <div class={`team${tim.okviriBezFotografije || (tim.clanovi ?? []).some((c) => c.slika) ? '' : ' bez-foto'}`} tabindex="0" role="region" aria-label="Tim">
+      {(tim.clanovi ?? []).map((c) => {
         // „Ime Prezime, titula“ → ime kao naslov, titula manjim slovima ispod
         const [ime, titula] = c.ime.split(/,\s*(.+)/);
         return (
@@ -140,7 +140,7 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
         <dt>E-mail:</dt><dd><a href={`mailto:${kontakt.email}`}>{kontakt.email}</a></dd>
       </dl>
       <div class="hours" id="hours">
-        {kontakt.radnoVrijeme.map((r) => (
+        {(kontakt.radnoVrijeme ?? []).map((r) => (
           <div data-d={DANI.indexOf(r.dan)}><span>{r.dan}</span><span>{r.vrijeme}</span></div>
         ))}
       </div>

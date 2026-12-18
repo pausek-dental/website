@@ -53,7 +53,7 @@ const inicijal = (prviTekst.length < 170 ? 'ini-2' : 'ini-3')
   </header>
   {n.data.coverImage && (
     <figure class="wrap art-lead">
-      <img src={n.data.coverImage} alt="" fetchpriority="high" decoding="async" />
+      <img src={n.data.coverImage} alt={n.data.coverAlt} fetchpriority="high" decoding="async" />
       {n.data.coverPotpis && <figcaption>{n.data.coverPotpis}</figcaption>}
     </figure>
   )}

@@ -85,7 +85,7 @@
   .mosaic .t.word span{position:relative;font-family:var(--serif);font-weight:700;font-size:clamp(26px,3vw,46px);line-height:.9;letter-spacing:-.03em;color:var(--cream)}
 
   /* ---------- sekcije ---------- */
-  section{scroll-margin-top:80px}
+  section,h2[id],h3[id]{scroll-margin-top:96px} /* skok na sidro ne skriva naslov ispod zaglavlja */
   .sec{padding:clamp(72px,10vw,140px) 0}
   .sec-h{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
   .sec-h h2{font-size:clamp(40px,5.4vw,78px)}
@@ -170,7 +170,8 @@
   .hours div.today span:first-child::after{content:" · danas";font-weight:400}
 
   /* otkrivanje pri scrollu: kratko pretapanje uz mali pomak */
-  .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  /* skriveno samo kad radi JavaScript (klasa .js iz frame-guard.js u <head>); bez JS-a sav je sadržaj vidljiv */
+  .js .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s var(--ease),transform .8s var(--ease)}
   .rv.in{opacity:1;transform:none}
   /* blokovi usluga su velike plohe s puno SVG-a: sloj se pripremi već pri učitavanju (ne u trenutku otkrivanja, usred scrolla),
      a iscrtavanje je izolirano od ostatka stranice — tako je pojavljivanje glatko i u Safariju */
@@ -265,9 +266,10 @@
     .info dd{margin-bottom:12px}
   }
   @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
     .mosaic .t{opacity:1;transform:none}
-      .rv{opacity:1;transform:none}
+    .rv,.js .rv{opacity:1;transform:none}
   }
 
   /* ikone po usluzi */
