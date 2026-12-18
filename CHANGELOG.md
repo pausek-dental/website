@@ -7,6 +7,10 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-18 — Grana `pastelna-verzija`: nova pastelna verzija (nije spojeno u `main`)
+- Pastel je na ovoj grani glavni dizajn (više nema kopije na `/pastel/`). Novi vizualni jezik, ne izblijeđene boje: pastelno **zelena** (vodeća), **plava**, **roza**, **bež** i **bijela** kao pune plohe; lukovi, krugovi i zaobljene kartice; naslovi u Source Serifu 4 (tanji, mekši) umjesto Playfaira; logo u pastelnim tonovima.
+- Naslovnica, novi raspored: oznaka „Ordinacija dentalne medicine · Zagreb“; niz činjenica (1994. · HZZO · adresa); mozaik zubi kao krugovi u zelenom luku; usluge kao četiri lučna stupca; tim u krugovima; O ordinaciji na bež plohi (tekst lijevo, zubni luk desno); **kontakt i karta u istom odjeljku** (zelena kartica + karta); zeleno podnožje. Sadržaj i CMS polja nepromijenjeni.
+
 ## 2026-12-18 — Izmjene na zahtjev ordinacije (e-mail nakon sastanka)
 - **Pastelna verzija, razrađena („Meko“):** bijela podloga i bež pojasevi; usluge, karta, kontakt, novosti i traka čestitke kao zaobljene kartice s razmacima (umjesto ploha od ruba do ruba); gumbi „pilule“ u pastelno plavoj s tamnim tekstom; mozaik s razmakom i zaobljenim pločicama; logo u pastelnim tonovima; mekano bež podnožje. Samo `public/pastel.css`, sadržaj i CMS nepromijenjeni.
 - **Pastelna verzija za usporedbu** (zahtjev 3): cijela stranica u pastelnim bojama (zelena, plava, roza, bež, bijela) na `/pastel/` (staging: https://pausek-dental.github.io/website/pastel/). Izvorna stranica nepromijenjena. Boje u `public/pastel.css` (tekst tamnoplav, gumbi i poveznice u prigušenoj plavoj, kontrast provjeren ≥ 4,5 : 1); blagdanska tema omekšana. Kopija je `noindex`, s oznakom „Prijedlog: pastelne boje · Usporedi s izvornom“. Gradi je `scripts/pastel-build.mjs` (vidi tehničku dokumentaciju, odj. 6).
