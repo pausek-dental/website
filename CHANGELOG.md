@@ -9,6 +9,7 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ## 2026-12-18 — Grana `pastelna-verzija`: nova pastelna verzija (nije spojeno u `main`)
 - Pastel je na ovoj grani glavni dizajn (više nema kopije na `/pastel/`). Novi vizualni jezik, ne izblijeđene boje: pastelno **zelena** (vodeća), **plava**, **roza**, **bež** i **bijela** kao pune plohe; lukovi, krugovi i zaobljene kartice; naslovi u Source Serifu 4 (tanji, mekši) umjesto Playfaira; logo u pastelnim tonovima.
+- Čestitka: nova naslovna fotografija `public/images/novosti/bozicne-kuglice.jpg` (ručno oslikane kuglice, Beč; Alisa Anton, Unsplash — preuzeto s Wikimedia Commonsa, licenca **CC0**, 1920 × 1280). Potpis „Foto: Alisa Anton / Unsplash“.
 - Naslovnica, novi raspored: oznaka „Ordinacija dentalne medicine · Zagreb“; niz činjenica (1994. · HZZO · adresa); mozaik zubi kao krugovi u zelenom luku; usluge kao četiri lučna stupca; tim u krugovima; O ordinaciji na bež plohi (tekst lijevo, zubni luk desno); **kontakt i karta u istom odjeljku** (zelena kartica + karta); zeleno podnožje. Sadržaj i CMS polja nepromijenjeni.
 
 ## 2026-12-18 — Izmjene na zahtjev ordinacije (e-mail nakon sastanka)
