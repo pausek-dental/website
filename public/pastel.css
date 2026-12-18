@@ -10,17 +10,17 @@
    Gdje je na kobaltnoj bio bijeli tekst, na pastelno plavoj je taman (kontrast ≥ 4,5 : 1).
    ===================================================================== */
 :root{
-  --cream:#F7F1E7; --cream-2:#EEE4D3; --paper:#FFFFFF;
-  --cobalt:#8DBAEA; --cobalt-deep:#73A7E2;   /* pastelno plava */
-  --coral:#F4A7BE; --blush:#F9CCD7;          /* pastelno roza */
-  --butter:#EAD5B1;                          /* bež */
-  --mint:#93D6B4;                            /* pastelno zelena */
+  --cream:#F7F0E4; --cream-2:#EADCC5; --paper:#FFFFFF;
+  --cobalt:#6FA6E2; --cobalt-deep:#5A95D8;   /* pastelno plava */
+  --coral:#EF8FAE; --blush:#F5B9CA;          /* pastelno roza */
+  --butter:#E2C596;                          /* bež */
+  --mint:#78C99F;                            /* pastelno zelena */
   --t-lila:#CDBDEB;
-  --line:#DDD2BF;
+  --line:#D6C8AF;
   --plava-tekst:#2D5C9A;                     /* plava za poveznice i velika slova (6,4 : 1 na bijelom) */
-  --logo-crown:#73A7E2; --logo-root1:#F4A7BE; --logo-root2:#93D6B4;
+  --logo-crown:#5A95D8; --logo-root1:#EF8FAE; --logo-root2:#78C99F;
 }
-.hdr{background:rgba(247,241,231,.97)}
+.hdr{background:rgba(247,240,228,.97)}
 :focus-visible{outline-color:var(--ink)}
 
 /* gumbi: tamni (sidro palete), ne pastelni */
@@ -36,11 +36,11 @@
 .p:nth-child(5n) .ph span{color:rgba(22,29,51,.55)}
 .p:nth-child(5n) .ph .ini{color:rgba(22,29,51,.78)}
 .arch{color:var(--ink)}
-.smile .tooth b{color:rgba(22,29,51,.75)}
+.smile .tooth b{color:var(--ink)}
 .arch figcaption{border-top-color:rgba(22,29,51,.22)}
 .nh{color:var(--ink)}
 .nh .caps{color:var(--ink)}
-.nh-lead{color:var(--ink-2)}
+.nh-lead{color:var(--ink)}
 .boja-plava.na-tamnom{--tf:var(--ink);--tf2:var(--ink-2);--tl:rgba(22,29,51,.3)}
 .card.boja-plava.na-tamnom .tag{background:var(--ink);color:var(--butter)}
 .mosaic .t[style*="var(--cobalt)"] span{color:var(--ink)}
@@ -54,3 +54,8 @@
 .clanak{--ini:var(--plava-tekst)}
 [style*="--ini:var(--cobalt)"]{--ini:var(--plava-tekst)!important}
 .map .pin{background:var(--ink);box-shadow:0 0 0 6px rgba(22,29,51,.18),0 0 0 14px rgba(22,29,51,.08)}
+
+/* jače pastelne plohe: sporedni sivi tekst (--ink-2) na plavoj, rozoj i zelenoj bio bi < 4,5 : 1 → taman tekst */
+.boja{--tf2:var(--ink)}
+.card-sum,.nb-sum{color:var(--ink)}
+.hero .lead,.sec-h p{color:var(--ink-2)} /* na krem podlozi 7,7 : 1 */
