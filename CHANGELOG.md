@@ -8,6 +8,7 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 ---
 
 ## 2026-12-18 — Izmjene na zahtjev ordinacije (e-mail nakon sastanka)
+- **Pastelna verzija za usporedbu** (zahtjev 3): cijela stranica u pastelnim bojama (zelena, plava, roza, bež, bijela) na `/pastel/` (staging: https://pausek-dental.github.io/website/pastel/). Izvorna stranica nepromijenjena. Boje u `public/pastel.css` (tekst tamnoplav, gumbi i poveznice u prigušenoj plavoj, kontrast provjeren ≥ 4,5 : 1); blagdanska tema omekšana. Kopija je `noindex`, s oznakom „Prijedlog: pastelne boje · Usporedi s izvornom“. Gradi je `scripts/pastel-build.mjs` (vidi tehničku dokumentaciju, odj. 6).
 - **O ordinaciji / Tim:** zamijenjene rečenice. „Svakom pacijentu pristupamo individualno…“ sada je prva rečenica odjeljka O ordinaciji, a „Naš dentalni tim kontinuirano se usavršava…“ uvod je odjeljka Tim.
 - **Čestitka** (`novosti/sretni-blagdani`): novi tekst ordinacije, potpis „Ordinacija Đurđica Paušek“, naslov „Sretni blagdani“, sažetak „Božićna i novogodišnja čestitka naše ordinacije.“ (stari sažetak ponavljao bi tekst). Nakon pozdrava s zarezom tekst se nastavlja malim slovom (pravopis).
 - **Članak:** prvi odlomak koji je samo kratak pozdrav („Dragi pacijenti,“) ne dobiva veliki inicijal (klasa `ini-bez`).

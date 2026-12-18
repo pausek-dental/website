@@ -1,0 +1,115 @@
+/* =====================================================================
+   PASTELNA VERZIJA (prijedlog, prosinac 2026.)
+   Učitava se POSLIJE style.css, samo u pastelnoj kopiji (PALETA=pastel → /pastel/).
+   Ako je ordinacija odabere: u Base.astro učitati ovu datoteku uvijek.
+   Ideja: iste varijable, pastelne vrijednosti (zelena, plava, roza, bež, bijela);
+   tekst ostaje tamnoplav radi čitljivosti, a jedna dublja „prašnjavo“ plava
+   (--akcent) nosi gumbe, poveznice i fokus.
+   ===================================================================== */
+:root{
+  --cream:#FBF8F3; --cream-2:#F1E9DD; --paper:#FFFFFF;
+  --mint:#CDE6D6;              /* pastelno zelena */
+  --cobalt:#C3D8EE; --cobalt-deep:#AEC9E6;   /* pastelno plava (plohe) */
+  --blush:#F7DADD; --coral:#F1C5CB;          /* pastelno roza, svijetla i malo jača */
+  --butter:#ECDFCB;            /* bež (umjesto žute) */
+  --t-lila:#DDD2F0;
+  --ink:#27304A; --ink-2:#4A5268; --muted:#5B6172; --line:#E5DBCC;
+  --akcent:#3F6297; --akcent-deep:#2F4D7A;
+}
+html{background:var(--cream-2)}
+body{background:linear-gradient(var(--cream),var(--cream)) top/100% calc(100% - 160px) no-repeat var(--cream-2)}
+:focus-visible{outline-color:var(--akcent)}
+footer :focus-visible{outline-color:var(--akcent)}
+
+/* zaglavlje, gumbi */
+.mark-ico{color:var(--akcent)}
+.mark:active b,.mnav>a[aria-current]{color:var(--akcent)}
+.btn,.map .go,.skip{background:var(--akcent);color:#fff}
+.btn:hover,.map:hover .go{background:var(--akcent-deep)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.nav a::before{background:var(--blush)}
+.nav a[aria-current]::before{background:var(--mint)}
+
+/* naslovnica: mozaik — „tamne“ pločice postaju bež, riječi tamnoplave */
+.mosaic{--ink:#E2D3BC}
+.mosaic .t.word span{color:#27304A}
+
+/* usluge: četvrti blok je pastelno plav, tekst taman */
+.s:nth-child(4){color:var(--ink)}
+.s:nth-child(4) li{border-color:rgba(39,48,74,.18)}
+.s:nth-child(4) li svg.ic{--id:var(--akcent)}
+.s .tag,.card .tag,.art-rubrika .tag{background:var(--ink);color:#fff}
+
+/* tim */
+.p:nth-child(5n) .ph span{color:rgba(39,48,74,.55)}
+.p:nth-child(5n) .ph .ini{color:rgba(39,48,74,.78)}
+
+/* o ordinaciji: zubni luk na pastelno plavoj */
+.arch{color:var(--ink)}
+.smile .tooth b{color:var(--ink-2)}
+.arch figcaption{border-top-color:rgba(39,48,74,.2)}
+
+/* kontakt */
+.contact .big:hover{border-color:var(--akcent)}
+
+/* karta */
+.map .pin{background:var(--akcent);box-shadow:0 0 0 6px rgba(63,98,151,.22),0 0 0 14px rgba(63,98,151,.10)}
+.map .lbl{background:#fff;color:var(--ink);box-shadow:0 6px 20px rgba(39,48,74,.14)}
+.map .lbl small{color:var(--ink-2)}
+.m-maj path{stroke:#F3E3C4}
+
+/* stara traka novosti (.news) i zaglavlje popisa novosti */
+.news{background:var(--cobalt);color:var(--ink)}
+.news p{color:var(--ink-2)}
+.news .caps,.news .more,.news .badge{color:var(--ink)}
+.nh{color:var(--ink)}
+.nh .caps{color:var(--akcent-deep)}
+.nh-lead{color:var(--ink-2)}
+.ncta .btn{background:var(--akcent)}
+.ncta .btn:hover{background:var(--akcent-deep)}
+
+/* boje novosti: plava je sada svijetla → taman tekst */
+.boja-plava.na-tamnom{--tf:var(--ink);--tf2:var(--ink-2);--tl:rgba(39,48,74,.3)}
+.card.boja-plava.na-tamnom .tag{background:var(--ink);color:#fff}
+
+/* članak */
+.crumb a:hover{color:var(--akcent-deep)}
+.art-rubrika,.clanak h4,.pp-vod .caps{color:var(--akcent-deep)}
+.clanak a,.pp-vod a{color:var(--akcent);text-decoration-color:rgba(63,98,151,.45)}
+.clanak a:hover{color:var(--akcent-deep)}
+.clanak{--ini:var(--akcent)}
+[style*="--ini:var(--cobalt)"]{--ini:var(--akcent)!important}
+[style*="--nav:var(--cobalt)"]{--nav:var(--akcent)!important}
+:where(.clanak,.clanak > article) > p:last-child:not(:has(img))::after,
+.clanak ul > li::before{background:var(--akcent)}
+.clanak ol > li::marker{color:var(--akcent)}
+.clanak blockquote::before{background-color:var(--nav,var(--akcent))}
+.pp-vod{border-top-color:var(--akcent)}
+.nf-code{color:var(--akcent)}
+
+/* podnožje: svijetlo bež umjesto tamnog */
+footer{background:var(--cream-2);color:var(--ink-2)}
+.f-brand{color:var(--ink)}
+.f-brand small{color:var(--ink-2)}
+.f-brand svg{--logo-crown:var(--akcent)!important}
+.f-col .caps{color:var(--akcent-deep)}
+.f-col p+p{color:var(--ink)}
+.f-bot{color:var(--muted)}
+.f-bot::before{background:rgba(39,48,74,.14)}
+.f-bot a{text-decoration-color:rgba(39,48,74,.35)}
+.f-bot a:hover{color:var(--ink)}
+
+/* oznaka prijedloga (samo u pastelnoj kopiji) */
+.pastel-oznaka{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:flex;gap:10px;align-items:center;background:#fff;color:var(--ink);font-size:13px;font-weight:600;padding:9px 10px 9px 16px;border-radius:999px;box-shadow:0 6px 24px rgba(39,48,74,.18);white-space:nowrap}
+.pastel-oznaka a{background:var(--mint);padding:5px 12px;border-radius:999px}
+.pastel-oznaka a:hover{background:var(--cobalt)}
+@media (max-width:600px){.pastel-oznaka{font-size:12px}}
+
+/* blagdanska tema: omekšane boje (inače jarkocrvena traka „iskače“ iz pastelne stranice); tekst taman */
+:root{--b-crvena:#E9AEB6; --b-zelena:#A8D2B9; --b-jela:#8DBBA3; --b-medenjak:#E2C4A2; --b-zlatna:#F3D98E}
+.boja-crvena.na-tamnom,.boja-zelena.na-tamnom,.boja-tamna.na-tamnom{--tf:var(--ink);--tf2:var(--ink-2);--tl:rgba(39,48,74,.3)}
+.boja-tamna{--tb:var(--cobalt)}
+.card.boja-crvena.na-tamnom .tag,.card.boja-zelena.na-tamnom .tag,.card.boja-tamna.na-tamnom .tag{background:var(--ink);color:#fff}
+.clanak{--b-crvena:#B4505E} /* inicijal u tekstu: dovoljno taman za kontrast (veliko slovo) */
+.boja-crvena{--tf2:var(--ink)} /* --ink-2 na omekšanoj crvenoj = 4,15 : 1 */

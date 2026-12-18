@@ -2,7 +2,8 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const outputDirectory = fileURLToPath(new URL('../dist/', import.meta.url));
+// OUT_DIR: druga izlazna mapa (pastelna kopija gradi se u dist-pastel/, scripts/pastel-build.mjs)
+const outputDirectory = fileURLToPath(new URL(`../${process.env.OUT_DIR || 'dist'}/`, import.meta.url));
 const configuredBasePath = process.env.BASE_PATH?.trim() ?? '';
 const trimmedBasePath = configuredBasePath.replace(/^\/+|\/+$/g, '');
 const basePath = trimmedBasePath ? `/${trimmedBasePath}` : '';
