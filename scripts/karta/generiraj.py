@@ -255,7 +255,7 @@ SX, SY = stadion   # nogometaš stoji na terenu stadiona (iznad gumba „Upute d
 SMX, SMY = 905, 430   # nogometaš za mobitel: stadion je izvan vidljivog pojasa (x ≈ 412–988), pa stoji na istočnom rubu, prema stadionu
 ILL_BOXES += [(GX - 55, GY - 20, GX + 60, GY + 130), (MX - 50, MY - 52, MX + 50, MY + 66),
               (GMX - 50, GMY - 42, GMX + 55, GMY + 112),
-              (SX - 42, SY - 60, SX + 70, SY + 63), (SMX - 36, SMY - 52, SMX + 62, SMY + 55)]
+              (SX - 45, SY - 66, SX + 76, SY + 68), (SMX - 38, SMY - 57, SMX + 64, SMY + 58)]
 
 LABELS = [  # naziv u OSM-u, prikaz, veličina, preferirano mjesto
     ('Petrova ulica', 'Petrova ulica', 15, (520, 300)),
@@ -323,57 +323,59 @@ mathg = f'''<g class="m-ill" transform="translate({MX:.0f} {MY:.0f})">
   <text x="0" y="72" text-anchor="middle" class="lmioc">XV. gimnazija</text>
 </g>'''
 
-def bez(p0,p1,p2,t):
-    a=(1-t)**2;b=2*(1-t)*t;c=t*t
-    return (a*p0[0]+b*p1[0]+c*p2[0], a*p0[1]+b*p1[1]+c*p2[1])
-def potez(p0,p1,p2,w0,w1,n=16):
-    """Kistov potez: kvadratna krivulja, sirina od w0 do w1, zaobljeni krajevi."""
-    pts=[bez(p0,p1,p2,i/n) for i in range(n+1)]
-    L=[];R=[]
-    for i,(x,y) in enumerate(pts):
-        j=min(i+1,n);k=max(i-1,0)
-        dx=pts[j][0]-pts[k][0];dy=pts[j][1]-pts[k][1];d=math.hypot(dx,dy) or 1
-        nx,ny=-dy/d,dx/d;w=(w0+(w1-w0)*(i/n))/2
-        L.append((x+nx*w,y+ny*w));R.append((x-nx*w,y-ny*w))
-    f=lambda p:f'{p[0]:.1f} {p[1]:.1f}'
-    r1=w1/2;r0=w0/2
-    d='M'+f(L[0])+''.join(' L'+f(p) for p in L[1:])
-    d+=''.join(' L'+f(p) for p in reversed(R))+'Z'
-    c=lambda p,r:f'M{p[0]-r:.1f} {p[1]:.1f} a{r:.1f} {r:.1f} 0 1 0 {2*r:.1f} 0 a{r:.1f} {r:.1f} 0 1 0 {-2*r:.1f} 0Z'
-    return d+c(pts[0],r0)+c(pts[-1],r1)
-N = '#161D33'
 def figura_nogometasa():
-    s=[]
-    # trup: nagnut unatrag, od ramena do kukova
-    s.append(potez((-9,-27),(-7,-12),(-1,0),12,10))
-    # noga koja puca: natkoljenica i potkoljenica u jednom zamahu prema lopti
-    s.append(potez((0,0),(14,2),(22,-5),10,7.5))
-    s.append(potez((21,-5),(29,-11),(37,-14),7.5,5))
-    # stopalo
-    s.append(potez((35,-15),(38,-16),(41,-15),4.5,4))
-    # stajna noga: blago savijena u koljenu
-    s.append(potez((-2,0),(-11,14),(-8,26),10,7))
-    s.append(potez((-8,26),(-6,37),(-6,45),7,5))
-    s.append(potez((-7,46),(-1,47),(4,47),4.5,3.5))
-    # ruke: straznja zabacena gore-lijevo, prednja ispruzena naprijed za ravnotezu
-    s.append(potez((-11,-25),(-22,-30),(-30,-40),5.5,2.6))
-    s.append(potez((-6,-24),(4,-26),(13,-32),5.5,2.6))
-    paths=''.join(f'<path d="{d}"/>' for d in s)
-    return f'''<ellipse cx="0" cy="50" rx="30" ry="4.5" fill="{N}" opacity=".12"/>
-  <path d="M0 23 Q20 22 33 3" fill="none" stroke="#EE7A58" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
-  <g fill="{N}">{paths}</g>
-  <circle cx="-14" cy="-40" r="7" fill="{N}"/>
-  <circle cx="51" cy="-14" r="7" fill="#FFFDF8" stroke="{N}" stroke-width="2"/>
-  <path d="M51 -17 L53.9 -14.9 L52.8 -11.6 L49.2 -11.6 L48.1 -14.9Z" fill="{N}"/>'''
+    """Nogometaš u udarcu iz voleja, okrenut prema istoku (y prema dolje), ishodište u kuku.
+    Kostur s pravim proporcijama; udovi su listoliki potezi kista sa šiljastim krajevima;
+    iza noge tri traga zamaha u bojama palete; bijela lopta pred stopalom."""
+    N, COR, SKY, MINT = '#161D33', '#EE7A58', '#6FA6E2', '#4FB58A'
+    def P(p, a, l):
+        r = math.radians(a); return (p[0] + l * math.cos(r), p[1] + l * math.sin(r))
+    f = lambda p: f'{p[0]:.1f} {p[1]:.1f}'
+    def seg(p, q, w0, w1, bulge=0, n=14, bend=0):
+        # potez od p do q: širina w0 -> w1, bulge = zadebljanje u sredini, bend = zakrivljenost
+        dx, dy = q[0] - p[0], q[1] - p[1]; d = math.hypot(dx, dy); nx, ny = -dy / d, dx / d
+        c = ((p[0] + q[0]) / 2 + nx * bend, (p[1] + q[1]) / 2 + ny * bend)
+        pts = []
+        for i in range(n + 1):
+            t = i / n; a, b, cc = (1 - t) ** 2, 2 * (1 - t) * t, t * t
+            pts.append((a * p[0] + b * c[0] + cc * q[0], a * p[1] + b * c[1] + cc * q[1]))
+        L, R = [], []
+        for i, (x, y) in enumerate(pts):
+            j, k = min(i + 1, n), max(i - 1, 0)
+            ddx, ddy = pts[j][0] - pts[k][0], pts[j][1] - pts[k][1]; dd = math.hypot(ddx, ddy)
+            ux, uy = -ddy / dd, ddx / dd; t = i / n
+            w = (w0 + (w1 - w0) * t + bulge * math.sin(math.pi * t)) / 2
+            L.append((x + ux * w, y + uy * w)); R.append((x - ux * w, y - uy * w))
+        return 'M' + ' L'.join(f(p) for p in L + R[::-1]) + 'Z'
+    def circ(p, r):
+        return f'M{p[0]-r:.1f} {p[1]:.1f}a{r:.1f} {r:.1f} 0 1 0 {2*r:.1f} 0a{r:.1f} {r:.1f} 0 1 0 {-2*r:.1f} 0Z'
+    # kostur
+    H = (0, 0); Nk = P(H, -110, 25); HEAD = P(Nk, -102, 9.5); S = P(Nk, 70, 3)
+    K1 = P(H, -18, 21); F1 = P(K1, -30, 20); T1 = P(F1, -38, 6)      # noga koja puca
+    K2 = P(H, 108, 21); A2 = P(K2, 82, 20); T2 = P(A2, 2, 8)          # stajna noga
+    E1 = P(S, -175, 12); W1 = P(E1, -150, 11)                          # stražnja ruka
+    E2 = P(S, -15, 11); W2 = P(E2, -75, 10)                            # prednja ruka
+    BALL = P(T1, -30, 8.5)
+    d = [seg(Nk, H, 9, 7, 4, bend=-2),
+         seg(H, K1, 6, 5, 3, bend=-1.5), seg(K1, F1, 5, 2.5, 2.5, bend=1), seg(F1, T1, 3, 1, 1.5),
+         seg(H, K2, 6, 5, 3, bend=1.5), seg(K2, A2, 5, 2.5, 2.5, bend=-1), seg(A2, T2, 3, 1, 1.5),
+         seg(S, E1, 4, 3, 2, bend=-1), seg(E1, W1, 3, .6, 1.8, bend=1),
+         seg(S, E2, 4, 3, 2, bend=1), seg(E2, W2, 3, .6, 1.8, bend=-1),
+         circ(H, 4), circ(K1, 2.6), circ(K2, 2.6), circ(E1, 1.7), circ(E2, 1.7), circ(S, 3.5),
+         circ(F1, 1.4), circ(A2, 1.4), circ(HEAD, 6.5)]
+    trag = ''.join(f'<path d="{seg((2, 18 + o), (F1[0] - 4, F1[1] + 5 + o * .6), .5, 3.2, 1, bend=7)}" fill="{c}"/>'
+                   for c, o in [(COR, 0), (SKY, 5), (MINT, 10)])
+    pent = 'M' + ' L'.join(f(P(BALL, -90 + 72 * i, 2.7)) for i in range(5)) + 'Z'
+    return (f'<ellipse cx="2" cy="48" rx="28" ry="4" fill="{N}" opacity=".12"/>' + trag +
+            f'<path d="{"".join(d)}" fill="{N}"/>'
+            f'<circle cx="{BALL[0]:.1f}" cy="{BALL[1]:.1f}" r="6.5" fill="#FFFDF8" stroke="{N}" stroke-width="1.8"/>'
+            f'<path d="{pent}" fill="{N}"/>')
 
 def nogometas(x, y, cls, sc=1):
-    """Silueta nogometaša u udarcu iz voleja (potezi kista, jednobojna), okrenut prema istoku; bijela lopta pred stopalom."""
+    """Silueta nogometaša (potezi kista) kod Stadiona Maksimir."""
     tr = f'translate({x:.0f} {y:.0f})' + (f' scale({sc})' if sc != 1 else '')
-    return f'''<g class="m-ill {cls}" transform="{tr}">
-  <title>Stadion Maksimir</title>
-  {figura_nogometasa()}
-</g>'''
-stadiong = nogometas(SX, SY, 'ill-d', sc=1.15) + nogometas(SMX, SMY, 'ill-m')
+    return f'<g class="m-ill {cls}" transform="{tr}"><title>Stadion Maksimir</title>{figura_nogometasa()}</g>'
+stadiong = nogometas(SX, SY, 'ill-d', sc=1.3) + nogometas(SMX, SMY, 'ill-m', sc=1.1)
 
 svg = f'''<svg class="mapsvg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>{''.join(defs)}</defs>
