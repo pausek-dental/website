@@ -12,6 +12,7 @@ python scripts/karta/generiraj.py
 Skripta čita `scripts/karta/osm.json` (nije u gitu, ~8 MB) i piše `src/components/karta.svg`.
 U skripti se podešava: središte (`LAT0`, `LON0` = Božidarevićeva 7), širina prikaza (`MPU`, ≈ 2,4 km), popis natpisa ulica (`LABELS`), ilustracije (žirafa u Maksimiru, MIOC).
 MIOC (kalkulator s π) stoji na težištu školskog zemljišta iz OSM-a (way 352996710 „XV. gimnazija Zagreb", Jordanovac 8; zato u upitu ispod mora ostati red s `amenity=school`); ako ga nema u podacima, koristi se rezervna točka 45.81952, 16.00715.
+Nogometaš (silueta u udarcu) stoji na glavnom terenu Stadiona Maksimir (težište OSM way 29574648, `leisure=pitch`, `sport=soccer`, `access=private`, `surface=grass`; rezervna točka 45.8188, 16.0179). Na mobitelu je stadion izvan vidljivog pojasa, pa druga silueta (`ill-m`) stoji na istočnom rubu (x 905, y 430). Obris siluete iscrtan je iz CC0 slike „PNG Soccer player silhouette, clipart“ s rawpixel.com (pronađeno preko Openversea; izvorni URL je u komentaru uz `NOGOMETAS_D` u `generiraj.py`): prag tamnih piksela, popunjene bijele linije detalja, praćenje ruba, zaglađivanje i zrcaljenje prema istoku. Loptu crta skripta.
 Stil (boje cesta, parkova, natpisa) je u `public/style.css` pod „karta".
 
 ## Preuzimanje podataka (ako osm.json ne postoji ili ga treba osvježiti)

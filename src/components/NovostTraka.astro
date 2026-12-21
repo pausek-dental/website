@@ -13,7 +13,7 @@ const tematska = !!iz.tema;
 const PLOCICE = iz.plocice;
 ---
 <section class={`nb ${iz.klase}`} id="najnovije" aria-label="Najnovija novost">
-  <a class="wrap nb-in" href={`/novosti/${n.id}/`}>
+  <a class="nb-in" href={`/novosti/${n.id}/`}>
     <div class="nb-txt">
       {n.data.date && <p class="nb-k"><time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time></p>}
       <h2>{n.data.title}</h2>
@@ -39,7 +39,8 @@ const PLOCICE = iz.plocice;
 <style>
   .nb{padding-bottom:clamp(48px,6vw,88px)}
   .nb-in{display:grid;grid-template-columns:1fr auto;--ts:clamp(104px,10vw,140px)}
-  .nb-txt{background:var(--coral);color:var(--ink);padding:clamp(18px,2vw,28px) clamp(20px,2.4vw,34px);display:flex;flex-direction:column;justify-content:center;min-height:calc(2 * var(--ts));min-width:0}
+  /* traka od ruba do ruba; tekst počinje u ravnini sa sadržajem stranice (rub .wrap, najviše 1320 px) */
+  .nb-txt{background:var(--coral);color:var(--ink);padding:clamp(18px,2vw,28px) clamp(20px,2.4vw,34px) clamp(18px,2vw,28px) calc(max(0px, (100vw - 1320px) / 2) + var(--pad));display:flex;flex-direction:column;justify-content:center;min-height:calc(2 * var(--ts));min-width:0}
   .nb-k{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
   .nb h2{font-family:var(--serif);font-weight:700;font-size:clamp(24px,2.5vw,38px);line-height:1;letter-spacing:-.02em;margin:10px 0 8px}
 .nb-sum{font-size:15px;line-height:1.45;color:var(--ink);max-width:44em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -64,7 +65,7 @@ const PLOCICE = iz.plocice;
     .nb-tiles{order:-1;grid-template-columns:repeat(4,1fr)}
     .nb-t,.nb:not(.tematska) .nb-t{width:auto}
     .nb:not(.tematska) .nb-t{grid-column:1/-1;aspect-ratio:3/1}
-    .nb-txt{min-height:0}
+    .nb-txt{min-height:0;padding-left:var(--pad);padding-right:var(--pad)}
     .nb h2{font-size:28px}
     .nb-sum{-webkit-line-clamp:3}
   }

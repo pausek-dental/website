@@ -7,8 +7,33 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-21 — Pastelna verzija objavljena (grana `pastelna-verzija` spojena u `main`)
+- Na Rokov zahtjev sve s grane `pastelna-verzija` ide na javnu stranicu: izmjene iz e-maila ordinacije (zamjena rečenica O ordinaciji / O timu, nova čestitka s fotografijom kuglica), pastelna paleta uz isti raspored, uređen prikaz članka na računalu, traka najnovije novosti od ruba do ruba, nogometaš s loptom kod Maksimira na karti. Pojedinosti u unosima ispod.
+- Spojeno tako da `main` dobije točno stanje grane: povrat od 18. 12. (unos „Današnje izmjene vraćene“) ne briše ništa s grane.
+
+## 2026-12-18 — Grana `pastelna-verzija`: isti raspored, pastelna paleta (zamjenjuje unos ispod)
+- **Karta: nogometaš kod Stadiona Maksimir** (Rokov zahtjev): prirodna tamna silueta nogometaša u udarcu (21. 12. smanjena) i prava nogometna lopta pred stopalom: crni peterokut u sredini, rubni peterokuti i šavovi šesterokuta, kao klasična lopta. Obris je iscrtan iz slike s licencom **CC0** („Soccer player silhouette“, rawpixel.com, pronađeno preko Openversea); izvor je naveden u `scripts/karta/README.md`. Ruke i noge sa slike su zadržane, bijele linije detalja popunjene, a silueta zrcaljena da puca prema stadionu. Na računalu stoji na terenu stadiona, na mobitelu na istočnom rubu karte. Natpis „Stadion Maksimir“ maknut. Četvrta verzija; prve tri, ručno sastavljene figure, Rok je odbio kao neprirodne.
+- **Traka najnovije novosti na naslovnici od ruba do ruba** (Rokov zahtjev): bez bočnih margina; tekst u traci počinje u ravnini s logom, pločice uz desni rub ekrana; na mobitelu također puna širina (`NovostTraka.astro`). Zaglavlje u pastelnoj paleti opet potpuno neprozirno.
+- **Jači kontrast palete** (Rokov zahtjev): plava `#6FA6E2`, roza `#EF8FAE` / svijetla `#F5B9CA`, bež `#E2C596`, zelena `#78C99F`, podloga `#F7F0E4` / `#EADCC5`. Tamni tekst na svim plohama 6,5–10 : 1; sporedni sivi tekst na plavoj/rozoj/zelenoj zamijenjen tamnim (inače < 4,5 : 1).
+- **Članak na računalu (Rokova primjedba „loše formatirano“):** prije su postojala tri poravnanja (logo na rubu, naslov i tekst u centriranom stupcu, fotografija treće širine) i pločice „u zraku“. Sada su naslov, fotografija i tekst poravnati s logom (rub stranice), fotografija ide punom širinom stupca stranice (omjer 2 : 1), a pločice/ikona stoje gore desno u ravnini s „← Sve novosti“ (`style.css`, min-width 601 px; mobitel nepromijenjen).
+- Na Rokov zahtjev: **raspored ostaje isti kao na izvornoj stranici**, mijenja se samo paleta. Naslovnica vraćena na izvorni raspored; `public/pastel.css` sada samo zamjenjuje boje: kobaltna → pastelno plava, koraljna → pastelno roza, žuta → bež, mint → pastelno zelena, krem/bijela podloga. Boje su zasićene (ne izblijeđene), a tamnoplava i dalje nosi tekst, gumbe, podnožje i tamne pločice. Na plavoj je tekst taman; poveznice tamnija plava (6,4 : 1). Logo u pastelnim tonovima.
+
+## 2026-12-18 — Grana `pastelna-verzija`: nova pastelna verzija (nije spojeno u `main`)
+- Pastel je na ovoj grani glavni dizajn (više nema kopije na `/pastel/`). Novi vizualni jezik, ne izblijeđene boje: pastelno **zelena** (vodeća), **plava**, **roza**, **bež** i **bijela** kao pune plohe; lukovi, krugovi i zaobljene kartice; naslovi u Source Serifu 4 (tanji, mekši) umjesto Playfaira; logo u pastelnim tonovima.
+- Čestitka: nova naslovna fotografija `public/images/novosti/bozicne-kuglice.jpg` (ručno oslikane kuglice, Beč; Alisa Anton, Unsplash — preuzeto s Wikimedia Commonsa, licenca **CC0**, 1920 × 1280). Potpis „Foto: Alisa Anton / Unsplash“.
+- Naslovnica, novi raspored: oznaka „Ordinacija dentalne medicine · Zagreb“; niz činjenica (1994. · HZZO · adresa); mozaik zubi kao krugovi u zelenom luku; usluge kao četiri lučna stupca; tim u krugovima; O ordinaciji na bež plohi (tekst lijevo, zubni luk desno); **kontakt i karta u istom odjeljku** (zelena kartica + karta); zeleno podnožje. Sadržaj i CMS polja nepromijenjeni.
+
 ## 2026-12-18 — Današnje izmjene vraćene (stanje od jutros)
 - Na Rokov zahtjev objavljena stranica vraćena je na stanje nakon kruga 10 (commit `e8404f4`). Izmjene iz e-maila ordinacije (zamjena rečenica, nova čestitka), popravak kartica novosti i pastelna kopija premješteni su na granu **`pastelna-verzija`**, na kojoj se razvija nova pastelna verzija; ne spaja se u `main` bez odluke.
+
+## 2026-12-18 — Izmjene na zahtjev ordinacije (e-mail nakon sastanka)
+- **Pastelna verzija, razrađena („Meko“):** bijela podloga i bež pojasevi; usluge, karta, kontakt, novosti i traka čestitke kao zaobljene kartice s razmacima (umjesto ploha od ruba do ruba); gumbi „pilule“ u pastelno plavoj s tamnim tekstom; mozaik s razmakom i zaobljenim pločicama; logo u pastelnim tonovima; mekano bež podnožje. Samo `public/pastel.css`, sadržaj i CMS nepromijenjeni.
+- **Pastelna verzija za usporedbu** (zahtjev 3): cijela stranica u pastelnim bojama (zelena, plava, roza, bež, bijela) na `/pastel/` (staging: https://pausek-dental.github.io/website/pastel/). Izvorna stranica nepromijenjena. Boje u `public/pastel.css` (tekst tamnoplav, gumbi i poveznice u prigušenoj plavoj, kontrast provjeren ≥ 4,5 : 1); blagdanska tema omekšana. Kopija je `noindex`, s oznakom „Prijedlog: pastelne boje · Usporedi s izvornom“. Gradi je `scripts/pastel-build.mjs` (vidi tehničku dokumentaciju, odj. 6).
+- **O ordinaciji / Tim:** zamijenjene rečenice. „Svakom pacijentu pristupamo individualno…“ sada je prva rečenica odjeljka O ordinaciji, a „Naš dentalni tim kontinuirano se usavršava…“ uvod je odjeljka Tim.
+- **Čestitka** (`novosti/sretni-blagdani`): novi tekst ordinacije, potpis „Ordinacija Đurđica Paušek“, naslov „Sretni blagdani“, sažetak „Božićna i novogodišnja čestitka naše ordinacije.“ (stari sažetak ponavljao bi tekst). Nakon pozdrava s zarezom tekst se nastavlja malim slovom (pravopis).
+- **Članak:** prvi odlomak koji je samo kratak pozdrav („Dragi pacijenti,“) ne dobiva veliki inicijal (klasa `ini-bez`).
+- **Popis novosti:** zadnja kartica koja bi ostala sama u retku sada ide punom širinom (klasa `siroka`), bez prazne rupe desno i praznine unutar kartice.
+- **Zaglavlje:** potpuno neprozirno (prije 97 %, pa se pri pomicanju kroz njega nazirao sadržaj).
 
 ## 2026-12-18 — Revizija, krug 10 (dvije neovisne provjere)
 - **CMS: brisanje neobaveznog polja rušilo je objavu.** Pages CMS prazna polja ne sprema, a kod ih je očekivao (tekst ispod naslova, usluge u kategoriji, članovi tima, radno vrijeme…). Kod sada podnosi prazna polja (provjereno izgradnjom bez svakog od njih); kontakt podaci i redci radnog vremena u CMS-u su obavezni.

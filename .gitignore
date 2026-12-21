@@ -1,6 +1,7 @@
 # Node / Astro build
 node_modules/
 dist/
+dist-pastel/
 .astro/
 # Tajne / okruženje (NIKAD u git)
 .env

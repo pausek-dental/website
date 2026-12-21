@@ -107,6 +107,8 @@ Repozitorijske varijable (Settings → Secrets and variables → Actions → Var
 | `MONITOR_URL` | (nije postavljena; zadano probna adresa) | `https://pausekdental.hr` |
 | `MONITOR_WWW` | — | `https://www.pausekdental.hr` |
 
+**Pastelna kopija (privremeno, od 18. 12. 2026.):** `npm run build` nakon glavne izgradnje pokreće `scripts/pastel-build.mjs`, koji istu stranicu gradi još jednom s `PALETA=pastel` u podmapu `/pastel/` (na stagingu https://pausek-dental.github.io/website/pastel/). U toj kopiji `Base.astro` učitava `public/pastel.css` poslije `style.css`, stavlja `noindex`, izostavlja JSON-LD i prikazuje oznaku „Prijedlog: pastelne boje“ s poveznicom na istu stranicu u izvornim bojama; iz kopije se brišu `admin/`, `404.html`, `robots.txt`, `sitemap.xml`, `_headers`, `.well-known/`. Ništa se ne sprema u preglednik. Isključivanje: `PASTEL=0`. **Kad ordinacija odluči:** ako odabere pastelne boje, u `Base.astro` učitavati `pastel.css` uvijek (i maknuti oznaku); u oba slučaja ukloniti `scripts/pastel-build.mjs` i njegov korak u `package.json`.
+
 Provjera nakon objave: `gh run list -R pausek-dental/website` → zadnji „Deploy to GitHub Pages“ je zelen i odnosi se na vaš commit; stranica vraća 200 i prikazuje izmjenu.
 
 ## 7. Sigurnost
