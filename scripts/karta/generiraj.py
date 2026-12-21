@@ -255,7 +255,7 @@ SX, SY = stadion   # nogometaš stoji na terenu stadiona (iznad gumba „Upute d
 SMX, SMY = 905, 430   # nogometaš za mobitel: stadion je izvan vidljivog pojasa (x ≈ 412–988), pa stoji na istočnom rubu, prema stadionu
 ILL_BOXES += [(GX - 55, GY - 20, GX + 60, GY + 130), (MX - 50, MY - 52, MX + 50, MY + 66),
               (GMX - 50, GMY - 42, GMX + 55, GMY + 112),
-              (SX - 45, SY - 66, SX + 76, SY + 68), (SMX - 38, SMY - 57, SMX + 64, SMY + 58)]
+              (SX - 58, SY - 63, SX + 74, SY + 58), (SMX - 50, SMY - 55, SMX + 64, SMY + 52)]
 
 LABELS = [  # naziv u OSM-u, prikaz, veličina, preferirano mjesto
     ('Petrova ulica', 'Petrova ulica', 15, (520, 300)),
@@ -323,59 +323,25 @@ mathg = f'''<g class="m-ill" transform="translate({MX:.0f} {MY:.0f})">
   <text x="0" y="72" text-anchor="middle" class="lmioc">XV. gimnazija</text>
 </g>'''
 
+# Silueta nogometaša: obris iscrtan (prag, zatvaranje bijelih linija, praćenje ruba, zrcaljeno prema istoku)
+# iz CC0 slike „PNG Soccer player silhouette, clipart“ (rawpixel.com, licenca CC0, pronađeno preko Openverse):
+# https://images.rawpixel.com/image_png_1300/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA1L2pvYjk2NS1lbGVtZW50LTQzLXBfMi5wbmc.png
+NOGOMETAS_D = 'M-7.4 -52.6Q-8.6 -53 -10.8 -52.8Q-12.9 -52.6 -13.9 -52.2Q-14.9 -51.8 -15.5 -51.2Q-16.2 -50.6 -16.6 -49.4Q-17 -48.3 -16.9 -46.5Q-16.8 -44.6 -17 -43.7Q-17.2 -42.8 -18.2 -43Q-19.2 -43.2 -20 -42.1Q-20.8 -41 -24.5 -41.3Q-28.2 -41.6 -29.9 -40Q-31.6 -38.3 -32.6 -37.8Q-33.5 -37.3 -35.6 -37Q-37.7 -36.7 -39.8 -36Q-41.8 -35.3 -45.7 -31.4Q-49.6 -27.5 -50.9 -27.2Q-52.2 -26.9 -52.8 -26.1Q-53.4 -25.3 -53.4 -24.6Q-53.4 -23.9 -53.1 -23.1Q-52.8 -22.2 -52 -21.8Q-51.2 -21.4 -49.9 -21.8Q-48.5 -22.2 -48.1 -22.7Q-47.7 -23.1 -47.4 -24.4Q-47.1 -25.7 -46.7 -26.1Q-46.3 -26.5 -43.4 -27.9Q-40.4 -29.4 -39.4 -30.3Q-38.4 -31.2 -36 -31.4Q-33.7 -31.6 -31.5 -31.2Q-29.4 -30.8 -28.7 -27.8Q-28 -24.9 -27.3 -23.8Q-26.5 -22.7 -26.6 -19.2Q-26.8 -15.7 -26.1 -15.1Q-25.5 -14.5 -25.5 -13.6Q-25.5 -12.7 -26 -11.9Q-26.5 -11 -26.6 -9.7Q-26.8 -8.4 -26.6 -7.6Q-26.5 -6.8 -25.9 -6.7Q-25.3 -6.6 -25.3 -4.9Q-25.3 -3.3 -25 -2.3Q-24.7 -1.3 -24 -0.1Q-23.3 1 -22.5 1.7Q-21.7 2.4 -21.7 2.9Q-21.7 3.4 -22 3.5Q-22.3 3.6 -20.5 5.7Q-18.8 7.7 -18.1 9Q-17.4 10.3 -17.2 11.4Q-17 12.4 -16.2 12.4Q-15.3 12.4 -13.7 14.8Q-12.1 17.3 -12.1 17.8Q-12.1 18.3 -14.9 20.1Q-17.8 21.9 -19.1 23.9Q-20.4 25.8 -23.6 29.4Q-26.8 32.9 -29 33.8Q-31.2 34.6 -31.3 35.8Q-31.4 37 -31.6 37.1Q-31.8 37.2 -31.5 38.1Q-31.2 39.1 -30.1 39.9Q-29 40.7 -29 41.8Q-29 42.9 -28.4 43.3Q-27.8 43.7 -27.3 44.9Q-26.8 46 -25.6 46.5Q-24.5 47 -23 47Q-21.5 47 -21.5 46.7Q-21.5 46.4 -22.2 45.8Q-22.9 45.2 -23.1 44.7Q-23.3 44.1 -23.4 42.1Q-23.5 40.1 -22.4 37.2Q-21.3 34.4 -16.7 31.4Q-12.1 28.5 -11.7 28.1Q-11.3 27.7 -10.8 26.2Q-10.3 24.8 -9 23.9Q-7.8 23 -6.3 22.3Q-4.8 21.5 -3.9 20.3Q-3.1 19.1 -3 17.2Q-2.9 15.2 -4.2 11.1Q-5.6 6.9 -5.6 6Q-5.6 5 -5.4 4.8Q-5.2 4.6 -4.6 4.6Q-3.9 4.6 -2.7 5.4Q-1.5 6.1 2.3 6.6Q6 7.1 6.2 7.8Q6.4 8.5 7.1 9.1Q7.7 9.7 9.6 10.8Q11.5 12 15.8 12.9Q20.1 13.8 23.7 14.9Q27.2 16 28 16.5Q28.8 16.9 29.5 18.3Q30.1 19.7 31.1 20.5Q32.1 21.3 33.1 21.3Q34.1 21.3 34.3 20.6Q34.6 19.9 35.6 19.4Q36.6 18.9 36.6 18.3Q36.6 17.7 37.8 16.5Q39 15.2 39.6 15.1Q40.3 15 40.3 14.4Q40.3 13.8 40.6 13.5Q40.9 13.2 41.6 13.1Q42.3 13 42.4 11.9Q42.5 10.7 43.1 10.5Q43.7 10.3 43.7 9.2Q43.7 8.1 43.6 7.8Q43.5 7.5 43.1 7.4Q42.7 7.3 41.8 8Q40.9 8.7 37.8 9.7Q34.8 10.7 33.3 11.1Q31.9 11.4 30.5 11.3Q29.1 11.2 23.6 7.8Q18.1 4.4 16.5 4.2Q15 4 12.9 2.7Q10.7 1.4 8.5 -0.5Q6.2 -2.3 4.2 -3.3Q2.2 -4.3 0.5 -5.7Q-1.1 -7.2 -5.8 -9.6Q-10.5 -12.1 -10.8 -13.7Q-11.1 -15.3 -10.7 -16.6Q-10.3 -18 -9.9 -20.8Q-9.6 -23.7 -6.1 -22.9Q-2.5 -22 -1.3 -20.9Q-0.1 -19.8 0.8 -19.4Q1.8 -19 2.9 -19.1Q4 -19.2 4.8 -19.6Q5.6 -20 7.7 -20Q9.7 -20 10.8 -18.9Q11.9 -17.8 12.7 -18Q13.4 -18.2 13.3 -20.1Q13.2 -22 11.9 -23.8Q10.7 -25.5 9.3 -25.1Q7.9 -24.7 6 -24.7Q4.2 -24.7 2.2 -25.5Q0.1 -26.3 -0.6 -26.3Q-1.3 -26.3 -1.3 -26.6Q-1.3 -26.9 -2.6 -27.9Q-3.9 -29 -4.6 -30.2Q-5.2 -31.4 -6.6 -32.8Q-8 -34.3 -7.8 -35.6Q-7.6 -36.9 -7.1 -36.9Q-6.6 -36.9 -5.9 -37.9Q-5.2 -38.9 -4.3 -39.2Q-3.5 -39.4 -3.7 -40.9Q-3.9 -42.4 -3.5 -42.8Q-3.1 -43.2 -3.2 -45.4Q-3.3 -47.5 -3.1 -48Q-2.9 -48.5 -4.6 -50.4Q-6.2 -52.2 -7.4 -52.6Z'
+
 def figura_nogometasa():
-    """Nogometaš u udarcu iz voleja, okrenut prema istoku (y prema dolje), ishodište u kuku.
-    Kostur s pravim proporcijama; udovi su listoliki potezi kista sa šiljastim krajevima;
-    iza noge tri traga zamaha u bojama palete; bijela lopta pred stopalom."""
-    N, COR, SKY, MINT = '#161D33', '#EE7A58', '#6FA6E2', '#4FB58A'
-    def P(p, a, l):
-        r = math.radians(a); return (p[0] + l * math.cos(r), p[1] + l * math.sin(r))
-    f = lambda p: f'{p[0]:.1f} {p[1]:.1f}'
-    def seg(p, q, w0, w1, bulge=0, n=14, bend=0):
-        # potez od p do q: širina w0 -> w1, bulge = zadebljanje u sredini, bend = zakrivljenost
-        dx, dy = q[0] - p[0], q[1] - p[1]; d = math.hypot(dx, dy); nx, ny = -dy / d, dx / d
-        c = ((p[0] + q[0]) / 2 + nx * bend, (p[1] + q[1]) / 2 + ny * bend)
-        pts = []
-        for i in range(n + 1):
-            t = i / n; a, b, cc = (1 - t) ** 2, 2 * (1 - t) * t, t * t
-            pts.append((a * p[0] + b * c[0] + cc * q[0], a * p[1] + b * c[1] + cc * q[1]))
-        L, R = [], []
-        for i, (x, y) in enumerate(pts):
-            j, k = min(i + 1, n), max(i - 1, 0)
-            ddx, ddy = pts[j][0] - pts[k][0], pts[j][1] - pts[k][1]; dd = math.hypot(ddx, ddy)
-            ux, uy = -ddy / dd, ddx / dd; t = i / n
-            w = (w0 + (w1 - w0) * t + bulge * math.sin(math.pi * t)) / 2
-            L.append((x + ux * w, y + uy * w)); R.append((x - ux * w, y - uy * w))
-        return 'M' + ' L'.join(f(p) for p in L + R[::-1]) + 'Z'
-    def circ(p, r):
-        return f'M{p[0]-r:.1f} {p[1]:.1f}a{r:.1f} {r:.1f} 0 1 0 {2*r:.1f} 0a{r:.1f} {r:.1f} 0 1 0 {-2*r:.1f} 0Z'
-    # kostur
-    H = (0, 0); Nk = P(H, -110, 25); HEAD = P(Nk, -102, 9.5); S = P(Nk, 70, 3)
-    K1 = P(H, -18, 21); F1 = P(K1, -30, 20); T1 = P(F1, -38, 6)      # noga koja puca
-    K2 = P(H, 108, 21); A2 = P(K2, 82, 20); T2 = P(A2, 2, 8)          # stajna noga
-    E1 = P(S, -175, 12); W1 = P(E1, -150, 11)                          # stražnja ruka
-    E2 = P(S, -15, 11); W2 = P(E2, -75, 10)                            # prednja ruka
-    BALL = P(T1, -30, 8.5)
-    d = [seg(Nk, H, 9, 7, 4, bend=-2),
-         seg(H, K1, 6, 5, 3, bend=-1.5), seg(K1, F1, 5, 2.5, 2.5, bend=1), seg(F1, T1, 3, 1, 1.5),
-         seg(H, K2, 6, 5, 3, bend=1.5), seg(K2, A2, 5, 2.5, 2.5, bend=-1), seg(A2, T2, 3, 1, 1.5),
-         seg(S, E1, 4, 3, 2, bend=-1), seg(E1, W1, 3, .6, 1.8, bend=1),
-         seg(S, E2, 4, 3, 2, bend=1), seg(E2, W2, 3, .6, 1.8, bend=-1),
-         circ(H, 4), circ(K1, 2.6), circ(K2, 2.6), circ(E1, 1.7), circ(E2, 1.7), circ(S, 3.5),
-         circ(F1, 1.4), circ(A2, 1.4), circ(HEAD, 6.5)]
-    trag = ''.join(f'<path d="{seg((2, 18 + o), (F1[0] - 4, F1[1] + 5 + o * .6), .5, 3.2, 1, bend=7)}" fill="{c}"/>'
-                   for c, o in [(COR, 0), (SKY, 5), (MINT, 10)])
-    pent = 'M' + ' L'.join(f(P(BALL, -90 + 72 * i, 2.7)) for i in range(5)) + 'Z'
-    return (f'<ellipse cx="2" cy="48" rx="28" ry="4" fill="{N}" opacity=".12"/>' + trag +
-            f'<path d="{"".join(d)}" fill="{N}"/>'
-            f'<circle cx="{BALL[0]:.1f}" cy="{BALL[1]:.1f}" r="6.5" fill="#FFFDF8" stroke="{N}" stroke-width="1.8"/>'
-            f'<path d="{pent}" fill="{N}"/>')
+    """Nogometaš u udarcu, okrenut prema istoku; bijela lopta pred stopalom; stopalo stajne noge na y≈47."""
+    N = '#161D33'; bx, by, r = 51.4, 1.2, 5.8
+    pent = 'M' + ' L'.join(f'{bx + r * .45 * math.cos(math.radians(-90 + 72 * i)):.1f} {by + r * .45 * math.sin(math.radians(-90 + 72 * i)):.1f}' for i in range(5)) + 'Z'
+    return (f'<g transform="translate(5 0)"><ellipse cx="-12" cy="48" rx="30" ry="4" fill="{N}" opacity=".12"/>'
+            f'<path d="{NOGOMETAS_D}" fill="{N}"/>'
+            f'<circle cx="{bx}" cy="{by}" r="{r}" fill="#FFFDF8" stroke="{N}" stroke-width="1.8"/>'
+            f'<path d="{pent}" fill="{N}"/></g>')
 
 def nogometas(x, y, cls, sc=1):
-    """Silueta nogometaša (potezi kista) kod Stadiona Maksimir."""
+    """Silueta nogometaša kod Stadiona Maksimir."""
     tr = f'translate({x:.0f} {y:.0f})' + (f' scale({sc})' if sc != 1 else '')
     return f'<g class="m-ill {cls}" transform="{tr}"><title>Stadion Maksimir</title>{figura_nogometasa()}</g>'
-stadiong = nogometas(SX, SY, 'ill-d', sc=1.3) + nogometas(SMX, SMY, 'ill-m', sc=1.1)
+stadiong = nogometas(SX, SY, 'ill-d', sc=1.15) + nogometas(SMX, SMY, 'ill-m')
 
 svg = f'''<svg class="mapsvg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>{''.join(defs)}</defs>
