@@ -252,10 +252,9 @@ GMX, GMY, GMS = 924, 228, .85   # druga žirafa samo za mobitel: zapadni rub Mak
 # Stadion Maksimir = glavni teren (OSM way 29574648, leisure=pitch, sport=soccer), rezervna točka 45.8188, 16.0179
 stadion = find_center(lambda t: t.get('leisure') == 'pitch' and t.get('sport') == 'soccer' and t.get('access') == 'private' and t.get('surface') == 'grass', area=True) or P(45.8188, 16.0179)
 SX, SY = stadion   # nogometaš stoji na terenu stadiona (iznad gumba „Upute do ordinacije")
-SMX, SMY = 800, 385   # nogometaš za mobitel: stadion je izvan vidljivog pojasa (x ≈ 412–988); stoji na mirnom bloku između Klovićeve i Bukovačke, cijeli unutar pojasa, okrenut prema stadionu (ne na raskrižju velikih cesta)
 ILL_BOXES += [(GX - 55, GY - 20, GX + 60, GY + 130), (MX - 50, MY - 52, MX + 50, MY + 66),
               (GMX - 50, GMY - 42, GMX + 55, GMY + 112),
-              (SX - 58, SY - 63, SX + 74, SY + 58), (SMX - 50, SMY - 55, SMX + 64, SMY + 52)]
+              (SX - 58, SY - 63, SX + 74, SY + 58)]
 
 LABELS = [  # naziv u OSM-u, prikaz, veličina, preferirano mjesto
     ('Petrova ulica', 'Petrova ulica', 15, (520, 300)),
@@ -365,7 +364,7 @@ def nogometas(x, y, cls, sc=1):
     """Silueta nogometaša kod Stadiona Maksimir."""
     tr = f'translate({x:.0f} {y:.0f})' + (f' scale({sc})' if sc != 1 else '')
     return f'<g class="m-ill {cls}" transform="{tr}"><title>Stadion Maksimir</title>{figura_nogometasa(cls)}</g>'
-stadiong = nogometas(SX, SY, 'ill-d', sc=.95) + nogometas(SMX, SMY, 'ill-m', sc=.85)
+stadiong = nogometas(SX, SY, 'ill-d', sc=.95)   # samo na računalu; na mobitelu (stadion izvan isječka) nogometaša nema — Rokova odluka 22.12.
 
 svg = f'''<svg class="mapsvg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>{''.join(defs)}</defs>
