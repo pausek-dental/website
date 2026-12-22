@@ -7,7 +7,8 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
-## 2026-12-22 — Karta na mobitelu: nogometaš premješten, pa maknut
+## 2026-12-22 — Karta na mobitelu: nogometaš premješten, pa maknut; žirafa pomaknuta
+- **Žirafa na mobitelu više nije odrezana** (Rokov zahtjev): na uskim mobitelima (360 px, 320 px) bila je odsječena na desnom rubu karte. Sada je malo manja i pomaknuta ulijevo, a noge su i dalje u zelenilu Maksimira, desno od Bukovačke. Provjereno na 320, 360 i 393 px. Na računalu žirafa nepromijenjena.
 - **Maknut s mobitela** (Rokova odluka): na mobitelu stadion nije na karti, pa nogometaša tamo više nema. Na računalu ostaje na terenu stadiona. Natpis Klovićeva vraćen na prijašnje mjesto.
 - Na mobitelu je nogometaš stajao na raskrižju dviju velikih cesta, s loptom gotovo na desnom rubu karte (Rokova primjedba sa snimkom s iPhonea 16). Premješten je na mirni blok između Klovićeve i Bukovačke: sad je cijeli unutar karte i i dalje okrenut prema stadionu. Natpis Klovićeva sam se pomaknuo da ga ne prekriva. Na računalu je nogometaš nepromijenjen.
 

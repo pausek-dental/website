@@ -248,12 +248,12 @@ zoo = find_center(lambda t: t.get('tourism') == 'zoo') or P(45.8220, 16.0219)
 mioc = find_center(lambda t: t.get('amenity') == 'school' and t.get('name', '').startswith('XV. gimnazija'), area=True) or P(45.81952, 16.00715)
 GX, GY = min(zoo[0], W - 80), max(min(zoo[1] - 115, H - 140), 40)   # žirafa stoji u parku, iznad Maksimirske
 MX, MY = mioc[0], mioc[1] + 10   # kalkulator (π) stoji na školi (+10 ≈ 17 m južnije, na zgradama, da ruka ne dira pin); natpis odmah ispod
-GMX, GMY, GMS = 924, 228, .85   # druga žirafa samo za mobitel: zapadni rub Maksimira (zeleno) unutar vidljivog pojasa (≈ x 412–988 na 390 px)
+GMX, GMY, GMS = 896, 254, .6   # druga žirafa samo za mobitel: zapadni rub Maksimira (zeleno), desno od Bukovačke; cijela unutar vidljivog pojasa i na najužem mobitelu (≈ x 464–936 na 320 px)
 # Stadion Maksimir = glavni teren (OSM way 29574648, leisure=pitch, sport=soccer), rezervna točka 45.8188, 16.0179
 stadion = find_center(lambda t: t.get('leisure') == 'pitch' and t.get('sport') == 'soccer' and t.get('access') == 'private' and t.get('surface') == 'grass', area=True) or P(45.8188, 16.0179)
 SX, SY = stadion   # nogometaš stoji na terenu stadiona (iznad gumba „Upute do ordinacije")
 ILL_BOXES += [(GX - 55, GY - 20, GX + 60, GY + 130), (MX - 50, MY - 52, MX + 50, MY + 66),
-              (GMX - 50, GMY - 42, GMX + 55, GMY + 112),
+              (GMX - 30, GMY - 25, GMX + 34, GMY + 80),
               (SX - 58, SY - 63, SX + 74, SY + 58)]
 
 LABELS = [  # naziv u OSM-u, prikaz, veličina, preferirano mjesto
