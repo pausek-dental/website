@@ -10,6 +10,7 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 ## 2026-12-24 — Astro 7.5.0 → 7.5.2 (Dependabot PR #2)
 - Tehnička nadogradnja alata za izgradnju stranice. Prije spajanja provjereno: svi paketi iz službenog npm registra; izgradnja prolazi; izgled i sadržaj svih stranica istovjetni sadašnjima. Na stranici se ništa ne mijenja.
 - `npm audit` pokazuje 5 upozorenja (paket `domutils`, koristi ga samo alat za obradu SVG-a pri izgradnji). Ista su bila i prije nadogradnje; ne tiču se posjetitelja stranice.
+- **Popravljeno istog dana — svih 6 GitHubovih sigurnosnih upozorenja** (2 visoka, 4 umjerena; sva za `domutils` ≤ 4.0.2). Ranjivu verziju povlačio je `css-select@6` (preko `svgo` → `astro`). U `package.json` → `overrides` dodano `"css-select": "^7.0.0"`, kao ranije `css-what`; `css-select@7` koristi ispravljeni `domutils@4.1.1`. Provjereno: `npm audit` 0 upozorenja; SVGO s CSS selektorima radi ispravno (izravan test); izgrađena stranica bajt po bajt istovjetna onoj bez promjene (24 datoteke). Kad Astro/svgo službeno prijeđu na `css-select@7`, ovaj override se može maknuti.
 
 ## 2026-12-22 — Karta na mobitelu: nogometaš premješten, pa maknut; žirafa pomaknuta
 - **Žirafa na mobitelu više nije odrezana** (Rokov zahtjev): na uskim mobitelima (360 px, 320 px) bila je odsječena na desnom rubu karte. Sada je malo manja i pomaknuta ulijevo, a noge su i dalje u zelenilu Maksimira, desno od Bukovačke. Provjereno na 320, 360 i 393 px. Na računalu žirafa nepromijenjena.
