@@ -7,6 +7,10 @@ Kronološki popis svih promjena na web stranici **Ordinacije dentalne medicine d
 
 ---
 
+## 2026-12-24 — Astro 7.5.0 → 7.5.2 (Dependabot PR #2)
+- Tehnička nadogradnja alata za izgradnju stranice. Prije spajanja provjereno: svi paketi iz službenog npm registra; izgradnja prolazi; izgled i sadržaj svih stranica istovjetni sadašnjima. Na stranici se ništa ne mijenja.
+- `npm audit` pokazuje 5 upozorenja (paket `domutils`, koristi ga samo alat za obradu SVG-a pri izgradnji). Ista su bila i prije nadogradnje; ne tiču se posjetitelja stranice.
+
 ## 2026-12-22 — Karta na mobitelu: nogometaš premješten, pa maknut; žirafa pomaknuta
 - **Žirafa na mobitelu više nije odrezana** (Rokov zahtjev): na uskim mobitelima (360 px, 320 px) bila je odsječena na desnom rubu karte. Sada je malo manja i pomaknuta ulijevo, a noge su i dalje u zelenilu Maksimira, desno od Bukovačke. Provjereno na 320, 360 i 393 px. Na računalu žirafa nepromijenjena.
 - **Maknut s mobitela** (Rokova odluka): na mobitelu stadion nije na karti, pa nogometaša tamo više nema. Na računalu ostaje na terenu stadiona. Natpis Klovićeva vraćen na prijašnje mjesto.
